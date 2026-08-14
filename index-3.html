@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22362A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Praktikum · Diller</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+/* ===== HELL (Standard) — echtes Weiss ===== */
+:root{
+  --bg:#F6F6F4; --surface:#FFFFFF; --line:#E4E2DD; --line-soft:#F0EFEC;
+  --ink:#1B1917; --ink-2:#5E5951; --ink-3:#948F86;
+  --green:#35513E; --green-d:#22362A; --green-l:#4C6E58;
+  --brass:#A8762C; --brass-l:#C79643; --brass-bg:#FBF3E3; --brass-ink:#7A5718;
+  --thread:#A6403A; --thread-l:#C4635C; --thread-bg:#FCEFED; --thread-ink:#7A2E29;
+  --violet-bg:#F2EEF8; --violet-ink:#4B3A5C; --violet-line:#E0D9EA;
+  --onDark:#FCFAF4; --onDark-2:rgba(252,250,244,.62); --onDark-3:rgba(252,250,244,.42);
+  --r:16px; --r-s:11px;
+  --safe:env(safe-area-inset-bottom,0px);
+}
+/* ===== PAPIER — warmer Buchbinderei-Look ===== */
+[data-theme="paper"]{
+  --bg:#F4EFE3; --surface:#FCFAF4; --line:#E7DFCE; --line-soft:#F0E9DA;
+  --ink:#251F19; --ink-2:#6B6154; --ink-3:#9E9484;
+  --brass:#B8863B; --brass-l:#D4A65C; --brass-bg:#F7EEDC;
+  --thread-bg:#FAEAE8;
+  --violet-bg:#EFE9F4; --violet-line:#DCD2E4;
+}
+[data-theme="dark"]{
+  --bg:#15120E; --surface:#1E1A15; --line:#2C261E; --line-soft:#241F18;
+  --ink:#EFE8DA; --ink-2:#ABA091; --ink-3:#7C7365;
+  --green:#4C6E58; --green-d:#1B2A21; --green-l:#6A9179;
+  --brass:#D4A65C; --brass-l:#E0BC80; --brass-bg:#2E2517; --brass-ink:#E0BC80;
+  --thread:#C4635C; --thread-l:#D4837D; --thread-bg:#2E1C1A; --thread-ink:#D4837D;
+  --violet-bg:#241E2C; --violet-ink:#B9A8CC; --violet-line:#332B3D;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:15px; line-height:1.45;
+  padding-bottom:calc(78px + var(--safe));
+  -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:Georgia,'Iowan Old Style','Times New Roman',serif}
+.wrap{max-width:640px;margin:0 auto}
+button{font-family:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font-family:inherit;font-size:15px}
+/* Scrollbalken komplett unsichtbar — scrollen funktioniert normal weiter */
+*{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar,*::-webkit-scrollbar{width:0;height:0;background:transparent}
+::-webkit-scrollbar-thumb,*::-webkit-scrollbar-thumb{background:transparent}
+
+/* ===== HEADER ===== */
+header{background:var(--green-d);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 18px;border-radius:0 0 24px 24px}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.brand .b1{color:var(--brass-l);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.brand .b2{color:var(--onDark);font-size:21px;font-weight:600;margin-top:2px}
+.brand .since{color:var(--onDark-3);font-size:11px;white-space:nowrap}
+
+.gauge{margin-bottom:14px}
+.gauge:last-of-type{margin-bottom:0}
+.gline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.gname{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:700}
+.gnums{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.gnums .h{font-family:Georgia,serif;font-size:19px;font-weight:600;color:var(--onDark);line-height:1}
+.gnums .of{font-size:11.5px;color:var(--onDark-3)}
+.gnums .pc{font-family:Georgia,serif;font-size:12.5px;font-weight:600;padding:2px 7px;border-radius:20px}
+.pc.a{background:rgba(212,166,92,.18);color:var(--brass-l)}
+.pc.b{background:rgba(196,99,92,.18);color:var(--thread-l)}
+.track{position:relative;height:9px;border-radius:5px;background:rgba(252,250,244,.1);overflow:hidden}
+.fill{height:100%;border-radius:5px;transition:width .55s cubic-bezier(.4,0,.2,1)}
+.fill.a{background:linear-gradient(90deg,var(--brass),var(--brass-l))}
+.fill.b{background:linear-gradient(90deg,var(--thread),var(--thread-l))}
+.marks{position:absolute;inset:0;pointer-events:none}
+.marks i{position:absolute;top:0;bottom:0;width:1px;background:rgba(21,18,14,.35)}
+.hfoot{margin-top:13px;font-size:11.5px;color:var(--onDark-3)}
+
+/* ===== LAYOUT ===== */
+main{padding:0 18px}
+.view{display:none}
+.view.active{display:block}
+.sec{margin-top:20px}
+.sec:first-child{margin-top:16px}
+.stitle{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:15px}
+.card+.card{margin-top:9px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+.btn{display:block;width:100%;padding:15px;background:var(--green);color:#FCFAF4;border:none;border-radius:var(--r);font-weight:600;font-size:15.5px}
+.btn:active{transform:scale(.985)}
+.btn.o{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+[data-theme="dark"] .btn.o{color:var(--green-l);border-color:var(--green-l)}
+.m{padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:500}
+.m.s{background:var(--green);color:#FCFAF4;border-color:var(--green)}
+.m.d{color:var(--thread);border-color:var(--thread-bg)}
+.row{display:flex;gap:7px;flex-wrap:wrap}
+
+/* ===== KV / STATS ===== */
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.kv:first-child{padding-top:0}
+.kv:last-child{border:none;padding-bottom:0}
+.kv .k{color:var(--ink-2)}
+.kv .v{font-family:Georgia,serif;font-weight:600;text-align:right;white-space:nowrap}
+.stat .l{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700}
+.stat .v{font-family:Georgia,serif;font-size:22px;font-weight:600;margin:3px 0 1px;line-height:1}
+.stat .s{font-size:11px;color:var(--ink-2)}
+
+/* ===== ALERTS ===== */
+.al{border-radius:var(--r);padding:13px 14px;margin-top:12px;font-size:13px;line-height:1.45}
+.al b{display:block;margin-bottom:2px;font-size:13.5px}
+.al.w{background:var(--brass-bg);border:1px solid var(--line);color:var(--brass-ink)}
+.al.e{background:var(--thread-bg);border:1px solid var(--line);color:var(--thread-ink)}
+.al.i{background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+.al .acts{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap}
+
+/* ===== PROJECTION ===== */
+.pj{position:relative;overflow:hidden}
+.pj::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.pj.a::before{background:var(--brass)} .pj.b::before{background:var(--thread)}
+.pjh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.pjh .n{font-weight:700;font-size:13.5px}
+.rate{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.rate.a{background:var(--brass-bg);color:var(--brass-ink)}
+.rate.b{background:var(--thread-bg);color:var(--thread-ink)}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line-soft)}
+.dt{background:var(--bg);border-radius:var(--r-s);padding:9px 10px}
+.dt .l{font-size:10px;color:var(--ink-3);font-weight:600;line-height:1.3}
+.dt .v{font-family:Georgia,serif;font-size:15px;font-weight:600;margin-top:3px}
+.note{font-size:11.5px;color:var(--ink-3);margin-top:10px;line-height:1.45}
+
+/* ===== WEEK ===== */
+.wk{display:flex;gap:6px}
+.wc{flex:1;text-align:center;padding:9px 2px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--bg)}
+.wc .d{font-size:9.5px;color:var(--ink-3);font-weight:700}
+.wc .n{font-size:15px;font-family:Georgia,serif;margin-top:2px}
+.wc.on{background:var(--green);border-color:var(--green);color:#FCFAF4}
+.wc.ab{background:var(--thread-bg);border-color:var(--thread-bg);color:var(--thread-ink)}
+.wc.no{opacity:.4}
+.wbar{height:5px;border-radius:3px;background:var(--line);margin-top:11px;overflow:hidden}
+.wbar i{display:block;height:100%;background:var(--green);border-radius:3px}
+
+/* ===== MILESTONES ===== */
+.ms{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.ms:last-child{border:none;padding-bottom:0}
+.ms:first-child{padding-top:0}
+.ms .dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;border:2px solid var(--line)}
+.ms.done .dot{background:var(--green);border-color:var(--green)}
+.ms .t{flex:1;font-size:13px}
+.ms .t b{font-family:Georgia,serif}
+.ms .dd{font-size:12.5px;font-family:Georgia,serif;font-weight:600;white-space:nowrap}
+.ms.done .dd{color:var(--green)}
+[data-theme="dark"] .ms.done .dd{color:var(--green-l)}
+.ms:not(.done) .dd{color:var(--ink-3)}
+
+/* ===== HEATMAP ===== */
+.hm{overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.hmi{display:flex;gap:3px;min-width:min-content}
+.hmw{display:flex;flex-direction:column;gap:3px}
+.hmc{width:11px;height:11px;border-radius:2.5px;background:var(--line-soft);border:1px solid transparent}
+.hmc.arbeit{background:var(--green)}
+.hmc.urlaub{background:var(--thread-l)}
+.hmc.krank{background:var(--violet-ink)}
+.hmc.feiertag,.hmc.frei,.hmc.schule{background:var(--line)}
+.hmc.open{background:transparent;border-color:var(--line)}
+.hmc.fut{background:var(--line-soft);opacity:.5}
+.hmm{display:flex;gap:3px;min-width:min-content;margin-bottom:4px;font-size:8.5px;color:var(--ink-3)}
+.hmm span{width:11px;flex:0 0 11px;text-align:left;white-space:nowrap;overflow:visible}
+
+/* ===== CALENDAR ===== */
+.cnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;gap:9px}
+.cnav button{background:var(--surface);border:1px solid var(--line);border-radius:10px;width:40px;height:36px;font-size:17px}
+.cnav .mo{font-family:Georgia,serif;font-size:17px;font-weight:600;flex:1;text-align:center}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ch{text-align:center;font-size:9.5px;font-weight:700;color:var(--ink-3);padding:2px 0}
+.cc{aspect-ratio:1;border-radius:10px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;background:transparent;color:var(--ink-3);padding:0}
+.cc.im{color:var(--ink)}
+.cc.pd{background:var(--surface);border-color:var(--line)}
+.cc.arbeit{background:var(--green);color:#FCFAF4;border-color:var(--green);font-weight:600}
+.cc.urlaub{background:var(--thread-bg);border-color:var(--thread-bg);color:var(--thread-ink);font-weight:600}
+.cc.krank{background:var(--violet-bg);border-color:var(--violet-line);color:var(--violet-ink);font-weight:600}
+.cc.feiertag,.cc.frei,.cc.schule{background:var(--line-soft);border-color:var(--line);color:var(--ink-2)}
+.cc.today{box-shadow:0 0 0 2px var(--brass)}
+.cc.sel{box-shadow:0 0 0 2px var(--green-l);transform:scale(.93)}
+.cc .h{font-size:8px;opacity:.8;margin-top:-2px}
+.lg{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;font-size:10.5px;color:var(--ink-2)}
+.lg span{display:flex;align-items:center;gap:4px}
+.lg i{width:9px;height:9px;border-radius:3px;flex:0 0 9px}
+.selbar{position:fixed;left:12px;right:12px;bottom:calc(86px + var(--safe));background:var(--green-d);border-radius:var(--r);padding:11px 13px;display:none;z-index:70;box-shadow:0 6px 22px rgba(0,0,0,.3)}
+.selbar.on{display:block}
+.selbar .t{color:var(--onDark);font-size:12.5px;margin-bottom:9px}
+.selbar .row button{background:rgba(252,250,244,.12);border:none;color:var(--onDark);padding:8px 11px;border-radius:9px;font-size:12.5px;font-weight:600}
+
+/* ===== LIST ===== */
+.srch{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--surface);margin-bottom:9px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:11px}
+.chip{white-space:nowrap;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;color:var(--ink-2)}
+.chip.on{background:var(--green);color:#FCFAF4;border-color:var(--green);font-weight:600}
+.en{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 13px;display:flex;gap:8px;align-items:center;margin-bottom:7px}
+.en .bd{flex:1;min-width:0}
+.en .d{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.en .mt{font-size:12px;color:var(--ink-2);margin-top:2px}
+.en .tk{font-size:12px;color:var(--ink-3);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;text-transform:uppercase;letter-spacing:.03em}
+.tag.arbeit{background:var(--green);color:#FCFAF4}
+.tag.urlaub{background:var(--thread-bg);color:var(--thread-ink)}
+.tag.krank{background:var(--violet-bg);color:var(--violet-ink)}
+.tag.feiertag,.tag.frei,.tag.schule{background:var(--line-soft);color:var(--ink-2)}
+.en .x{background:none;border:none;color:var(--ink-3);font-size:20px;padding:4px 6px;line-height:1}
+.mt0{text-align:center;padding:40px 12px;color:var(--ink-3);font-size:14px}
+
+/* ===== BARS ===== */
+.bar{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:11.5px}
+.bar .lb{width:54px;flex:0 0 54px;color:var(--ink-2)}
+.bar .bg{flex:1;height:15px;background:var(--line-soft);border-radius:5px;overflow:hidden;position:relative}
+.bar .f1{height:100%;background:var(--brass);position:absolute;left:0;top:0}
+.bar .f2{height:6px;background:var(--thread);position:absolute;left:0;top:9px;border-radius:0 3px 3px 0}
+.bar .vl{width:74px;flex:0 0 74px;text-align:right;font-family:Georgia,serif}
+
+/* ===== SHEET ===== */
+.ov{position:fixed;inset:0;background:rgba(21,18,14,.6);display:none;align-items:flex-end;justify-content:center;z-index:100}
+.ov.on{display:flex}
+.sh{width:100%;max-width:640px;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 18px calc(28px + var(--safe));animation:u .22s ease}
+@keyframes u{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.sh{animation:none}.fill{transition:none}}
+.sh h2{font-family:Georgia,serif;font-size:19px;margin:0 0 15px;font-weight:600}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:11px;color:var(--ink-2);margin-bottom:5px;font-weight:600}
+input[type=date],input[type=time],input[type=number],input[type=text],select,textarea{
+  width:100%;padding:11px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+textarea{resize:vertical;min-height:62px;line-height:1.45}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--green-l);outline-offset:1px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:13px}
+.tg button{padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:500}
+.tg button.on{background:var(--green);color:#FCFAF4;border-color:var(--green);font-weight:600}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
+.db{border-radius:13px;padding:12px;border:1.5px solid}
+.db.a{background:var(--brass-bg);border-color:var(--brass)}
+.db.b{background:var(--thread-bg);border-color:var(--thread)}
+.db .h{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.db.a .h{color:var(--brass-ink)} .db.b .h{color:var(--thread-ink)}
+.db .s{font-size:10px;color:var(--ink-2);margin-top:6px;line-height:1.35}
+.acts2{display:flex;gap:9px;margin-top:17px}
+.acts2 button{flex:1;padding:14px;border-radius:13px;font-size:15px;font-weight:600;border:none}
+.bc{background:var(--line);color:var(--ink)}
+.bs{background:var(--green);color:#FCFAF4}
+
+/* ===== TABS ===== */
+nav.tb{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;padding-bottom:var(--safe);z-index:60}
+nav.tb button{flex:1;background:none;border:none;padding:9px 2px 8px;color:var(--ink-3);font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tb button.on{color:var(--green)}
+[data-theme="dark"] nav.tb button.on{color:var(--green-l)}
+nav.tb svg{width:21px;height:21px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+
+.tst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + var(--safe));background:var(--green-d);color:var(--onDark);padding:11px 15px;border-radius:12px;font-size:13.5px;display:none;align-items:center;gap:12px;z-index:120;box-shadow:0 4px 18px rgba(0,0,0,.3);max-width:92vw}
+.tst.on{display:flex}
+.tst button{background:none;border:none;color:var(--brass-l);font-weight:700;font-size:13.5px;padding:0;white-space:nowrap}
+
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  header,nav.tb,.btn,.m,.ov,.tst,.chips,main,.selbar{display:none!important}
+  #pr{display:block!important;padding:12px}
+  table{width:100%;border-collapse:collapse;font-size:10px}
+  th,td{border:1px solid #999;padding:3px 5px;text-align:left}
+  th{background:#eee}
+}
+#pr{display:none}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div>
+      <div class="b1">Buchbinderei Diller</div>
+      <div class="b2 serif" id="hTitle">800 Stunden</div>
+    </div>
+    <div class="since" id="hSince">seit —</div>
+  </div>
+
+  <div class="gauge">
+    <div class="gline">
+      <span class="gname" style="color:var(--brass-l)">Offiziell</span>
+      <span class="gnums"><b class="h" id="oNum">0</b><span class="of">/ <span id="oGoal">800</span> h</span><span class="pc a" id="oPct">0 %</span></span>
+    </div>
+    <div class="track"><div class="fill a" id="oFill" style="width:0%"></div><div class="marks" id="mA"></div></div>
+  </div>
+
+  <div class="gauge">
+    <div class="gline">
+      <span class="gname" style="color:var(--thread-l)">Real</span>
+      <span class="gnums"><b class="h" id="rNum">0</b><span class="of">/ <span id="rGoal">800</span> h</span><span class="pc b" id="rPct">0 %</span></span>
+    </div>
+    <div class="track"><div class="fill b" id="rFill" style="width:0%"></div><div class="marks" id="mB"></div></div>
+  </div>
+
+  <div class="hfoot" id="hFoot"></div>
+</header>
+
+<main>
+
+<!-- ÜBERSICHT -->
+<div class="view active" id="v-home">
+  <div class="sec">
+    <button class="btn" onclick="quickToday()">Heute war ich da · 8 h</button>
+    <div style="margin-top:8px"><button class="btn o" onclick="openForm()">Anderen Tag / Details</button></div>
+  </div>
+
+  <div id="alerts"></div>
+
+  <div class="sec">
+    <div class="stitle">Diese Woche</div>
+    <div class="card">
+      <div class="wk" id="wk"></div>
+      <div class="wbar"><i id="wbar" style="width:0%"></i></div>
+      <div class="note" id="wFoot" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">Prognose · beide Wege</div>
+    <div class="card pj a">
+      <div class="pjh"><span class="n">Weg 1 — Offiziell</span><span class="rate a" id="p1r">8 h / Tag</span></div>
+      <div class="kv"><span class="k">Noch offen</span><span class="v" id="p1rest">—</span></div>
+      <div class="kv"><span class="k">Tage übrig</span><span class="v" id="p1days">—</span></div>
+      <div class="dates">
+        <div class="dt"><div class="l">Fertig ohne weiteren Urlaub</div><div class="v" id="p1min">—</div></div>
+        <div class="dt"><div class="l">Mit vollem Resturlaub</div><div class="v" id="p1max">—</div></div>
+      </div>
+      <div class="note" id="p1n"></div>
+    </div>
+    <div class="card pj b">
+      <div class="pjh"><span class="n">Weg 2 — Real</span><span class="rate b" id="p2r">7 h / Tag</span></div>
+      <div class="kv"><span class="k">Noch offen</span><span class="v" id="p2rest">—</span></div>
+      <div class="kv"><span class="k">Tage übrig</span><span class="v" id="p2days">—</span></div>
+      <div class="dates">
+        <div class="dt"><div class="l">Fertig ohne weiteren Urlaub</div><div class="v" id="p2min">—</div></div>
+        <div class="dt"><div class="l">Mit vollem Resturlaub</div><div class="v" id="p2max">—</div></div>
+      </div>
+      <div class="note" id="p2n"></div>
+      <div class="row" style="margin-top:11px"><button class="m" onclick="toggleRealMode()" id="rmBtn">—</button></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">Meilensteine · offiziell</div>
+    <div class="card" id="msBox"></div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">Kennzahlen</div>
+    <div class="g2">
+      <div class="card stat"><div class="l">Urlaub übrig</div><div class="v" id="kU">—</div><div class="s" id="kUs">—</div></div>
+      <div class="card stat"><div class="l">Krank</div><div class="v" id="kK">—</div><div class="s">Tage · kein Abzug</div></div>
+      <div class="card stat"><div class="l">Ø real / Tag</div><div class="v" id="kA">—</div><div class="s" id="kAs">gemessen</div></div>
+      <div class="card stat"><div class="l">Differenz</div><div class="v" id="kD">—</div><div class="s">real − offiziell</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">Zieldatum prüfen</div>
+    <div class="card">
+      <div class="f" style="margin-bottom:10px"><label>Ich will fertig sein bis</label><input type="date" id="tgt" onchange="renderTarget()"></div>
+      <div id="tgtOut" class="note" style="margin:0">Datum wählen, um zu sehen ob es reicht.</div>
+    </div>
+  </div>
+</div>
+
+<!-- KALENDER -->
+<div class="view" id="v-cal">
+  <div class="sec">
+    <div class="cnav">
+      <button onclick="calMove(-1)">‹</button>
+      <span class="mo serif" id="calMo"></span>
+      <button onclick="calMove(1)">›</button>
+    </div>
+    <div class="row" style="margin-bottom:11px">
+      <button class="m" id="multiBtn" onclick="toggleMulti()">Mehrere Tage markieren</button>
+      <button class="m" onclick="calToday()">Heute</button>
+    </div>
+    <div class="cg" id="calHd"></div>
+    <div class="cg" id="calGr" style="margin-top:4px"></div>
+    <div class="lg">
+      <span><i style="background:var(--green)"></i>Gearbeitet</span>
+      <span><i style="background:var(--thread-bg)"></i>Urlaub</span>
+      <span><i style="background:var(--violet-bg)"></i>Krank</span>
+      <span><i style="background:var(--line-soft)"></i>Feiertag/frei</span>
+      <span><i style="background:var(--surface);border:1px solid var(--line)"></i>offen</span>
+    </div>
+    <div class="card" style="margin-top:15px">
+      <div class="stitle" style="margin-bottom:8px">Monatsbilanz</div>
+      <div class="kv"><span class="k">Offiziell</span><span class="v" id="cmO">—</span></div>
+      <div class="kv"><span class="k">Real</span><span class="v" id="cmR">—</span></div>
+      <div class="kv"><span class="k">Tage gearbeitet</span><span class="v" id="cmD">—</span></div>
+      <div class="kv"><span class="k">Urlaub / Krank</span><span class="v" id="cmA">—</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VERLAUF -->
+<div class="view" id="v-list">
+  <div class="sec">
+    <input type="text" class="srch" id="srch" placeholder="Tätigkeit oder Notiz durchsuchen…" oninput="renderList()">
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<!-- MEHR -->
+<div class="view" id="v-more">
+  <div class="sec">
+    <div class="stitle">Praktikumsjahr auf einen Blick</div>
+    <div class="card">
+      <div class="hm"><div><div class="hmm" id="hmMo"></div><div class="hmi" id="hm"></div></div></div>
+      <div class="lg" style="margin-top:10px">
+        <span><i style="background:var(--green)"></i>gearbeitet</span>
+        <span><i style="background:var(--thread-l)"></i>Urlaub</span>
+        <span><i style="background:var(--violet-ink)"></i>krank</span>
+        <span><i style="background:var(--surface);border:1px solid var(--line)"></i>offen</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">Statistik</div>
+    <div class="card">
+      <div class="stitle" style="margin-bottom:9px">Stunden pro Monat</div>
+      <div id="mBars"></div>
+      <div class="lg" style="margin-top:2px">
+        <span><i style="background:var(--brass)"></i>offiziell</span>
+        <span><i style="background:var(--thread)"></i>real</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="kv"><span class="k">Anwesenheitsquote</span><span class="v" id="sQ">—</span></div>
+      <div class="kv"><span class="k">Verpasste Tage</span><span class="v" id="sMiss">—</span></div>
+      <div class="kv"><span class="k">Längster Tag (real)</span><span class="v" id="sMax">—</span></div>
+      <div class="kv"><span class="k">Kürzester Tag (real)</span><span class="v" id="sMin">—</span></div>
+      <div class="kv"><span class="k">Häufigste Endzeit</span><span class="v" id="sEnd">—</span></div>
+      <div class="kv"><span class="k">Wochen seit Start</span><span class="v" id="sW">—</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">Berichtsheft &amp; Nachweise</div>
+    <div class="card">
+      <div class="note" style="margin:0 0 11px">Tätigkeiten nach Kalenderwochen gruppiert — direkt für den Praktikumsbericht.</div>
+      <div class="row">
+        <button class="m" onclick="expBericht()">Berichtsheft (.txt)</button>
+        <button class="m" onclick="expCSV()">Tabelle (.csv)</button>
+        <button class="m" onclick="printNw()">Nachweis drucken</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">Datensicherung</div>
+    <div class="card">
+      <div class="note" style="margin:0 0 11px">Daten liegen nur in diesem Browser. Browserdaten löschen = Daten weg.</div>
+      <div class="row">
+        <button class="m s" onclick="expJSON()">Backup speichern</button>
+        <button class="m" onclick="document.getElementById('imp').click()">Backup laden</button>
+      </div>
+      <input type="file" id="imp" accept="application/json,.json" style="display:none" onchange="impJSON(event)">
+      <div class="note" id="bkInfo"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">Einstellungen</div>
+    <div class="card">
+      <div class="f"><label>Darstellung</label>
+        <select id="sTheme" onchange="setTheme(this.value)">
+          <option value="light">Hell (Standard)</option>
+          <option value="dark">Dunkel</option>
+          <option value="paper">Papier — warmer Buchbinderei-Look</option>
+          <option value="auto">Automatisch (Systemeinstellung)</option>
+        </select></div>
+      <div class="f"><label>Startdatum</label><input type="date" id="sStart"></div>
+      <div class="f"><label>Zielstunden</label><input type="number" id="sGoal" step="1"></div>
+      <div class="f"><label>Urlaubstage gesamt</label><input type="number" id="sVac" step="1"></div>
+      <div class="f"><label>Praktikumstage pro Woche</label><div class="tg" id="wdP" style="grid-template-columns:repeat(5,1fr);margin-bottom:0"></div></div>
+      <div class="g2" style="margin-top:12px">
+        <div class="f"><label>Standard Beginn</label><input type="time" id="sDs"></div>
+        <div class="f"><label>Standard Ende</label><input type="time" id="sDe"></div>
+      </div>
+      <div class="f"><label>Offizielle Stunden pro Anwesenheitstag</label><input type="number" id="sDo" step="0.25"></div>
+      <div class="f"><label>Hochrechnung für „Real"</label>
+        <select id="sRm">
+          <option value="fix">Fester Wert pro Tag</option>
+          <option value="avg">Gemessener Schnitt aus meinen Einträgen</option>
+        </select></div>
+      <div class="f" id="sRfWrap"><label>Fester Wert (h / Tag)</label><input type="number" id="sRf" step="0.25"></div>
+      <div class="f"><label>Pause von der Real-Zeit abziehen</label>
+        <select id="sPa">
+          <option value="0">Nein — Anwesenheitszeit voll zählen</option>
+          <option value="30">Ja — 30 Min ab 6 h</option>
+          <option value="45">Ja — 45 Min ab 6 h</option>
+        </select></div>
+      <button class="m" onclick="saveSettings()">Einstellungen speichern</button>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-bottom:28px">
+    <div class="card"><button class="m d" style="width:100%" onclick="wipe()">Alle Daten löschen</button></div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<nav class="tb">
+  <button class="on" data-v="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Übersicht</button>
+  <button data-v="cal" onclick="go('cal')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Kalender</button>
+  <button data-v="list" onclick="go('list')"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Verlauf</button>
+  <button data-v="more" onclick="go('more')"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M2 21h20"/></svg>Mehr</button>
+</nav>
+
+<div class="selbar" id="selbar">
+  <div class="t" id="selTxt">0 Tage markiert</div>
+  <div class="row">
+    <button onclick="applyMulti('urlaub')">Urlaub</button>
+    <button onclick="applyMulti('krank')">Krank</button>
+    <button onclick="applyMulti('frei')">Betrieb zu</button>
+    <button onclick="applyMulti('del')">Leeren</button>
+    <button onclick="toggleMulti()">Fertig</button>
+  </div>
+</div>
+
+<div class="ov" id="ov" onclick="if(event.target.id==='ov')closeForm()">
+  <div class="sh">
+    <h2 id="fTitle">Tag eintragen</h2>
+    <div class="f"><label>Datum</label><input type="date" id="fDate" onchange="onDate()"></div>
+    <div id="fWarn"></div>
+
+    <label style="display:block;font-size:11px;color:var(--ink-2);margin-bottom:5px;font-weight:600">Art des Tages</label>
+    <div class="tg">
+      <button data-t="arbeit" onclick="setType('arbeit')">Gearbeitet</button>
+      <button data-t="urlaub" onclick="setType('urlaub')">Urlaub</button>
+      <button data-t="krank" onclick="setType('krank')">Krank</button>
+      <button data-t="feiertag" onclick="setType('feiertag')">Feiertag</button>
+      <button data-t="frei" onclick="setType('frei')">Betrieb zu</button>
+      <button data-t="schule" onclick="setType('schule')">Schule</button>
+    </div>
+
+    <div id="wBlock">
+      <div class="row" style="margin-bottom:11px">
+        <button class="m" onclick="pre('09:00','16:00')">9–16</button>
+        <button class="m" onclick="pre('09:00','15:00')">9–15</button>
+        <button class="m" onclick="pre('09:00','14:00')">9–14</button>
+        <button class="m" onclick="pre('09:00','13:00')">9–13</button>
+      </div>
+      <div class="g2">
+        <div class="f"><label>Beginn</label><input type="time" id="fS" oninput="recalc()"></div>
+        <div class="f"><label>Ende</label><input type="time" id="fE" oninput="recalc()"></div>
+      </div>
+      <div class="dl">
+        <div class="db a"><div class="h">Offiziell</div><input type="number" step="0.25" id="fO">
+          <div class="s">Zählt für die 800 h. Bleibt 8 h, auch wenn du früher gehst.</div></div>
+        <div class="db b"><div class="h">Real</div><input type="number" step="0.05" id="fR">
+          <div class="s" id="fRh">Aus Beginn/Ende berechnet.</div></div>
+      </div>
+    </div>
+
+    <div class="f"><label>Tätigkeit <span style="font-weight:400;color:var(--ink-3)">— fürs Berichtsheft</span></label>
+      <div class="row" id="tkChips" style="margin-bottom:7px"></div>
+      <textarea id="fT" placeholder="z. B. Buchblöcke geheftet, Website-Anpassungen, Rückenvergoldung"></textarea></div>
+    <div class="f"><label>Notiz (optional)</label><input type="text" id="fN" placeholder="z. B. wenig zu tun, früher gegangen"></div>
+
+    <div class="acts2">
+      <button class="bc" onclick="closeForm()">Abbrechen</button>
+      <button class="bs" onclick="saveEntry()">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div class="tst" id="tst"><span id="tstM"></span><button id="tstB" onclick="tstAct()"></button></div>
+<div id="pr"></div>
+
+<script>
+'use strict';
+/* ================================================================
+   PRAKTIKUM TRACKER v3 — Buchbinderei Diller
+   Zwei parallele Zaehler: OFFIZIELL (Pauschale) + REAL (echte Zeit)
+   ================================================================ */
+
+var KEY='diller-praktikum-v2';
+var LEGACY='diller-praktikum-tracker';
+var DEF={start:'2026-08-04',goal:800,vacationTotal:24,workdays:[2,3,4],
+  defStart:'09:00',defEnd:'16:00',defOff:8,pauseMin:0,lastBackup:null,
+  realMode:'fix',realFix:7,theme:'light'};
+
+var S={entries:[],settings:Object.assign({},DEF)};
+var editId=null,curType='arbeit',calCur=new Date(),filt='alle';
+var multiOn=false,selSet={},lastDel=null,tTimer=null,tFn=null;
+
+/* ---------- Helfer ---------- */
+function pad(n){return String(n).padStart(2,'0');}
+function toISO(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function fromISO(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function addD(d,n){var r=new Date(d.getTime());r.setDate(r.getDate()+n);return r;}
+var WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+var MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function today(){return toISO(new Date());}
+function fDE(d){return WD[d.getDay()]+', '+pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();}
+function fS(d){return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();}
+function n1(v,dec){if(dec===undefined)dec=1;return Number(v).toFixed(dec).replace(/[.,]0$/,'').replace('.',',');}
+function hh(v){return n1(v,1)+' h';}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
+function $(id){return document.getElementById(id);}
+
+/* ---------- Feiertage Hessen ---------- */
+function easter(y){
+  var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4;
+  var f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3);
+  var h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4;
+  var l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  var mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  return new Date(y,mo-1,da);
+}
+var hc={};
+function hols(y){
+  if(hc[y])return hc[y];
+  var e=easter(y),o={};
+  function p(d,n){o[toISO(d)]=n;}
+  p(new Date(y,0,1),'Neujahr');p(addD(e,-2),'Karfreitag');p(addD(e,1),'Ostermontag');
+  p(new Date(y,4,1),'Tag der Arbeit');p(addD(e,39),'Christi Himmelfahrt');
+  p(addD(e,50),'Pfingstmontag');p(addD(e,60),'Fronleichnam');
+  p(new Date(y,9,3),'Tag der Deutschen Einheit');
+  p(new Date(y,11,25),'1. Weihnachtstag');p(new Date(y,11,26),'2. Weihnachtstag');
+  hc[y]=o;return o;
+}
+function holN(iso){return hols(fromISO(iso).getFullYear())[iso]||null;}
+function isWd(d){return S.settings.workdays.indexOf(d.getDay())>=0;}
+
+/* ---------- Storage ---------- */
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var d=JSON.parse(raw);S.entries=d.entries||[];
+      S.settings=Object.assign({},DEF,d.settings||{});return;}
+    var o=localStorage.getItem(LEGACY);
+    if(o){var x=JSON.parse(o);
+      S.settings=Object.assign({},DEF,x.settings||{});
+      S.entries=(x.entries||[]).map(function(e){
+        return{id:e.id,date:e.date,type:e.type||'arbeit',start:e.start,end:e.end,
+          real:Number(e.actual||e.real||0),off:Number(e.credited||e.off||0),
+          taetigkeit:e.taetigkeit||'',note:e.note||''};});
+      save();}
+  }catch(err){console.error(err);}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){tst('Speichern fehlgeschlagen');}}
+
+/* ---------- Rechnen ---------- */
+function hBet(a,b){if(!a||!b)return 0;
+  var x=a.split(':').map(Number),y=b.split(':').map(Number);
+  return Math.max(0,(y[0]+y[1]/60)-(x[0]+x[1]/60));}
+function pauseD(h){var p=Number(S.settings.pauseMin||0);
+  if(!p||h<=6)return h;return Math.max(0,h-p/60);}
+function tot(){
+  var w=S.entries.filter(function(e){return e.type==='arbeit';});
+  var o=w.reduce(function(s,e){return s+Number(e.off||0);},0);
+  var r=w.reduce(function(s,e){return s+Number(e.real||0);},0);
+  var vu=S.entries.filter(function(e){return e.type==='urlaub';}).length;
+  var sk=S.entries.filter(function(e){return e.type==='krank';}).length;
+  return{work:w,off:Math.round(o*100)/100,real:Math.round(r*100)/100,days:w.length,
+    vacUsed:vu,vacLeft:S.settings.vacationTotal-vu,sick:sk};
+}
+function byD(iso){for(var i=0;i<S.entries.length;i++)if(S.entries[i].date===iso)return S.entries[i];return null;}
+function avgReal(){
+  var w=S.entries.filter(function(e){return e.type==='arbeit'&&Number(e.real)>0;});
+  if(!w.length)return 0;
+  return w.reduce(function(s,e){return s+Number(e.real);},0)/w.length;
+}
+function realRate(){
+  if(S.settings.realMode==='avg'){var a=avgReal();return a>0?a:(Number(S.settings.realFix)||7);}
+  return Number(S.settings.realFix)||7;
+}
+function offRate(){return Number(S.settings.defOff)||8;}
+function proj(rem,per,vac){
+  if(rem<=0)return{done:true,days:0,date:null,hol:0};
+  if(!per||per<=0)return{done:false,days:null,date:null,hol:0};
+  var need=Math.ceil(rem/per);
+  var ds=S.entries.map(function(e){return e.date;}).sort();
+  var last=ds.length?ds[ds.length-1]:null;
+  var cur=fromISO((last&&last>today())?last:today());
+  var c=0,hol=0,v=vac||0,g=0;
+  while(c<need&&g<9000){
+    cur=addD(cur,1);g++;
+    if(!isWd(cur))continue;
+    var iso=toISO(cur);
+    if(holN(iso)){hol++;continue;}
+    if(byD(iso))continue;
+    if(v>0){v--;continue;}
+    c++;
+  }
+  return{done:false,days:need,date:cur,hol:hol};
+}
+function missing(){
+  var out=[],cur=fromISO(S.settings.start),end=fromISO(today()),g=0;
+  while(cur<=end&&g<5000){g++;var iso=toISO(cur);
+    if(isWd(cur)&&!holN(iso)&&!byD(iso))out.push(iso);
+    cur=addD(cur,1);}
+  return out;
+}
+function possible(){
+  var cur=fromISO(S.settings.start),end=fromISO(today()),n=0,g=0;
+  while(cur<=end&&g<5000){g++;var iso=toISO(cur);
+    if(isWd(cur)&&!holN(iso)){var e=byD(iso);
+      if(!e||(e.type!=='feiertag'&&e.type!=='frei'))n++;}
+    cur=addD(cur,1);}
+  return n;
+}
+
+/* ---------- Render ---------- */
+function render(){
+  applyTheme();
+  var t=tot(),g=S.settings.goal;
+  var po=Math.min(100,t.off/g*100),pr=Math.min(100,t.real/g*100);
+  $('oNum').textContent=n1(t.off); $('rNum').textContent=n1(t.real);
+  $('oGoal').textContent=g; $('rGoal').textContent=g;
+  $('oPct').textContent=n1(po)+' %'; $('rPct').textContent=n1(pr)+' %';
+  $('oFill').style.width=po+'%'; $('rFill').style.width=pr+'%';
+  $('hTitle').textContent=g+' Stunden';
+  $('hSince').textContent='seit '+fS(fromISO(S.settings.start));
+  $('hFoot').textContent=t.days+' Tage gearbeitet · '+t.vacUsed+' Urlaub · '+t.sick+' krank';
+  ['mA','mB'].forEach(function(id){
+    var el=$(id);el.innerHTML='';
+    [25,50,75].forEach(function(p){var s=document.createElement('i');s.style.left=p+'%';el.appendChild(s);});
+  });
+  rAlerts(t);rWeek();rProj(t);rMile(t);rStats(t);rCal();rList();rBars();rHeat();
+  renderTarget();rSet();rBk();
+}
+
+function rAlerts(t){
+  var b=$('alerts'),h='',ms=missing();
+  if(ms.length){
+    var p=ms.slice(0,4).map(function(m){return fS(fromISO(m));}).join(' · ');
+    h+='<div class="al w"><b>'+ms.length+' Praktikumstag'+(ms.length>1?'e':'')+' nicht eingetragen</b>'+p
+      +(ms.length>4?' · +'+(ms.length-4)+' weitere':'')
+      +'<div class="acts"><button class="m s" onclick="bulk()">Alle nachtragen</button>'
+      +'<button class="m" onclick="go(\'cal\')">Kalender</button></div></div>';
+  }
+  if(t.vacLeft<0)h+='<div class="al e"><b>Urlaub überzogen</b>'+Math.abs(t.vacLeft)
+    +' Tag'+(Math.abs(t.vacLeft)>1?'e':'')+' mehr genommen als dir zustehen.</div>';
+  var nh=nextHol();
+  if(nh)h+='<div class="al i"><b>'+nh.name+' fällt auf einen Praktikumstag</b>'
+    +fDE(fromISO(nh.iso))+' — bereits aus der Prognose abgezogen.</div>';
+  var lb=S.settings.lastBackup,ds=lb?Math.floor((Date.now()-lb)/864e5):null;
+  if(S.entries.length>=6&&(lb===null||ds>=14))
+    h+='<div class="al w"><b>Backup fällig</b>'+(lb?('Letztes Backup vor '+ds+' Tagen.'):'Noch nie gesichert.')
+      +'<div class="acts"><button class="m s" onclick="expJSON()">Jetzt sichern</button></div></div>';
+  b.innerHTML=h;
+}
+function nextHol(){
+  var c=fromISO(today());
+  for(var i=0;i<200;i++){c=addD(c,1);var iso=toISO(c);
+    if(isWd(c)){var n=holN(iso);if(n)return{iso:iso,name:n};}}
+  return null;
+}
+
+function rWeek(){
+  var now=fromISO(today()),dw=now.getDay(),of=dw===0?-6:1-dw,mon=addD(now,of);
+  var h='',dO=0,dR=0,plan=0,done=0;
+  for(var i=0;i<5;i++){
+    var d=addD(mon,i),iso=toISO(d),e=byD(iso),pd=isWd(d),hol=holN(iso);
+    if(pd&&!hol)plan++;
+    var c='wc',v='–';
+    if(e&&e.type==='arbeit'){c+=' on';v=n1(e.off,0);dO+=Number(e.off);dR+=Number(e.real);done++;}
+    else if(e&&(e.type==='urlaub'||e.type==='krank')){c+=' ab';v=e.type==='urlaub'?'U':'K';}
+    else if(hol||!pd){c+=' no';v='·';}
+    else if(iso>today())c+=' no';
+    h+='<div class="'+c+'"><div class="d">'+WD[d.getDay()]+'</div><div class="n serif">'+v+'</div></div>';
+  }
+  $('wk').innerHTML=h;
+  var goalW=plan*offRate();
+  $('wbar').style.width=(goalW?Math.min(100,dO/goalW*100):0)+'%';
+  $('wFoot').innerHTML=done+' von '+plan+' Tagen · <b>'+hh(dO)+'</b> von '+hh(goalW)+' offiziell · '+hh(dR)+' real';
+}
+
+function rProj(t){
+  var g=S.settings.goal,rO=Math.max(0,g-t.off),rR=Math.max(0,g-t.real);
+  var vl=Math.max(0,t.vacLeft),pw=S.settings.workdays.length||1;
+  var oR=offRate();
+  $('p1r').textContent=n1(oR)+' h / Tag';
+  var a1=proj(rO,oR,0),a2=proj(rO,oR,vl);
+  $('p1rest').textContent=rO<=0?'geschafft':hh(rO);
+  $('p1days').textContent=rO<=0?'0':a1.days+' Tage';
+  $('p1min').textContent=a1.date?fS(a1.date):'fertig';
+  $('p1max').textContent=a2.date?fS(a2.date):'fertig';
+  $('p1n').innerHTML=rO<=0?'Ziel erreicht.':('Noch ca. '+Math.ceil(a1.days/pw)+' Wochen. '
+    +(a1.hol?(a1.hol+' Feiertag'+(a1.hol>1?'e':'')+' abgezogen. '):'')
+    +'Voller Resturlaub verschiebt das Ende um '+vl+' Tage.');
+
+  var rR2=realRate(),av=avgReal();
+  $('p2r').textContent=(S.settings.realMode==='avg'?'Ø ':'')+n1(rR2)+' h / Tag';
+  var b1=proj(rR,rR2,0),b2=proj(rR,rR2,vl);
+  $('p2rest').textContent=rR<=0?'geschafft':hh(rR);
+  $('p2days').textContent=rR<=0?'0':b1.days+' Tage';
+  $('p2min').textContent=b1.date?fS(b1.date):'fertig';
+  $('p2max').textContent=b2.date?fS(b2.date):'fertig';
+  var ex=(b1.days||0)-(a1.days||0);
+  var avTxt=av>0?('Dein gemessener Schnitt liegt bei <b>'+n1(av)+' h/Tag</b>. '):'';
+  $('p2n').innerHTML=rR<=0?'Ziel erreicht.':(avTxt
+    +(S.settings.realMode==='fix'?'Gerechnet wird mit dem festen Wert '+n1(rR2)+' h/Tag. ':'Gerechnet wird mit dem Schnitt. ')
+    +(ex>0?('Das sind <b>'+ex+' Tage mehr</b> als offiziell (≈ '+n1(ex/pw)+' Wochen).'):''));
+  $('rmBtn').textContent=S.settings.realMode==='fix'
+    ?('Stattdessen mit gemessenem Schnitt rechnen'+(av>0?' ('+n1(av)+' h)':''))
+    :('Stattdessen mit festem Wert rechnen ('+n1(S.settings.realFix)+' h)');
+}
+function toggleRealMode(){
+  S.settings.realMode=S.settings.realMode==='fix'?'avg':'fix';
+  save();render();
+  tst(S.settings.realMode==='fix'?'Fester Wert aktiv':'Gemessener Schnitt aktiv');
+}
+
+function rMile(t){
+  var g=S.settings.goal,pts=[.25,.5,.75,1].map(function(p){return Math.round(g*p);});
+  var sorted=S.entries.filter(function(e){return e.type==='arbeit';})
+    .sort(function(a,b){return a.date.localeCompare(b.date);});
+  var h='';
+  pts.forEach(function(p){
+    var acc=0,hit=null;
+    for(var i=0;i<sorted.length;i++){acc+=Number(sorted[i].off||0);
+      if(acc>=p){hit=sorted[i].date;break;}}
+    var pct=Math.round(p/g*100);
+    if(hit){
+      h+='<div class="ms done"><span class="dot"></span><span class="t">'+pct+' % · <b>'+p+' h</b></span>'
+       +'<span class="dd">'+fS(fromISO(hit))+'</span></div>';
+    }else{
+      var pj=proj(p-t.off,offRate(),0);
+      h+='<div class="ms"><span class="dot"></span><span class="t">'+pct+' % · <b>'+p+' h</b></span>'
+       +'<span class="dd">ca. '+(pj.date?fS(pj.date):'—')+'</span></div>';
+    }
+  });
+  $('msBox').innerHTML=h;
+}
+
+function rStats(t){
+  $('kU').textContent=t.vacLeft;
+  $('kUs').textContent='von '+S.settings.vacationTotal+' · '+t.vacUsed+' genommen';
+  $('kK').textContent=t.sick;
+  var av=avgReal();
+  $('kA').textContent=av>0?n1(av):'—';
+  $('kAs').textContent=t.days?('über '+t.days+' Tage'):'noch keine Daten';
+  var d=t.real-t.off;
+  $('kD').textContent=(d>=0?'+':'')+n1(d)+' h';
+
+  var w=t.work.filter(function(e){return Number(e.real)>0;});
+  var po=possible();
+  $('sQ').textContent=po?(Math.round(t.days/po*100)+' %'):'—';
+  $('sMiss').textContent=missing().length+' Tage';
+  if(w.length){
+    var s=w.slice().sort(function(a,b){return b.real-a.real;});
+    $('sMax').textContent=hh(s[0].real)+' · '+fS(fromISO(s[0].date));
+    $('sMin').textContent=hh(s[s.length-1].real)+' · '+fS(fromISO(s[s.length-1].date));
+    var c={};w.forEach(function(e){if(e.end)c[e.end]=(c[e.end]||0)+1;});
+    var top=Object.keys(c).map(function(k){return[k,c[k]];}).sort(function(a,b){return b[1]-a[1];})[0];
+    $('sEnd').textContent=top?(top[0]+' Uhr ('+top[1]+'×)'):'—';
+  }else{['sMax','sMin','sEnd'].forEach(function(i){$(i).textContent='—';});}
+  $('sW').textContent=Math.max(0,Math.floor((fromISO(today())-fromISO(S.settings.start))/6048e5));
+}
+
+function rBars(){
+  var m={};
+  S.entries.filter(function(e){return e.type==='arbeit';}).forEach(function(e){
+    var k=e.date.slice(0,7);if(!m[k])m[k]={o:0,r:0};
+    m[k].o+=Number(e.off||0);m[k].r+=Number(e.real||0);});
+  var ks=Object.keys(m).sort(),el=$('mBars');
+  if(!ks.length){el.innerHTML='<div class="note" style="margin:0">Noch keine Daten.</div>';return;}
+  var mx=1;ks.forEach(function(k){mx=Math.max(mx,m[k].o,m[k].r);});
+  el.innerHTML=ks.map(function(k){
+    var p=k.split('-'),l=MON[Number(p[1])-1].slice(0,3)+' '+p[0].slice(2);
+    return '<div class="bar"><span class="lb">'+l+'</span><span class="bg">'
+      +'<i class="f1" style="width:'+(m[k].o/mx*100)+'%"></i>'
+      +'<i class="f2" style="width:'+(m[k].r/mx*100)+'%"></i></span>'
+      +'<span class="vl">'+n1(m[k].o)+' / '+n1(m[k].r)+'</span></div>';}).join('');
+}
+
+function rHeat(){
+  var st=fromISO(S.settings.start);
+  var dw=st.getDay(),of=dw===0?-6:1-dw,cur=addD(st,of);
+  var end=addD(st,371),h='',mh='',lastMo=-1;
+  var guard=0;
+  while(cur<=end&&guard<70){
+    guard++;
+    var col='',mo=cur.getMonth();
+    mh+='<span>'+(mo!==lastMo?MON[mo].slice(0,3):'')+'</span>';
+    lastMo=mo;
+    for(var i=0;i<5;i++){
+      var d=addD(cur,i),iso=toISO(d),e=byD(iso),hol=holN(iso);
+      var c='hmc',ti=fS(d);
+      if(iso<toISO(st)){c+=' fut';}
+      else if(e){c+=' '+e.type;ti+=' · '+e.type;}
+      else if(hol){c+=' feiertag';ti+=' · '+hol;}
+      else if(isWd(d)&&iso<=today()){c+=' open';ti+=' · nicht eingetragen';}
+      else if(isWd(d)){c+=' fut';}
+      else{c+=' fut';}
+      col+='<div class="'+c+'" title="'+ti+'"></div>';
+    }
+    h+='<div class="hmw">'+col+'</div>';
+    cur=addD(cur,7);
+  }
+  $('hm').innerHTML=h;$('hmMo').innerHTML=mh;
+}
+
+/* ---------- Kalender ---------- */
+function calMove(n){calCur=new Date(calCur.getFullYear(),calCur.getMonth()+n,1);rCal();}
+function calToday(){calCur=fromISO(today());rCal();}
+function toggleMulti(){
+  multiOn=!multiOn;selSet={};
+  $('selbar').classList.toggle('on',multiOn);
+  $('multiBtn').textContent=multiOn?'Auswahl beenden':'Mehrere Tage markieren';
+  $('multiBtn').classList.toggle('s',multiOn);
+  rCal();updSel();
+}
+function cellTap(iso){
+  if(multiOn){
+    if(selSet[iso])delete selSet[iso];else selSet[iso]=1;
+    rCal();updSel();
+  }else openForm(iso);
+}
+function updSel(){
+  var n=Object.keys(selSet).length;
+  $('selTxt').textContent=n+' Tag'+(n===1?'':'e')+' markiert';
+}
+function applyMulti(type){
+  var ks=Object.keys(selSet);
+  if(!ks.length){tst('Keine Tage markiert');return;}
+  if(type==='del'){
+    S.entries=S.entries.filter(function(e){return ks.indexOf(e.date)<0;});
+  }else{
+    ks.forEach(function(d,i){
+      S.entries=S.entries.filter(function(e){return e.date!==d;});
+      S.entries.push({id:'e'+d+'-'+(Date.now()+i),date:d,type:type,
+        start:null,end:null,real:0,off:0,taetigkeit:'',note:''});
+    });
+  }
+  S.entries.sort(function(a,b){return a.date.localeCompare(b.date);});
+  selSet={};save();render();updSel();
+  tst(ks.length+' Tage aktualisiert');
+}
+function rCal(){
+  var y=calCur.getFullYear(),m=calCur.getMonth();
+  $('calMo').textContent=MON[m]+' '+y;
+  $('calHd').innerHTML=['Mo','Di','Mi','Do','Fr','Sa','So'].map(function(d){
+    return '<div class="ch">'+d+'</div>';}).join('');
+  var f=new Date(y,m,1),dw=f.getDay(),lead=dw===0?6:dw-1;
+  var cur=addD(f,-lead),h='',mO=0,mR=0,mD=0,mA=0;
+  for(var i=0;i<42;i++){
+    var iso=toISO(cur),e=byD(iso),im=cur.getMonth()===m,hol=holN(iso);
+    var c='cc';
+    if(im)c+=' im';
+    if(e)c+=' '+e.type;
+    else if(hol&&im)c+=' feiertag';
+    else if(isWd(cur)&&im)c+=' pd';
+    if(iso===today())c+=' today';
+    if(selSet[iso])c+=' sel';
+    var s='';
+    if(e&&e.type==='arbeit')s='<span class="h">'+n1(e.off,0)+'h</span>';
+    else if(hol&&im&&!e)s='<span class="h">F</span>';
+    h+='<button class="'+c+'" onclick="cellTap(\''+iso+'\')">'+cur.getDate()+s+'</button>';
+    if(im&&e){if(e.type==='arbeit'){mO+=Number(e.off);mR+=Number(e.real);mD++;}
+      else if(e.type==='urlaub'||e.type==='krank')mA++;}
+    cur=addD(cur,1);
+  }
+  $('calGr').innerHTML=h;
+  $('cmO').textContent=hh(mO);$('cmR').textContent=hh(mR);
+  $('cmD').textContent=mD;$('cmA').textContent=mA;
+}
+
+/* ---------- Liste ---------- */
+function rList(){
+  var ts=['alle','arbeit','urlaub','krank','feiertag','frei','schule'];
+  var lb={alle:'Alle',arbeit:'Gearbeitet',urlaub:'Urlaub',krank:'Krank',
+    feiertag:'Feiertag',frei:'Betrieb zu',schule:'Schule'};
+  $('chips').innerHTML=ts.map(function(t){
+    return '<button class="chip '+(filt===t?'on':'')+'" onclick="setF(\''+t+'\')">'+lb[t]+'</button>';}).join('');
+  var q=($('srch').value||'').toLowerCase().trim();
+  var l=S.entries.filter(function(e){
+    if(filt!=='alle'&&e.type!==filt)return false;
+    if(q){var s=((e.taetigkeit||'')+' '+(e.note||'')).toLowerCase();
+      if(s.indexOf(q)<0)return false;}
+    return true;}).sort(function(a,b){return b.date.localeCompare(a.date);});
+  var el=$('list');
+  if(!l.length){el.innerHTML='<div class="mt0">Keine Einträge gefunden.</div>';return;}
+  var de={urlaub:'Urlaubstag',krank:'Krankheitstag · kein Urlaubsabzug',
+    feiertag:'Feiertag',frei:'Betrieb geschlossen',schule:'Schultag'};
+  el.innerHTML=l.map(function(e){
+    var d=fromISO(e.date),mt;
+    if(e.type==='arbeit'){mt='<b>'+n1(e.off)+' h</b> offiziell · '+n1(e.real)+' h real';
+      if(e.start&&e.end)mt+=' · '+e.start+'–'+e.end;}
+    else mt=de[e.type]||'';
+    return '<div class="en"><div class="bd" onclick="openForm(\''+e.date+'\')">'
+      +'<div class="d"><span class="tag '+e.type+'">'+e.type+'</span>'+fDE(d)+'</div>'
+      +'<div class="mt">'+mt+'</div>'
+      +(e.taetigkeit?'<div class="tk">'+esc(e.taetigkeit)+'</div>':'')
+      +(e.note?'<div class="tk">'+esc(e.note)+'</div>':'')
+      +'</div><button class="x" onclick="delE(\''+e.id+'\')">×</button></div>';}).join('');
+}
+function setF(t){filt=t;rList();}
+
+function renderTarget(){
+  var v=$('tgt').value,out=$('tgtOut');
+  if(!v){out.textContent='Datum wählen, um zu sehen ob es reicht.';return;}
+  var cur=fromISO(today()),end=fromISO(v),av=0,g=0;
+  while(cur<end&&g<5000){g++;cur=addD(cur,1);var iso=toISO(cur);
+    if(!isWd(cur))continue;if(holN(iso))continue;
+    var e=byD(iso);if(e&&e.type!=='arbeit')continue;av++;}
+  var t=tot();
+  var nO=Math.ceil(Math.max(0,S.settings.goal-t.off)/offRate());
+  var nR=Math.ceil(Math.max(0,S.settings.goal-t.real)/realRate());
+  var okO=av>=nO,okR=av>=nR;
+  out.innerHTML='Bis dahin <b>'+av+' Praktikumstage</b> verfügbar (Feiertage abgezogen).<br>'
+   +'<span style="color:'+(okO?'var(--green)':'var(--thread)')+'">Offiziell: '+(okO?'reicht':'reicht NICHT')
+   +' — '+nO+' nötig'+(okO?(', '+(av-nO)+' Tage Puffer'):(', es fehlen '+(nO-av)+' Tage'))+'.</span><br>'
+   +'<span style="color:'+(okR?'var(--green)':'var(--thread)')+'">Real: '+(okR?'reicht':'reicht NICHT')
+   +' — '+nR+' nötig'+(okR?(', '+(av-nR)+' Tage Puffer'):(', es fehlen '+(nR-av)+' Tage'))+'.</span>';
+}
+
+/* ---------- Formular ---------- */
+function tkTop(){
+  var c={};
+  S.entries.forEach(function(e){var t=(e.taetigkeit||'').trim();
+    if(t)c[t]=(c[t]||0)+1;});
+  return Object.keys(c).map(function(k){return[k,c[k]];})
+    .sort(function(a,b){return b[1]-a[1];}).slice(0,5).map(function(x){return x[0];});
+}
+function rTkChips(){
+  var t=tkTop(),el=$('tkChips');
+  if(!t.length){el.innerHTML='';return;}
+  el.innerHTML=t.map(function(x){
+    var s=x.length>26?x.slice(0,26)+'…':x;
+    return '<button class="m" onclick="useTk('+JSON.stringify(x).replace(/"/g,'&quot;')+')">'+esc(s)+'</button>';}).join('');
+}
+function useTk(t){$('fT').value=t;}
+function openForm(iso){
+  var d=iso||today();editId=null;
+  var ex=byD(d);
+  $('fTitle').textContent=ex?'Tag bearbeiten':'Tag eintragen';
+  $('fDate').value=d;
+  rTkChips();
+  if(ex){
+    editId=ex.id;setType(ex.type);
+    $('fS').value=ex.start||S.settings.defStart;
+    $('fE').value=ex.end||S.settings.defEnd;
+    $('fO').value=(ex.off!=null)?ex.off:S.settings.defOff;
+    $('fR').value=(ex.real!=null)?ex.real:0;
+    $('fT').value=ex.taetigkeit||'';$('fN').value=ex.note||'';
+    $('fRh').textContent='Aus Beginn/Ende berechnet.';
+  }else{
+    var hol=holN(d);
+    setType(hol?'feiertag':'arbeit');
+    $('fS').value=S.settings.defStart;$('fE').value=S.settings.defEnd;
+    $('fO').value=S.settings.defOff;$('fT').value='';$('fN').value=hol||'';
+    recalc();
+  }
+  onDate();
+  $('ov').classList.add('on');
+}
+function closeForm(){$('ov').classList.remove('on');}
+function setType(t){
+  curType=t;
+  var b=document.querySelectorAll('.tg button[data-t]');
+  for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-t')===t);
+  $('wBlock').style.display=(t==='arbeit')?'block':'none';
+}
+function pre(a,b){$('fS').value=a;$('fE').value=b;recalc();}
+function recalc(){
+  var raw=hBet($('fS').value,$('fE').value),net=pauseD(raw);
+  $('fR').value=Math.round(net*100)/100;
+  $('fRh').textContent=(S.settings.pauseMin&&raw>6)
+    ?(n1(raw)+' h anwesend − '+S.settings.pauseMin+' Min Pause'):'Aus Beginn/Ende berechnet.';
+}
+function onDate(){
+  var d=$('fDate').value,w=$('fWarn');
+  if(!d){w.innerHTML='';return;}
+  var dt=fromISO(d),h='',hol=holN(d);
+  if(hol)h+='<div class="al i" style="margin:0 0 11px">'+hol+' — gesetzlicher Feiertag in Hessen.</div>';
+  else if(!isWd(dt))h+='<div class="al w" style="margin:0 0 11px">'+WD[dt.getDay()]+' ist normalerweise kein Praktikumstag.</div>';
+  var ex=byD(d);
+  if(ex&&ex.id!==editId)h+='<div class="al e" style="margin:0 0 11px">Für diesen Tag gibt es schon einen Eintrag. Speichern überschreibt ihn.</div>';
+  w.innerHTML=h;
+}
+function saveEntry(){
+  var d=$('fDate').value;
+  if(!d){tst('Datum fehlt');return;}
+  var w=curType==='arbeit';
+  var e={id:editId||('e'+d+'-'+Date.now()),date:d,type:curType,
+    start:w?$('fS').value:null,end:w?$('fE').value:null,
+    real:w?Math.round(Number($('fR').value||0)*100)/100:0,
+    off:w?Number($('fO').value||0):0,
+    taetigkeit:$('fT').value.trim(),note:$('fN').value.trim()};
+  S.entries=S.entries.filter(function(x){return x.date!==d||x.id===e.id;});
+  var i=-1;for(var j=0;j<S.entries.length;j++)if(S.entries[j].id===e.id){i=j;break;}
+  if(i>=0)S.entries[i]=e;else S.entries.push(e);
+  S.entries.sort(function(a,b){return a.date.localeCompare(b.date);});
+  save();render();closeForm();tst(fS(fromISO(d))+' gespeichert');
+}
+function quickToday(){
+  var d=today(),ex=byD(d);
+  if(ex){openForm(d);tst('Für heute gibt es schon einen Eintrag');return;}
+  var raw=hBet(S.settings.defStart,S.settings.defEnd);
+  S.entries.push({id:'e'+d+'-'+Date.now(),date:d,type:'arbeit',
+    start:S.settings.defStart,end:S.settings.defEnd,
+    real:Math.round(pauseD(raw)*100)/100,off:Number(S.settings.defOff),
+    taetigkeit:'',note:''});
+  S.entries.sort(function(a,b){return a.date.localeCompare(b.date);});
+  save();render();
+  tst('Heute eingetragen · '+n1(S.settings.defOff)+' h',' Details',function(){openForm(d);});
+}
+function delE(id){
+  var e=null;
+  for(var i=0;i<S.entries.length;i++)if(S.entries[i].id===id){e=S.entries[i];break;}
+  if(!e)return;
+  lastDel=e;S.entries=S.entries.filter(function(x){return x.id!==id;});
+  save();render();
+  tst(fS(fromISO(e.date))+' gelöscht','Rückgängig',function(){
+    S.entries.push(lastDel);S.entries.sort(function(a,b){return a.date.localeCompare(b.date);});
+    save();render();});
+}
+function bulk(){
+  var ms=missing();if(!ms.length)return;
+  if(!confirm(ms.length+' Tage als Standardtag eintragen?\n\n'+S.settings.defStart+'–'
+    +S.settings.defEnd+' · '+S.settings.defOff+' h offiziell\n\nDanach einzeln anpassbar.'))return;
+  var raw=hBet(S.settings.defStart,S.settings.defEnd);
+  ms.forEach(function(d,i){
+    S.entries.push({id:'e'+d+'-'+(Date.now()+i),date:d,type:'arbeit',
+      start:S.settings.defStart,end:S.settings.defEnd,
+      real:Math.round(pauseD(raw)*100)/100,off:Number(S.settings.defOff),
+      taetigkeit:'',note:'nachgetragen'});});
+  S.entries.sort(function(a,b){return a.date.localeCompare(b.date);});
+  save();render();tst(ms.length+' Tage nachgetragen');
+}
+
+/* ---------- Theme ---------- */
+function applyTheme(){
+  var t=S.settings.theme||'light';
+  if(t==='auto')t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);
+  var mt=document.querySelector('meta[name="theme-color"]');
+  if(mt)mt.setAttribute('content',t==='dark'?'#1B2A21':'#22362A');
+}
+function setTheme(v){S.settings.theme=v;save();applyTheme();}
+
+/* ---------- Einstellungen ---------- */
+function rSet(){
+  $('sTheme').value=S.settings.theme||'light';
+  $('sStart').value=S.settings.start;$('sGoal').value=S.settings.goal;
+  $('sVac').value=S.settings.vacationTotal;$('sDs').value=S.settings.defStart;
+  $('sDe').value=S.settings.defEnd;$('sDo').value=S.settings.defOff;
+  $('sRm').value=S.settings.realMode;$('sRf').value=S.settings.realFix;
+  $('sPa').value=String(S.settings.pauseMin);
+  $('sRfWrap').style.display=S.settings.realMode==='fix'?'block':'none';
+  $('wdP').innerHTML=[1,2,3,4,5].map(function(d){
+    return '<button class="'+(S.settings.workdays.indexOf(d)>=0?'on':'')+'" onclick="tgWd('+d+')">'+WD[d]+'</button>';}).join('');
+}
+function tgWd(d){
+  var w=S.settings.workdays,i=w.indexOf(d);
+  if(i>=0){if(w.length>1)w.splice(i,1);}else w.push(d);
+  w.sort();save();render();
+}
+function saveSettings(){
+  S.settings.start=$('sStart').value||DEF.start;
+  S.settings.goal=Number($('sGoal').value)||800;
+  S.settings.vacationTotal=Number($('sVac').value)||0;
+  S.settings.defStart=$('sDs').value||'09:00';
+  S.settings.defEnd=$('sDe').value||'16:00';
+  S.settings.defOff=Number($('sDo').value)||8;
+  S.settings.realMode=$('sRm').value||'fix';
+  S.settings.realFix=Number($('sRf').value)||7;
+  S.settings.pauseMin=Number($('sPa').value)||0;
+  S.settings.theme=$('sTheme').value||'light';
+  save();render();tst('Einstellungen gespeichert');
+}
+
+/* ---------- Export ---------- */
+function dl(n,c,m){
+  var b=new Blob([c],{type:m||'text/plain;charset=utf-8'});
+  var u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=n;document.body.appendChild(a);a.click();
+  document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u);},2000);
+}
+function expJSON(){
+  S.settings.lastBackup=Date.now();save();
+  dl('praktikum-backup-'+today()+'.json',JSON.stringify(S,null,2),'application/json');
+  render();tst('Backup gespeichert');
+}
+function impJSON(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      if(!d.entries)throw new Error('kein gültiges Backup');
+      if(!confirm('Backup mit '+d.entries.length+' Einträgen laden?\nAktuelle Daten werden ersetzt.'))return;
+      S.entries=d.entries;S.settings=Object.assign({},DEF,d.settings||{});
+      save();render();tst('Backup geladen');
+    }catch(err){alert('Datei konnte nicht gelesen werden: '+err.message);}};
+  r.readAsText(f);ev.target.value='';
+}
+function expCSV(){
+  var hd='Datum;Wochentag;Art;Beginn;Ende;Offiziell (h);Real (h);Taetigkeit;Notiz';
+  var rw=S.entries.slice().sort(function(a,b){return a.date.localeCompare(b.date);}).map(function(e){
+    var d=fromISO(e.date);
+    return [fS(d),WD[d.getDay()],e.type,e.start||'',e.end||'',n1(e.off),n1(e.real),
+      (e.taetigkeit||'').replace(/[;\n\r]/g,' '),(e.note||'').replace(/[;\n\r]/g,' ')].join(';');});
+  var t=tot();rw.push('');rw.push('SUMME;;;;;'+n1(t.off)+';'+n1(t.real)+';;');
+  dl('praktikum-stunden-'+today()+'.csv','\uFEFF'+[hd].concat(rw).join('\r\n'),'text/csv;charset=utf-8');
+}
+function isoWeek(d){
+  var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  var dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);
+  var y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));
+  return Math.ceil(((t-y0)/864e5+1)/7);
+}
+function expBericht(){
+  var w=S.entries.slice().sort(function(a,b){return a.date.localeCompare(b.date);});
+  var gr={},or=[];
+  w.forEach(function(e){var d=fromISO(e.date),k='KW '+isoWeek(d)+' / '+d.getFullYear();
+    if(!gr[k]){gr[k]=[];or.push(k);}gr[k].push(e);});
+  var o='PRAKTIKUMSBERICHT — Buchbinderei Diller, Frankfurt am Main\n';
+  o+='Jahrespraktikum FOS Medienproduktionstechnik, August-Bebel-Schule Offenbach\n';
+  o+='Zeitraum ab '+fS(fromISO(S.settings.start))+'\nStand: '+fS(new Date())+'\n';
+  o+=new Array(65).join('=')+'\n\n';
+  or.forEach(function(k){
+    var l=gr[k];
+    var wo=l.reduce(function(s,e){return s+Number(e.off||0);},0);
+    var wr=l.reduce(function(s,e){return s+Number(e.real||0);},0);
+    o+=k+'   —   '+n1(wo)+' h offiziell / '+n1(wr)+' h real\n'+new Array(65).join('-')+'\n';
+    l.forEach(function(e){
+      var d=fromISO(e.date);o+=fDE(d);
+      if(e.type==='arbeit')o+='   '+e.start+'–'+e.end+'   '+n1(e.off)+' h\n';
+      else o+='   ['+e.type.toUpperCase()+']\n';
+      if(e.taetigkeit)o+='   Tätigkeit: '+e.taetigkeit+'\n';
+      if(e.note)o+='   Notiz: '+e.note+'\n';
+      o+='\n';});
+    o+='\n';});
+  var t=tot();
+  o+=new Array(65).join('=')+'\n';
+  o+='GESAMT: '+n1(t.off)+' h offiziell · '+n1(t.real)+' h real · '+t.days+' Anwesenheitstage\n';
+  o+='Urlaub: '+t.vacUsed+' von '+S.settings.vacationTotal+' · Krank: '+t.sick+' Tage\n';
+  o+='Ziel '+S.settings.goal+' h — noch offen: '+n1(Math.max(0,S.settings.goal-t.off))+' h (offiziell)\n';
+  dl('berichtsheft-'+today()+'.txt',o,'text/plain;charset=utf-8');
+}
+function printNw(){
+  var t=tot();
+  var rw=S.entries.slice().sort(function(a,b){return a.date.localeCompare(b.date);}).map(function(e){
+    var d=fromISO(e.date);
+    return '<tr><td>'+fS(d)+'</td><td>'+WD[d.getDay()]+'</td><td>'+e.type+'</td><td>'+(e.start||'')
+      +'</td><td>'+(e.end||'')+'</td><td style="text-align:right">'+(e.type==='arbeit'?n1(e.off):'')
+      +'</td><td style="text-align:right">'+(e.type==='arbeit'?n1(e.real):'')
+      +'</td><td>'+esc(e.taetigkeit||'')+'</td></tr>';}).join('');
+  $('pr').innerHTML='<h2 style="font-family:Georgia,serif;margin:0 0 6px">Stundennachweis Jahrespraktikum</h2>'
+    +'<p style="font-size:11px;margin:0 0 12px">Buchbinderei Diller, Frankfurt am Main · '
+    +'FOS Medienproduktionstechnik, August-Bebel-Schule Offenbach<br>Zeitraum ab '
+    +fS(fromISO(S.settings.start))+' · Stand '+fS(new Date())+'</p>'
+    +'<table><thead><tr><th>Datum</th><th>Tag</th><th>Art</th><th>Von</th><th>Bis</th>'
+    +'<th>Offiziell</th><th>Real</th><th>Tätigkeit</th></tr></thead><tbody>'+rw
+    +'<tr style="font-weight:bold"><td colspan="5">Summe</td><td style="text-align:right">'+n1(t.off)
+    +'</td><td style="text-align:right">'+n1(t.real)+'</td><td></td></tr></tbody></table>'
+    +'<p style="font-size:11px;margin-top:26px">Datum, Unterschrift Betrieb: _____________________________</p>';
+  window.print();
+}
+function rBk(){
+  var lb=S.settings.lastBackup;
+  $('bkInfo').textContent=lb?('Letztes Backup: '+fS(new Date(lb))):'Noch kein Backup erstellt.';
+}
+function wipe(){
+  if(!confirm('Wirklich ALLE Einträge und Einstellungen löschen?'))return;
+  if(!confirm('Sicher? Erstelle vorher lieber ein Backup.'))return;
+  localStorage.removeItem(KEY);localStorage.removeItem(LEGACY);
+  S={entries:[],settings:Object.assign({},DEF)};save();render();tst('Alles gelöscht');
+}
+
+/* ---------- UI ---------- */
+function go(v){
+  var vs=document.querySelectorAll('.view');
+  for(var i=0;i<vs.length;i++)vs[i].classList.remove('active');
+  $('v-'+v).classList.add('active');
+  var b=document.querySelectorAll('nav.tb button');
+  for(var j=0;j<b.length;j++)b[j].classList.toggle('on',b[j].getAttribute('data-v')===v);
+  if(v!=='cal'&&multiOn)toggleMulti();
+  window.scrollTo(0,0);
+}
+function tst(m,btn,fn){
+  var t=$('tst');$('tstM').textContent=m;
+  var b=$('tstB');
+  if(btn){b.textContent=btn;b.style.display='';tFn=fn;}else{b.style.display='none';tFn=null;}
+  t.classList.add('on');clearTimeout(tTimer);
+  tTimer=setTimeout(function(){t.classList.remove('on');},btn?6000:2600);
+}
+function tstAct(){if(tFn)tFn();$('tst').classList.remove('on');}
+
+/* ---------- Init ---------- */
+load();
+calCur=fromISO(today());
+render();
+if(window.matchMedia){
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener)mq.addEventListener('change',applyTheme);
+}
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
+</script>
+</body>
+</html>
