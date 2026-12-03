@@ -1,20 +1,24 @@
-const CACHE = 'praktikum-tracker-v5';
+// Praktikum Tracker v4 — Service Worker
+// Bei jedem Update die Versionsnummer hochzählen, sonst bleibt die alte Version im Cache.
+const CACHE = 'praktikum-tracker-v6';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg',
-  './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
+  './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+  // Einzeln cachen: fehlt eine Datei, scheitert nicht die ganze Installation
+  e.waitUntil(caches.open(CACHE).then(c =>
+    Promise.all(FILES.map(f => c.add(f).catch(() => null)))
+  ));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-  ));
-  self.clients.claim();
+    Promise.all(keys.filter(k => k.startsWith('praktikum-tracker') && k !== CACHE).map(k => caches.delete(k)))
+  ).then(() => self.clients.claim()));
 });
 
-// Network-first fuer index.html (damit Updates ankommen), Cache-first fuer Rest
+// Network-first für die Seite (damit Updates ankommen), Cache-first für den Rest
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
@@ -23,8 +27,7 @@ self.addEventListener('fetch', e => {
   if (e.request.mode === 'navigate' || url.pathname.endsWith('index.html')) {
     e.respondWith(
       fetch(e.request).then(r => {
-        const copy = r.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
+        if (r && r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
         return r;
       }).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
     );
