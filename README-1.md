@@ -1,38 +1,32 @@
-# Praktikum Tracker — Buchbinderei Diller
+# Praktikum Tracker v4 — Buchbinderei Diller
 
-Stundentracking fuer das Jahrespraktikum (FOS Medienproduktionstechnik,
-August-Bebel-Schule Offenbach). Laeuft als PWA komplett offline im Browser.
+Stundentracking für das Jahrespraktikum (FOS Medienproduktionstechnik,
+August-Bebel-Schule Offenbach). Läuft als PWA komplett offline im Browser.
 
-## Kernidee: zwei parallele Zaehler
+## Was v4 anders macht
 
-| | Was es zaehlt | Wofuer |
-|---|---|---|
-| **Offiziell** | Pauschal 8 h pro Anwesenheitstag, egal wann du gehst | Betrieb + Schule, zaehlt fuer die 800 h |
-| **Real** | Echte Anwesenheitszeit aus Beginn/Ende | Nur fuer dich, zur Kontrolle |
+- Neues Design: Ultramarin auf Papierweiß, große Schrift, hell und dunkel
+- Startseite zeigt nur das Wichtige: Prozent, Stunden, Tage da, Tage noch, Fertig-Datum
+- Die Naht: 100 Stiche = 100 Praktikumstage à 8 h, jede Reihe ein Viertel (200 h)
+- 3 Bereiche statt 4: Übersicht, Tage (Kalender + Einträge), Statistik
+- Zwischen den Bereichen wischen
+- Einstellungen, Backup und Export im Zahnrad oben rechts
+- Liquid Glass als Option (Einstellungen > Darstellung)
+- Standardzeit jetzt 8–15 Uhr (7 h vor Ort + 1 h Lehrer = 8 h offiziell)
 
-Beide laufen unabhaengig auf 800 h zu und haben eine eigene Prognose
-mit eigenem voraussichtlichen Enddatum.
+## Daten
 
-## Auf GitHub Pages hochladen
+Gleicher Speicherschlüssel und gleiches Format wie v3 (`diller-praktikum-v2`).
+Backups aus v3 lassen sich direkt laden, Backups aus v4 auch in v3.
+Läuft die neue Version unter derselben github.io-Adresse, sind die Daten sofort da.
 
-1. Neues Repository anlegen, z. B. `praktikum-tracker` (public)
-2. Diese 4 Dateien ins Root hochladen:
-   `index.html` · `manifest.json` · `sw.js` · `icon.svg`
-3. Settings → Pages → Source: `Deploy from a branch` → Branch `main`, Ordner `/ (root)` → Save
-4. Nach ~1 Minute erreichbar unter
-   `https://DEIN-NAME.github.io/praktikum-tracker/`
-5. Auf dem Handy oeffnen → Teilen/Menue → **Zum Home-Bildschirm hinzufuegen**
+## Auf GitHub Pages
 
-## Wichtig: Backups
+Diese Dateien ins Root des Repos: `index.html`, `manifest.json`, `sw.js`,
+`icon.svg`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png`, `apple-touch-icon.png`.
+Bei jedem Update in `sw.js` die Cache-Version hochzählen.
 
-Die Daten liegen ausschliesslich im localStorage dieses Browsers.
-Browserdaten loeschen = Daten weg. Unter **Mehr → Datensicherung**
-regelmaessig ein Backup als `.json` speichern. Die App erinnert alle
-14 Tage daran.
+## Backups
 
-## Update einspielen
-
-Neue `index.html` ins Repo hochladen. Der Service Worker holt sich die
-neue Version beim naechsten Start automatisch (Network-first fuer HTML).
-Bestehende Eintraege bleiben erhalten, weil sie im localStorage liegen
-und nicht in der Datei.
+Daten liegen nur im localStorage dieses Browsers. Zahnrad > Backup speichern.
+Die App erinnert alle 14 Tage daran.
