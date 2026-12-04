@@ -1,6 +1,6 @@
 // Praktikum Tracker v4 — Service Worker
 // Bei jedem Update die Versionsnummer hochzählen, sonst bleibt die alte Version im Cache.
-const CACHE = 'praktikum800-v1';
+const CACHE = 'praktikum800-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg',
   './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png'];
 

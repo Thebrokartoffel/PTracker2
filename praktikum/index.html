@@ -436,6 +436,33 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
   th,td{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}
   th{background:#eee}
 }
+
+/* ===== Vereinfachung v5 ===== */
+.top{min-height:calc(var(--safe-t) + 60px)}
+.who b{font-size:16px;font-weight:600;color:var(--ink-3)}
+.hero{margin-top:26px}
+.hsub{margin-top:18px;font-size:20px}
+.obar{height:10px;border-radius:5px;background:var(--fill);overflow:hidden;margin-top:22px}
+.obar i{display:block;height:100%;width:0;border-radius:5px;background:var(--accent);transition:width .9s var(--ease)}
+.real{display:flex;justify-content:space-between;align-items:baseline;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+.real .rl{font-size:18px;font-weight:500;color:var(--ink-2)}
+.real .rv{font-size:26px}
+.rnote{margin:2px 0 0;font-size:16px}
+.facts{display:block;margin-top:34px;padding:0;background:none}
+.fact,.fact:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-left:0;border-top:1px solid var(--line)}
+.fact .fl{font-size:18px;color:var(--ink-2);font-weight:500}
+.fact .fv{margin:0;font-size:18px;color:var(--ink-3);text-align:right}
+.fact .fv b{display:inline;font-size:26px;margin-right:.3em}
+.act{margin-top:34px}
+.alerts{margin-top:16px}
+.fdet summary{font-size:16px}
+.fdet .find{padding:0 12px 12px}
+.mega{margin-top:30px}
+.mega summary{font-size:17px}
+.megab{padding:0 16px 22px}
+.mega .surface{background:var(--bg)}
+.mega .blk .bh h2{font-size:19px}
+[data-glass="on"] .real,[data-glass="on"] .fact{border-color:var(--glass-brd)}
 </style>
 </head>
 <body>
@@ -447,23 +474,24 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 <section class="page" id="p0" aria-label="Übersicht">
 <div class="pin">
   <header class="top">
-    <div class="who"><b>Buchbinderei Diller</b><span id="hSince">Praktikum seit —</span></div>
+    <div class="who"><b>Buchbinderei Diller</b><span id="hSince" hidden>Praktikum seit —</span></div>
     <button class="ibtn" data-act="settings" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
 
   <section class="hero" aria-label="Fortschritt">
     <p class="big num"><span id="oPct">0</span><span class="u">%</span></p>
-    <p class="hsub"><b id="oNum">0</b> von <span id="oGoal">800</span> Stunden offiziell</p>
-    <div class="seam" id="seam" role="img" aria-label=""></div>
+    <p class="hsub"><b id="oNum">0</b> von <span id="oGoal">800</span> Stunden</p>
+    <div class="obar" aria-hidden="true"><i id="oFill"></i></div>
+    <div class="seam" id="seam" role="img" aria-label="" hidden></div>
     <div class="real">
-      <span class="rl">Real</span>
-      <div class="rbar"><i id="rFill"></i></div>
+      <span class="rl">Real vor Ort</span>
+      <div class="rbar" hidden><i id="rFill"></i></div>
       <span class="rv num"><span id="rPct">0</span><small>%</small></span>
     </div>
     <p class="rnote" id="rNote"></p>
   </section>
 
-  <section class="facts surface" aria-label="Kurz gesagt">
+  <section class="facts" aria-label="Kurz gesagt">
     <div class="fact"><span class="fl">Da gewesen</span><span class="fv"><b id="fDays">0</b>Tage</span></div>
     <div class="fact"><span class="fl">Noch</span><span class="fv"><b id="fLeft">0</b>Tage</span></div>
     <div class="fact"><span class="fl">Fertig</span><span class="fv"><b id="fEnd">—</b></span></div>
@@ -477,7 +505,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 
   <div class="alerts" id="alerts"></div>
 
-  <section class="blk">
+  <section class="blk" hidden>
     <div class="bh"><h2>Diese Woche</h2><span class="meta" id="wSum"></span></div>
     <div class="week surface" id="wk"></div>
   </section>
@@ -509,7 +537,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
     <span><i class="i-kr"></i>Krank</span><span><i class="i-op"></i>Offen</span>
   </div>
 
-  <div class="minis surface" aria-label="Monatsbilanz">
+  <div class="minis surface" aria-label="Monatsbilanz" hidden>
     <div class="mini"><b id="cmO">0</b><span>offiziell</span></div>
     <div class="mini"><b id="cmR">0</b><span>real</span></div>
     <div class="mini"><b id="cmD">0</b><span>Tage da</span></div>
@@ -518,6 +546,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 
   <section class="blk">
     <div class="bh"><h2 id="listTitle">Einträge</h2><span class="meta" id="listMeta"></span></div>
+    <details class="more surface fdet"><summary>Suchen und filtern</summary>
     <div class="find">
       <input type="search" id="srch" placeholder="Suchen" aria-label="Tätigkeit oder Notiz suchen" autocomplete="off">
       <select id="flt" aria-label="Art filtern">
@@ -525,6 +554,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
         <option value="krank">Krank</option><option value="feiertag">Feiertag</option><option value="frei">Betrieb zu</option><option value="schule">Schule</option>
       </select>
     </div>
+    </details>
     <div class="list surface" id="list"></div>
   </section>
 </div>
@@ -538,21 +568,29 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
     <button class="ibtn" data-act="settings" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
 
-  <section class="blk" style="margin-top:14px">
+  <section class="blk" style="margin-top:10px">
     <div class="bh"><h2>Wann bist du fertig?</h2></div>
     <div class="cmp surface" id="cmp"></div>
-    <p class="muted" id="pjNote" style="margin:12px 2px 0"></p>
+    <p class="muted" id="pjNote" hidden></p>
+  </section>
+  <section class="blk">
+    <div class="bh"><h2>Stunden pro Monat</h2></div>
+    <div class="bars surface" id="mBars"></div>
+    <div class="lg"><span><i class="i-ar"></i>offiziell</span><span><i class="i-re"></i>real</span></div>
+  </section>
+  <details class="more surface mega" id="moreStats">
+    <summary>Mehr Zahlen</summary>
+    <div class="megab">
+      <section class="blk" style="margin-top:6px">
     <span class="lab">Real hochrechnen mit</span>
     <div class="seg" id="rmSeg" role="radiogroup" aria-label="Real hochrechnen mit">
       <button data-rm="fix" role="radio">fest</button><button data-rm="avg" role="radio">Schnitt</button>
     </div>
-  </section>
-
+      </section>
   <section class="blk">
     <div class="bh"><h2>Meilensteine</h2><span class="meta">offiziell</span></div>
     <div class="mss surface" id="msBox"></div>
   </section>
-
   <section class="blk">
     <div class="bh"><h2>Zahlen</h2></div>
     <div class="tiles">
@@ -571,19 +609,11 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
       <div class="kv"><span>Wochen seit Start</span><b id="sW">—</b></div>
     </details>
   </section>
-
-  <section class="blk">
-    <div class="bh"><h2>Stunden pro Monat</h2></div>
-    <div class="bars surface" id="mBars"></div>
-    <div class="lg"><span><i class="i-ar"></i>offiziell</span><span><i class="i-re"></i>real</span></div>
-  </section>
-
   <section class="blk">
     <div class="bh"><h2>Das Jahr</h2><span class="meta">jede Spalte eine Woche</span></div>
     <div class="hm surface" id="hm"></div>
     <div class="lg"><span><i class="i-ar"></i>Gearbeitet</span><span><i class="i-ur"></i>Urlaub</span><span><i class="i-kr"></i>Krank</span><span><i class="i-ms"></i>Fehlt</span></div>
   </section>
-
   <section class="blk">
     <div class="bh"><h2>Reicht es bis …</h2></div>
     <div class="tgt surface">
@@ -591,6 +621,8 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
       <div class="tgo" id="tgtOut">Wähl ein Datum, dann siehst du, ob die Tage reichen.</div>
     </div>
   </section>
+    </div>
+  </details>
 </div>
 </section>
 </div>
@@ -915,7 +947,7 @@ function rHome(t,P){
   prevPo=po;
   $('oNum').textContent=n1(t.off);$('oGoal').textContent=g;
   $('rPct').textContent=n1(pr);
-  $('rFill').style.width=pr+'%';
+  $('rFill').style.width=pr+'%';$('oFill').style.width=po+'%';
   $('hSince').textContent='Praktikum seit '+fS(fromISO(S.settings.start));
 
   /* Naht: ein Stich pro Praktikumstag (Ziel / offizielle Stunden pro Tag) */
@@ -946,9 +978,9 @@ function rHome(t,P){
   else if(P.a1.date){fe.textContent=fShort(P.a1.date);fe.parentNode.title=fDE(P.a1.date);}
   else fe.textContent='—';
 
-  var rn='<b>'+hh(t.real)+'</b> wirklich vor Ort.';
+  var rn='<b>'+hh(t.real)+'</b> real gearbeitet';
   if(P.rR<=0)rn+=' Auch real geschafft.';
-  else if(P.b1.date)rn+=' Damit wärst du am '+fShort(P.b1.date)+(P.b1.date.getFullYear()!==fromISO(today()).getFullYear()?' '+P.b1.date.getFullYear():'')+' fertig.';
+  else if(P.b1.date)rn+='';
   $('rNote').innerHTML=rn;
 
   var te=byD(today()),b=$('todayBtn');
