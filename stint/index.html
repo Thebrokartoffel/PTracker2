@@ -23,7 +23,7 @@
    ================================================================ */
 :root{
   --bg:#FFFFFF; --surface:#F4F5F8; --fill:#ECEEF3;
-  --ink:#15161C; --ink-2:#545766; --ink-3:#868A97; --line:#E1E3E9;
+  --ink:#15161C; --ink-2:#3F4252; --ink-3:#686C7A; --line:#E1E3E9;
   --accent:#3340C4; --on-accent:#FFFFFF; --accent-soft:rgba(51,64,196,.11); --accent-ink:#2B36AD;
   --real:#A9ACB8; --danger:#B8352B;
   --warn-bg:#FFF2D9; --warn-ink:#7D5200;
@@ -41,7 +41,7 @@
 }
 [data-theme="dark"]{
   --bg:#0F1017; --surface:#191B24; --fill:#232532;
-  --ink:#EDEDF2; --ink-2:#A3A6B3; --ink-3:#6E7180; --line:#282A36;
+  --ink:#EDEDF2; --ink-2:#B9BBC6; --ink-3:#9295A3; --line:#282A36;
   --accent:#8F99FF; --on-accent:#0F1017; --accent-soft:rgba(143,153,255,.16); --accent-ink:#B4BBFF;
   --real:#4D5060; --danger:#FF7C70;
   --warn-bg:#2A2214; --warn-ink:#F2BC5E;
@@ -91,7 +91,7 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 .ibtn{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:14px;background:transparent;color:var(--ink-2);
   display:grid;place-items:center;transition:transform .15s ease,background-color .2s}
 .ibtn:active{transform:scale(.9);background:var(--fill)}
-.ibtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ibtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
 .blk{margin-top:34px}
 .bh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
@@ -336,7 +336,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 .tabbar button{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   font-size:13px;font-weight:650;color:var(--ink-3);transition:color .2s}
 .tabbar button.on{color:var(--accent-ink)}
-.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
 /* ===== Mehrfachauswahl ===== */
 .selbar{position:fixed;left:50%;bottom:calc(88px + var(--safe-b));z-index:55;width:min(520px,calc(100% - 24px));
@@ -416,7 +416,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 .smenu:first-child{border-top:0}
 .smenu:active{background:var(--fill)}
 .smi{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
-.smi svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.smi svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .smt{flex:1;min-width:0}
 .smt b{display:block;font-size:17px;font-weight:650}
 .smt small{display:block;font-size:14px;color:var(--ink-3);margin-top:1px}
@@ -531,7 +531,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 /* ===== Darstellungen der Startseite ===== */
 .viz{margin:26px 0 0}
 .vcap{font-size:12px;color:var(--ink-3);text-align:center;margin:6px 0 0}
-.viz-stinto{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),auto);grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:7px 14px}
+.viz-stinto{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),auto);grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:var(--gp,7px) 14px}
 .viz-stinto .wk{display:flex;gap:3px}
 .viz-stinto .wk i{flex:1;height:var(--bh);border-radius:6px;background:var(--accent-soft);position:relative;overflow:hidden}
 .viz-stinto .wk b{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--accent)}
@@ -613,7 +613,7 @@ body.obopen{overflow:hidden}
 @keyframes obfill{to{transform:scaleX(1)}}
 #ob .oblnk{margin-top:auto;min-height:50px;padding:12px 0;background:#fff;border:1.5px solid #C7CAF5;border-radius:16px;color:#4F46E5;font-size:15px;font-weight:650;text-align:center;width:100%;flex:none}
 #ob .obdev{min-height:64px;font-size:17px;font-weight:600}
-#ob .obic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#ob .obic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #ob .obios{position:absolute;inset:0;z-index:5;background:rgba(13,14,24,.42);display:flex;align-items:flex-end;justify-content:center;animation:fadein .2s ease both}
 #ob .obiosb{width:100%;max-width:520px;background:#fff;border-radius:26px 26px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom,0px));animation:fadeup .3s cubic-bezier(.2,.8,.2,1) both;font-size:16px;line-height:1.5;color:#1B1B22}
 #ob .obiosb p{margin:10px 0}
@@ -678,6 +678,9 @@ body.obopen{overflow:hidden}
 #p0 .fact .fl{font-size:13px;color:var(--ink-3);font-weight:600}
 #p0 .fact .fv{margin:2px 0 0;font-size:13px;color:var(--ink-3);text-align:left}
 #p0 .fact .fv b{display:block;margin:0;font-size:clamp(20px,6.4vw,26px);white-space:nowrap}
+#p0 .fact .fx{display:block;font-family:var(--serif);font-size:clamp(22px,6.6vw,27px);line-height:1.08;font-weight:800;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+#p0 .fact .fc{display:block;margin-top:3px;font-size:14px;line-height:1.25;font-weight:600;color:var(--ink)}
+#p0 .fact .fc.late{color:var(--late)}
 #p0 .act{margin-top:14px}
 #p0 .alerts:empty{display:none}
 
@@ -700,11 +703,11 @@ body.obopen{overflow:hidden}
 .viz-nilo .nk.pop.hot{animation-name:nkpoph}
 @keyframes nkpoph{0%{transform:translateY(0)}35%{transform:translateY(-15px)}100%{transform:translateY(-9px)}}
 /* Balken poppt raus: etwas Rand links und rechts, damit er dabei nie abgeschnitten wird */
-#p0 .viz.viz-stinto{padding:18px calc(6px + 3.5%)}
+#p0 .viz.viz-stinto{padding:18px calc(6px + 3.5%);overflow:visible}
 .viz-stinto .wk{transition:transform .18s var(--ease)}
 .viz-stinto .wk i{transition:transform .18s var(--ease)}
 .viz-stinto .wk.hot{transform:translateY(-3px) scale(1.06);filter:brightness(1.1);z-index:1}
-.viz-stinto .wk.hot i{transform:scaleY(1.45);box-shadow:0 4px 12px rgba(79,70,229,.25)}
+.viz-stinto .wk.hot i{transform:scaleY(var(--sy,1.45));box-shadow:0 4px 12px rgba(79,70,229,.25)}
 .viz-stinto .wk.hot span{color:var(--ink)}
 .viz-stinto .wk,.viz-stinto .wk i{min-width:0}
 #p0 .viz{padding:10px 6px;box-sizing:border-box}
@@ -739,9 +742,9 @@ body.obopen{overflow:hidden}
   </section>
 
   <section class="facts" aria-label="Kurz gesagt">
-    <div class="fact"><span class="fl">Da gewesen</span><span class="fv"><b id="fDays">0</b>Tage</span></div>
-    <div class="fact"><span class="fl">Noch</span><span class="fv"><b id="fLeft">0</b>Arbeitstage</span></div>
-    <div class="fact"><span class="fl">Fertig</span><span class="fv"><b id="fEnd">—</b><span id="fEndS"></span></span></div>
+    <div class="fact"><b class="fx" id="fDays">0</b><span class="fc" id="fDaysS">Tage gearbeitet</span></div>
+    <div class="fact"><b class="fx" id="fLeft">0</b><span class="fc" id="fLeftS">Arbeitstage übrig</span></div>
+    <div class="fact"><b class="fx" id="fEnd">—</b><span class="fc" id="fEndS">fertig</span></div>
   </section>
 
   <div class="act">
@@ -1311,17 +1314,17 @@ function rHome(t,P){
 
   rViz(t);
 
-  $('fDays').textContent=t.days;
-  $('fLeft').textContent=P.rO<=0?0:(P.a1.days||0);
+  $('fDays').textContent=t.days;$('fDaysS').textContent=(t.days===1?'Tag':'Tage')+' gearbeitet';
+  var lf=P.rO<=0?0:(P.a1.days||0);$('fLeft').textContent=lf;$('fLeftS').textContent=(lf===1?'Arbeitstag':'Arbeitstage')+' übrig';
   var fe=$('fEnd'),fs=$('fEndS'),F=P.fin;
-  fe.parentNode.title='';fs.className='';fs.textContent='';
+  fe.parentNode.title='';fs.className='fc';fs.textContent='fertig';
   if(P.rO<=0){fe.textContent='geschafft';}
   else if(P.a1.date){
     fe.textContent=fShort(P.a1.date);fe.parentNode.title=fDE(P.a1.date);
     var yr=P.a1.date.getFullYear()!==new Date().getFullYear()?String(P.a1.date.getFullYear()):'';
     var st=F.late?(F.late+' Tag'+(F.late===1?'':'e')+' zu spät'):F.buf!==null?('Puffer '+F.buf+' Tag'+(F.buf===1?'':'e')):'';
-    fs.textContent=[yr,st].filter(Boolean).join(' · ');
-    if(F.late)fs.className='late';
+    fs.textContent=['fertig'+(yr?' '+yr:''),st].filter(Boolean).join(' · ');
+    if(F.late)fs.className='fc late';
   }
   else fe.textContent='—';
 
@@ -2017,7 +2020,7 @@ function rViz(t){
   var W=Math.max(200,(el.clientWidth||352)-12),H=Math.max(80,Math.min(380,(el.clientHeight||226)-(v==='stinto'?40:26))),h='',cls='viz viz-'+v,sty='';
   var ph=n1(per)+' h',unit,Wk=Math.ceil(n/wd),wl=wd+' × '+ph;
   if(v==='nilo'){
-    var gw=Math.max(1,Math.ceil(Wk/24)),gs=wd*gw;
+    var gw=Math.max(1,Math.ceil(Wk/52)),gs=wd*gw;
     var m=Math.ceil(n/gs),cw=76,ch=88,dx=m>1?(200-cw-4)/(m-1):0,dy=m>1?(120-ch-14)/(m-1):0,df='';
     groups=m;gsz=gs;
     unit='1 Karte = '+(gw===1?'1 Woche ('+wl+')':gw+' Wochen ('+n1(gs*per)+' h)');
@@ -2045,10 +2048,11 @@ function rViz(t){
   }else{
     /* Balken: jeder Balken füllt sich bis 100 % */
     var cs=Wk<=8?1:Wk<=20?2:Wk<=36?3:4,rs=Math.ceil(Wk/cs),
-      bh2=Math.max(9,Math.min(Wk===1?60:34,Math.floor((H-(rs-1)*7)/rs))),showP=bh2>=16&&cs<=2;
+      gp=Math.max(3,Math.min(7,Math.floor((H-rs*9)/Math.max(1,rs-1)))),
+      bh2=Math.max(6,Math.min(Wk===1?60:28,Math.floor((H-(rs-1)*gp)/rs))),showP=bh2>=16&&cs<=2;
     groups=Wk;gsz=wd;
     unit='1 Balken = 1 Woche ('+wl+')';
-    sty='--r:'+rs+';--c:'+cs+';--bh:'+bh2+'px';
+    sty='--r:'+rs+';--c:'+cs+';--bh:'+bh2+'px;--gp:'+gp+'px;--sy:'+Math.min(1.45,1+9/bh2).toFixed(2);
     for(r=0;r<Wk;r++){
       var w0=r*wd,w1=Math.min(n,w0+wd),ws=0;for(k=w0;k<w1;k++)ws+=F[k];
       var pc=Math.round(ws/(w1-w0)*1000)/10;
@@ -2139,6 +2143,10 @@ function vizEnd(ms){
 
 var rzT=0;
 window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){vizLast='';render();},160);});
+/* Grafik neu zeichnen, wenn ihre Box sich ändert, etwa wenn die Schrift fertig geladen ist */
+(function(){var lh=0,el=$('viz');function chk(){var hh2=el.clientHeight;if(Math.abs(hh2-lh)>2&&!vizScr){lh=hh2;clearTimeout(rzT);rzT=setTimeout(function(){vizLast='';render();},60);}}
+  if(window.ResizeObserver)new ResizeObserver(chk).observe(el);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){vizLast='';render();});})();
 
 /* ---------- Ton und Vibration ---------- */
 var AC=null;
@@ -2306,7 +2314,7 @@ function obIos(st){
     +'<li><span>3</span>Wähl <b>„Zum Home-Bildschirm“</b></li><li><span>4</span>Tipp auf <b>Hinzufügen</b></li></ol>'
     +'<p class="obiosm">Sonst kann Safari deine Daten löschen, wenn du Stint ein paar Wochen nicht öffnest.</p>'
     +'<button class="obgo" data-ob="ios:vib">Fertig</button>';
-  else h='<div class="obq" style="font-size:24px">Noch kurz</div><p>Vibration gibt es am iPhone leider nicht. Alles andere klappt genauso.</p>'
+  else h='<div class="obq" style="font-size:24px">Noch kurz</div><p>Vibration gibt es am iPhone leider nicht.</p>'
     +'<button class="obgo" data-ob="iosok">Verstanden</button>';
   d.innerHTML='<div class="obiosb">'+h+'</div>';
   var bx=d.firstChild;bx.style.animation='none';void bx.offsetWidth;bx.style.animation='';
@@ -2440,7 +2448,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=16;$('appV').textContent='Stint · Version '+APPV;
+var APPV=17;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
