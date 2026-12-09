@@ -1,6 +1,6 @@
 // Stint — Service Worker
 // Bei jedem Update die Versionsnummer hochzählen, sonst bleibt die alte Version im Cache.
-const CACHE = 'stint-v23';
+const CACHE = 'stint-v24';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg',
   './icon-192.png', './nunito.woff2', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png'];
 
