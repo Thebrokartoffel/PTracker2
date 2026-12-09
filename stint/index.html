@@ -913,10 +913,10 @@ body.obopen{overflow:hidden}
       <button class="ibtn" data-close="sSet" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 
     <div class="setmenu rows surface">
-      <button class="smenu" data-act="sub" data-sub="dar"><span class="smi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></span><span class="smt"><b>Darstellung</b><small>Farben, Grafik, Ton</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="smenu" data-act="sub" data-sub="pra"><span class="smi"><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg></span><span class="smt"><b>Dein Praktikum</b><small>Name, Zeitraum, Tage</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="smenu" data-act="sub" data-sub="std"><span class="smi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="smt"><b>Stunden</b><small>Ziel und Stunden pro Tag</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="smenu" data-act="sub" data-sub="sic"><span class="smi"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 15.5v2A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg></span><span class="smt"><b>Sichern und exportieren</b><small>Backup, Berichtsheft, Tabelle</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="smenu" data-act="sub" data-sub="dar"><span class="smi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></span><span class="smt"><b>Darstellung</b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="smenu" data-act="sub" data-sub="pra"><span class="smi"><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg></span><span class="smt"><b>Dein Praktikum</b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="smenu" data-act="sub" data-sub="std"><span class="smi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="smt"><b>Stunden</b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="smenu" data-act="sub" data-sub="sic"><span class="smi"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 15.5v2A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg></span><span class="smt"><b>Sichern und exportieren</b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
 
     <div class="grp" data-sub="dar">
@@ -2108,10 +2108,10 @@ function vizEnd(ms){
     var lab=$('vlab');lab.textContent=vizInfo();lab.classList.remove('on');},ms||800);
 }
 (function(){
-  var el=$('viz'),tm=0,sx=0,sy=0,armed=false;
+  var el=$('viz'),tm=0,sx=0,sy=0,armed=false,fx=0,fy=0,ft=0;
   el.addEventListener('touchstart',function(ev){
     vizTouchT=Date.now();
-    if(ev.touches.length!==1)return;var p=ev.touches[0];sx=p.clientX;sy=p.clientY;
+    if(ev.touches.length!==1)return;var p=ev.touches[0];sx=p.clientX;sy=p.clientY;fx=sx;fy=sy;ft=Date.now();
     /* sofort los: Finger drauf und drüberfahren */
     vizScr=true;clearTimeout(vizOff);vizAt(sx,sy);
   },{passive:true});
@@ -2123,8 +2123,13 @@ function vizEnd(ms){
       sx=p.clientX;sy=p.clientY;return;}
     if(armed&&(Math.abs(p.clientX-sx)>8||Math.abs(p.clientY-sy)>8)){armed=false;clearTimeout(tm);}
   },{passive:false});
-  el.addEventListener('touchend',function(){
+  el.addEventListener('touchend',function(ev){
     vizTouchT=Date.now();clearTimeout(tm);
+    /* Kurzer, schneller Wisch nach links: wie überall sonst zur nächsten Seite. Langsames Drüberfahren bleibt Antippen der Grafik. */
+    var q=ev.changedTouches&&ev.changedTouches[0];
+    if(q&&vizTouchT-ft<280){var ddx=q.clientX-fx,ddy=q.clientY-fy;
+      if(Math.abs(ddx)>45&&Math.abs(ddx)>1.6*Math.abs(ddy)){armed=false;if(vizScr)vizEnd(0);
+        if(ddx<0)goTab(Math.min(2,tabIdx+1));return;}}
     if(armed&&!vizScr){vizAt(sx,sy);armed=false;vizEnd(1400);return;}
     armed=false;if(vizScr)vizEnd(1400);
   });
@@ -2445,7 +2450,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=21;$('appV').textContent='Stint · Version '+APPV;
+var APPV=22;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
