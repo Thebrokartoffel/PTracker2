@@ -675,11 +675,12 @@ body.obopen{overflow:hidden}
 #p0 .facts{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding:0}
 #p0 .fact,#p0 .fact:first-child{display:block;padding:0 0 0 14px;border:0;border-left:1px solid var(--line)}
 #p0 .fact:first-child{padding-left:0;border-left:0}
+#p0 .fact{padding-right:12px}#p0 .fact:last-child{padding-right:0}
 #p0 .fact .fl{font-size:13px;color:var(--ink-3);font-weight:600}
 #p0 .fact .fv{margin:2px 0 0;font-size:13px;color:var(--ink-3);text-align:left}
 #p0 .fact .fv b{display:block;margin:0;font-size:clamp(20px,6.4vw,26px);white-space:nowrap}
 #p0 .fact .fx{display:block;font-family:var(--serif);font-size:clamp(22px,6.6vw,27px);line-height:1.08;font-weight:800;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
-#p0 .fact .fc{display:block;margin-top:3px;font-size:14px;line-height:1.25;font-weight:600;color:var(--ink)}
+#p0 .fact .fc{display:block;margin-top:3px;font-size:13.5px;hyphens:auto;-webkit-hyphens:auto;line-height:1.25;font-weight:600;color:var(--ink)}
 #p0 .fact .fc.late{color:var(--late)}
 #p0 .act{margin-top:14px}
 #p0 .alerts:empty{display:none}
@@ -2447,7 +2448,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=19;$('appV').textContent='Stint · Version '+APPV;
+var APPV=20;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
