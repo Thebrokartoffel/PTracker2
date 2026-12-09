@@ -406,6 +406,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 #sSet[data-sub="dar"] .grp[data-sub="dar"],#sSet[data-sub="pra"] .grp[data-sub="pra"],
 #sSet[data-sub="std"] .grp[data-sub="std"],#sSet[data-sub="sic"] .grp[data-sub="sic"]{display:block;animation:subin .32s var(--ease) both}
 #sSet[data-sub] .setmenu,#sSet[data-sub] .wipegrp{display:none}
+.appv{text-align:center;font-size:13px;color:var(--ink-3);margin-top:14px}
 @keyframes subin{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
 #sSet .sbk{display:none;margin-left:-10px}
 #sSet[data-sub] .sbk{display:grid}
@@ -968,6 +969,7 @@ body.obopen{overflow:hidden}
 
     <div class="grp wipegrp" style="margin-bottom:6px">
       <div class="rows surface"><button class="rbtn d" data-act="wipe">Alle Daten löschen</button></div>
+      <div class="appv" id="appV"></div>
     </div>
   </div>
 </div>
@@ -2437,6 +2439,8 @@ if(window.matchMedia){
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
+/* Versionsnummer: immer gleich wie CACHE in sw.js */
+var APPV=16;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
