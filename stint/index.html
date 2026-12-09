@@ -449,6 +449,10 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 .rbtn.a{color:var(--accent-ink);font-weight:650}
 .rbtn.d{color:var(--danger);font-weight:650}
 .rbtn small{color:var(--ink-3);font-size:14px}
+.rbtn.ex{min-height:68px;padding-top:10px;padding-bottom:10px}
+.rbtn.ex b{display:block;font-weight:650}
+.rbtn.ex small{display:block;margin-top:2px;font-weight:400;line-height:1.35}
+.exh{display:block;margin:22px 4px 8px}
 [data-glass="on"] .rbtn{border-color:var(--glass-brd)}
 .sw2{position:relative;width:52px;height:32px;flex:0 0 52px}
 .sw2 input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
@@ -967,11 +971,15 @@ body.obopen{overflow:hidden}
       <div class="rows surface">
         <button class="rbtn a" data-act="backup">Backup speichern<small id="bkInfo"></small></button>
         <button class="rbtn" data-act="restore">Backup laden<small>auch mehrere</small></button>
-        <button class="rbtn" data-act="bericht">Berichtsheft<small>.txt</small></button>
-        <button class="rbtn" data-act="csv">Stundentabelle<small>.csv</small></button>
-        <button class="rbtn" data-act="print">Nachweis drucken<small>PDF</small></button>
       </div>
       <p class="muted" style="margin:10px 4px 0">Deine Daten liegen nur auf diesem Handy, nirgends sonst. Wenn du die Browserdaten löschst, sind sie weg, also regelmäßig sichern.</p>
+      <span class="flab exh">Berichtsheft und Nachweise</span>
+      <div class="rows surface">
+        <button class="rbtn ex a" data-act="ki"><span><b>Berichtsheft mit KI schreiben</b><small>Kopiert einen fertigen Auftrag mit deinen Tagen. In ChatGPT, Claude oder Gemini einfügen.</small></span></button>
+        <button class="rbtn ex" data-act="bericht"><span><b>Berichtsheft als Text</b><small>Alle Tage mit Tätigkeiten, nach Wochen sortiert</small></span></button>
+        <button class="rbtn ex" data-act="csv"><span><b>Stundentabelle für Excel</b><small>Alle Tage mit Beginn, Ende und Stunden</small></span></button>
+        <button class="rbtn ex" data-act="print"><span><b>Stundennachweis drucken</b><small>Zum Unterschreiben im Betrieb, auch als PDF</small></span></button>
+      </div>
       <input type="file" id="imp" accept="application/json,.json" multiple hidden>
     </div>
 
@@ -1882,6 +1890,49 @@ function expBericht(){
   o+='Ziel '+S.settings.goal+' h — noch offen: '+n1(Math.max(0,S.settings.goal-t.off))+' h\n';
   dl('berichtsheft-'+today()+'.txt',o,'text/plain;charset=utf-8');
 }
+/* Fertiger Auftrag für eine beliebige KI: schreibt das Berichtsheft aus den eingetragenen Tagen */
+function kiPrompt(){
+  var st=S.settings,w=S.entries.slice().sort(byDate);
+  if(!w.length){tst('Noch keine Tage eingetragen');return;}
+  var gr={},or=[];
+  w.forEach(function(e){var d=fromISO(e.date),k='KW '+isoWeek(d)+' / '+d.getFullYear();
+    if(!gr[k]){gr[k]=[];or.push(k);}gr[k].push(e);});
+  var o='Du hilfst mir, mein Berichtsheft (Ausbildungs- bzw. Praktikumsnachweis) zu schreiben.\n\n'
+   +'SO GEHST DU VOR\n'
+   +'1. Schreib noch nichts. Stell mir zuerst kurz diese Fragen und warte auf meine Antworten:\n'
+   +'   a) Passt dir ein Bericht pro Woche, oder willst du einen pro Tag?\n'
+   +'   b) Hast du eine Vorlage oder alte Seiten deines Berichtshefts? Dann schick mir gern ein Foto oder einen Screenshot, ich übernehme Aufbau, Länge und Stil.\n'
+   +'   c) Gibt es Vorgaben von Schule oder Betrieb, zum Beispiel Ich-Form oder neutrale Form, Stichpunkte oder ganze Sätze, Länge, Fachbegriffe, Abschnitte wie Betrieb, Schule, Unterweisung?\n'
+   +'   d) Soll ich noch etwas Besonderes beachten?\n'
+   +'2. Schreib dann den Bericht für die erste Woche und frag, ob er so passt oder was ich ändern soll.\n'
+   +'3. Wenn er passt, mach mit den weiteren Wochen im selben Stil weiter.\n\n'
+   +'REGELN\n'
+   +'- Erfinde keine Tätigkeiten. Nutze nur, was unten steht, formuliere es aber sauber und vollständig aus.\n'
+   +'- Fehlt bei Arbeitstagen die Tätigkeit, frag mich danach statt zu raten.\n'
+   +'- Urlaub, Krank, Feiertag, Schule und Betrieb zu übernimmst du als solche, ohne Tätigkeit dazuzuerfinden.\n\n'
+   +'MEINE ANGABEN\n'
+   +(st.label?'Bezeichnung: '+st.label+'\n':'')
+   +(st.company?'Betrieb: '+st.company+'\n':'')
+   +'Zeitraum: ab '+fS(fromISO(st.start))+(st.end?' bis '+fS(fromISO(st.end)):'')+'\n\n'
+   +'MEINE TAGE\n';
+  or.forEach(function(k){
+    var l=gr[k],wo=l.reduce(function(s,e){return s+Number(e.type==='arbeit'?e.off||0:0);},0);
+    o+='\n'+k+' ('+n1(wo)+' h)\n';
+    l.forEach(function(e){var d=fromISO(e.date);
+      o+='- '+WD[d.getDay()]+' '+fS(d)+': '+(e.type==='arbeit'?(e.start&&e.end?e.start+'–'+e.end+', ':'')+n1(e.off)+' h':(TL[e.type]||e.type));
+      if(e.taetigkeit)o+=' | Tätigkeit: '+e.taetigkeit.replace(/\s+/g,' ');
+      if(e.note)o+=' | Notiz: '+e.note.replace(/\s+/g,' ');
+      o+='\n';});});
+  copyText(o,function(ok){
+    if(ok)tst('Auftrag kopiert, jetzt in ChatGPT, Claude oder Gemini einfügen');
+    else dl('berichtsheft-ki-auftrag-'+today()+'.txt',o,'text/plain;charset=utf-8');});
+}
+function copyText(t,cb){
+  function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);cb(ok);}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){cb(true);},old);else old();
+}
 function printNw(){
   var t=tot();
   var rw=S.entries.slice().sort(byDate).map(function(e){
@@ -2401,6 +2452,7 @@ document.addEventListener('click',function(ev){
       case 'restore':$('imp').click();break;
       case 'bericht':expBericht();break;
       case 'csv':expCSV();break;
+      case 'ki':kiPrompt();break;
       case 'print':printNw();break;
       case 'wipe':wipeOpen(1);break;
       case 'mprev':calMove(-1);break;
@@ -2450,7 +2502,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=25;$('appV').textContent='Stint · Version '+APPV;
+var APPV=26;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
