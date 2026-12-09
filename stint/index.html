@@ -53,6 +53,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none}
+html{background:var(--bg)} /* Farbe reicht bis in die Ränder vom Bildschirm */
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.45;
   -webkit-font-smoothing:antialiased;touch-action:manipulation;transition:background-color .25s ease,color .25s ease}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
@@ -216,6 +217,8 @@ button.al:active{transform:scale(.98)}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px;color:var(--ink-2)}
 .lg span{display:inline-flex;align-items:center;gap:6px}
 .lg i{width:12px;height:12px;border-radius:4px;flex:0 0 12px}
+.lg.lg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+#p1 .lg3+#ferNote+.blk,#p1 .lg3~.blk{margin-top:22px}
 .i-ar{background:var(--accent)} .i-ur{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
 .i-kr{background:repeating-linear-gradient(135deg,var(--ink-3) 0 2px,transparent 2px 4px)} .i-fr{background:var(--fill)}
 .i-op{background:var(--fill);box-shadow:inset 0 0 0 1px var(--line)} .i-ms{box-shadow:inset 0 0 0 1.5px var(--ink-3)} .i-re{background:var(--real)}
@@ -263,18 +266,24 @@ button.al:active{transform:scale(.98)}
 .lab{display:block;font-size:15px;font-weight:600;color:var(--ink-2);margin:16px 0 8px}
 
 .mss{padding:4px 16px}
-.ms{display:grid;grid-template-columns:22px 58px minmax(0,1fr) auto;align-items:center;gap:8px;padding:13px 0;border-top:1px solid var(--line)}
+.ms{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ms .pw{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.ms .pw b{font-size:17px;font-weight:700}
+.ms .pw small{font-size:13px;color:var(--ink-3)}
+.ms .d small{font-family:var(--sans);font-weight:500;font-size:13px;color:var(--ink-3)}
 .ms:first-child{border-top:0}
 .ms .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink-3)}
 .ms.done .dot{background:var(--accent);border-color:var(--accent)}
 .ms .p{font-weight:650}
 .ms .h{color:var(--ink-3);font-size:15px}
-.ms .d{font-family:var(--serif);font-weight:700;text-align:right}
+.ms .d{font-family:var(--serif);font-weight:700;text-align:right;white-space:nowrap;flex:none}
 .ms:not(.done) .d{color:var(--ink-3);font-weight:600}
 [data-glass="on"] .ms{border-color:var(--glass-brd)}
 
 .tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.tile{padding:16px}
+.tile{padding:14px 16px;display:flex;flex-direction:column;min-height:104px}
+.tile .ts{margin-top:auto}
+.kvbox{margin-top:10px;overflow:hidden}
 .tile .tl{font-size:14px;font-weight:600;color:var(--ink-3)}
 .tile .tv{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.15;margin-top:4px}
 .tile .ts{font-size:14px;color:var(--ink-3)}
@@ -575,7 +584,10 @@ body.obopen{overflow:hidden}
 #ob .obcard .n{font-family:var(--serif);font-size:20px;font-weight:700;margin:0}
 #ob .obcard .big{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:2px 0 8px}
 #ob .obcard .big small{font-size:12px;font-weight:400;color:#8A8984;margin-left:4px;letter-spacing:0}
-#ob .obcard svg{display:block;width:100%;height:104px}
+#ob .obcard svg{display:block;width:100%;flex:1;min-height:110px;height:auto}
+#ob .obcar{flex:1;min-height:0;max-height:440px}
+#ob .obsl{display:flex}
+#ob .obcard{flex:1;display:flex;flex-direction:column}
 #ob .obcard .k{height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;margin-top:10px;color:#fff}
 #ob .obdots{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
 #ob .obdots i{width:7px;height:7px;border-radius:4px;background:#DDDAD2;transition:all .25s}
@@ -607,6 +619,32 @@ body.obopen{overflow:hidden}
 #ob .obiosm{color:#5E5D66;font-size:15px}
 #ob .obiok{background:#E7F6EF;color:#14603F;border-radius:14px;padding:12px 14px}
 #ob .obiosb .obgo{margin-top:14px}
+#ob .obyn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#ob .obyn .obgo{margin-top:0}
+#ob .obno{min-height:54px;border-radius:16px;border:2px solid #DDDAD2;background:#fff;font-size:17px;font-weight:650;color:#1B1B22}
+#ob .obok-s{width:72px;height:72px;margin:6px auto 12px}#ob .obok-s svg{width:38px;height:38px}
+#ob .obhow{list-style:none;padding:0;margin:8px 0 12px}
+#ob .obhow li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #ECE9E2}
+#ob .obhow li>span{flex:none;width:28px;height:28px;border-radius:50%;background:#EEF0FF;color:#4F46E5;font-weight:700;display:grid;place-items:center;font-size:14px}
+#ob .obshr{width:20px;height:20px;fill:none;stroke:#007AFF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-left:4px}
+
+/* Einrichtung: ein Hauch Liquid Glass */
+#ob::before{content:"";position:absolute;inset:-10%;pointer-events:none;z-index:0;
+  background:radial-gradient(38% 22% at 12% 18%,rgba(79,70,229,.22),transparent 70%),radial-gradient(34% 24% at 92% 62%,rgba(168,85,247,.20),transparent 70%),
+  radial-gradient(44% 22% at 26% 98%,rgba(56,189,248,.20),transparent 72%)}
+#ob .obph{position:relative;z-index:1}
+#ob .obrw,#ob .obcard,#ob .obinp,#ob .obdays button:not(.on):not(.we),#ob .obpre button:not(.on),#ob .obstp button,#ob .oblnk,#ob .obgoal{
+  background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.95),0 6px 18px rgba(40,40,120,.07)}
+#ob .obrw{border-width:1.5px}
+#ob .obrw.on{background:rgba(238,240,255,.85)}
+#ob .obinp{border-width:2px}
+#ob .obgoal{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:8px;padding:18px 16px;border-radius:22px;border:2px solid #DDDAD2;cursor:text;transition:border-color .2s,box-shadow .2s}
+#ob .obgoal.on,#ob .obgoal:focus-within{border-color:#4F46E5;box-shadow:0 0 0 4px rgba(79,70,229,.12),inset 1px 1px 0 rgba(255,255,255,.95)}
+#ob .obgoal input{width:5.2ch;border:0;background:transparent;outline:none;text-align:right;font-family:var(--serif);font-size:46px;font-weight:800;color:#1B1B22;letter-spacing:-.02em;padding:0;-moz-appearance:textfield}
+#ob .obgoal input::-webkit-outer-spin-button,#ob .obgoal input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#ob .obgoal input::placeholder{color:#C9C7D6}
+#ob .obgoal span{font-size:18px;font-weight:650;color:#6B6A75}
 #ob .oberr{font-size:13px;color:#B3261E;min-height:18px;margin-top:6px}
 @media (prefers-reduced-motion:reduce){#ob .obst,#ob .obok{animation:none}#ob .obbars i::after{animation:none;transform:none}}
 
@@ -654,8 +692,12 @@ body.obopen{overflow:hidden}
 .viz [data-i]{transition:transform .28s var(--spring),filter .2s}
 .viz [data-i].hot{transform:translateY(-5px) scale(1.1);filter:brightness(1.1);z-index:1}
 .viz-nilo .nk.hot{transform:translateY(-9px);filter:none}
+.viz-nilo .nk.pop{animation:nkpop .42s cubic-bezier(.3,1.4,.5,1)}
+@keyframes nkpop{0%{transform:translateY(0)}35%{transform:translateY(-15px)}100%{transform:translateY(0)}}
+.viz-nilo .nk.pop.hot{animation-name:nkpoph}
+@keyframes nkpoph{0%{transform:translateY(0)}35%{transform:translateY(-15px)}100%{transform:translateY(-9px)}}
 /* Balken poppt raus: etwas Rand links und rechts, damit er dabei nie abgeschnitten wird */
-#p0 .viz.viz-stinto{padding-left:calc(6px + 3.5%);padding-right:calc(6px + 3.5%)}
+#p0 .viz.viz-stinto{padding:18px calc(6px + 3.5%)}
 .viz-stinto .wk{transition:transform .18s var(--ease)}
 .viz-stinto .wk i{transition:transform .18s var(--ease)}
 .viz-stinto .wk.hot{transform:translateY(-3px) scale(1.06);filter:brightness(1.1);z-index:1}
@@ -670,7 +712,7 @@ body.obopen{overflow:hidden}
 .vnav .vb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .vnav .vb.off{visibility:hidden}
 .vnav .vb:active{background:var(--accent-soft)}
-@media (prefers-reduced-motion:reduce){.viz [data-i]{transition:none}}
+@media (prefers-reduced-motion:reduce){.viz [data-i]{transition:none}.viz-nilo .nk.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -728,10 +770,9 @@ body.obopen{overflow:hidden}
     <div class="cg" id="calHd"></div>
     <div class="cg" id="calGr"></div>
   </div>
-  <div class="lg">
-    <span><i class="i-ar"></i>Gearbeitet</span><span><i class="i-ur"></i>Urlaub</span>
-    <span><i class="i-kr"></i>Krank</span><span><i class="i-mi"></i>Fehlt</span>
-    <span><i class="i-op"></i>Geplant</span><span><b class="lgf">F</b>Feiertag</span><span><i class="i-fer"></i>Schulferien</span>
+  <div class="lg lg3">
+    <span><i class="i-ar"></i>Gearbeitet</span><span><i class="i-ur"></i>Urlaub</span><span><i class="i-kr"></i>Krank</span>
+    <span><i class="i-mi"></i>Fehlt</span><span><b class="lgf">F</b>Feiertag</span><span><i class="i-fer"></i>Schulferien</span>
   </div>
   <p class="muted" id="ferNote" hidden></p>
 
@@ -778,18 +819,14 @@ body.obopen{overflow:hidden}
     <div class="bh"><h2>Zahlen</h2></div>
     <div class="tiles">
       <div class="tile surface"><div class="tl">Urlaub übrig</div><div class="tv" id="kU">—</div><div class="ts" id="kUs"></div></div>
-      <div class="tile surface"><div class="tl">Krank</div><div class="tv" id="kK">—</div><div class="ts">Tage, kein Abzug</div></div>
-      <div class="tile surface"><div class="tl">Stunden pro Tag</div><div class="tv" id="kA">—</div><div class="ts" id="kAs"></div></div>
-      <div class="tile surface"><div class="tl">Tage gearbeitet</div><div class="tv" id="kD">—</div><div class="ts">insgesamt</div></div>
+      <div class="tile surface"><div class="tl">Krank</div><div class="tv" id="kK">—</div><div class="ts">Tage</div></div>
+      <div class="tile surface"><div class="tl">Schnitt</div><div class="tv" id="kA">—</div><div class="ts">pro Tag</div></div>
+      <div class="tile surface"><div class="tl">Anwesenheit</div><div class="tv" id="sQ">—</div><div class="ts">der Arbeitstage</div></div>
     </div>
-    <div class="surface" style="margin-top:10px;overflow:hidden">
-      <div class="kv" style="border-top:0"><span>Anwesenheit</span><b id="sQ">—</b></div>
-      <div class="kv"><span>Nicht eingetragen</span><b id="sMiss">—</b></div>
-      <div class="kv"><span>Längster Tag</span><b id="sMax">—</b></div>
-    </div>
+    <div class="surface kvbox"><div class="kv" style="border-top:0"><span>Längster Tag</span><b id="sMax">—</b></div></div>
   </section>
   <section class="blk">
-    <div class="bh"><h2>Das Jahr</h2><span class="meta">jede Spalte eine Woche</span></div>
+    <div class="bh"><h2>Das Jahr</h2></div>
     <div class="hm surface" id="hm"></div>
     <div class="lg"><span><i class="i-ar"></i>Gearbeitet</span><span><i class="i-ur"></i>Urlaub</span><span><i class="i-kr"></i>Krank</span><span><i class="i-mi"></i>Fehlt</span></div>
   </section>
@@ -1343,7 +1380,7 @@ function rCal(){
     var c='cc'+(im?' im':' out'),s='',lbl=fDE(cur);
     if(e){c+=' '+e.type;lbl+=', '+TL[e.type];}
     else if(hol&&im){c+=' feiertag';lbl+=', '+hol;}
-    else if(isWd(cur)&&im){c+=' pd';if(isMiss(iso)){c+=' miss';lbl+=', fehlt noch';}}
+    else if(isWd(cur)&&im){if(isMiss(iso)){c+=' miss';lbl+=', fehlt noch';}}
     var fe=im?ferienAt(iso):null;
     if(fe){c+=' fer';lbl+=', '+fe;}
     if(iso===today())c+=' td';
@@ -1436,12 +1473,12 @@ function rStats(t,P){
   $('cmpT').textContent=E?'Schaffst du es bis zum Ende?':'Wann bist du fertig?';
   function row(l,v,c,first){return '<span class="cl"'+(first?' style="border-top:0;margin-top:0;padding-top:6px"':'')+'>'+l+'</span><span class="v'+(c?' '+c:'')+'">'+v+'</span>';}
   var ch=row('Noch offen',(P.rO<=0?'0 h':hh(P.rO))+(P.rO>0?' · '+P.a1.days+' Arbeitstage':''),'',true)
-    +row('Fertig am',d(P.a1,P.rO));
+    +row('Fertig am (ohne Urlaub)',d(P.a1,P.rO));
   if(E){ch+=row('Ende vom Praktikum',fS(fromISO(E)));
     if(P.rO<=0)ch+=row('Ergebnis','geschafft');
     else if(F.late)ch+=row('Ergebnis',F.late+' Arbeitstag'+(F.late===1?'':'e')+' zu spät','late');
     else if(F.buf!==null)ch+=row('Ergebnis','reicht, '+F.buf+' Tag'+(F.buf===1?'':'e')+' Puffer');}
-  if(P.vl>0&&P.rO>0)ch+=row('wenn du allen Resturlaub nimmst',d(P.a2,P.rO));
+  if(P.vl>0&&P.rO>0)ch+=row('Fertig mit Resturlaub',d(P.a2,P.rO));
   if(vizCtx&&vizCtx.unit){var um=vizCtx.unit.match(/^(.*?) \((.*)\)$/);
     ch+=row('Deine Grafik',um?esc(um[1])+'<small class="vs">'+esc(um[2])+'</small>':esc(vizCtx.unit));}
   $('cmp').innerHTML=ch;
@@ -1456,25 +1493,23 @@ function rStats(t,P){
     var acc=0,hit=null;
     for(var i=0;i<sorted.length;i++){acc+=Number(sorted[i].off||0);if(acc>=p){hit=sorted[i].date;break;}}
     var pct=Math.round(p/g*100);
-    if(hit)h+='<div class="ms done"><span class="dot"></span><span class="p">'+pct+' %</span><span class="h">'+p+' h</span><span class="d">'+fS(fromISO(hit))+'</span></div>';
+    var lb='<span class="pw"><b>'+pct+' %</b><small>'+p.toLocaleString('de-DE')+' h</small></span>';
+    if(hit)h+='<div class="ms done"><span class="dot"></span>'+lb+'<span class="d">'+fS(fromISO(hit))+'</span></div>';
     else{var pj=proj(p-t.off,oR,0);
-      h+='<div class="ms"><span class="dot"></span><span class="p">'+pct+' %</span><span class="h">'+p+' h</span><span class="d">ca. '+(pj.date?fS(pj.date):'—')+'</span></div>';}
+      h+='<div class="ms"><span class="dot"></span>'+lb+'<span class="d"><small>ca.</small> '+(pj.date?fS(pj.date):'—')+'</span></div>';}
   });
   $('msBox').innerHTML=h;
 
   /* Zahlen */
   $('kU').textContent=t.vacLeft;
-  $('kUs').textContent='von '+S.settings.vacationTotal+', '+t.vacUsed+' genommen';
+  $('kUs').textContent='von '+S.settings.vacationTotal+' Tagen';
   $('kK').textContent=t.sick;
   $('kA').textContent=av>0?hh(av):'—';
-  $('kAs').textContent=t.days?('Schnitt aus '+t.days+' Tagen'):'noch keine Daten';
-  $('kD').textContent=t.days;
   var w=t.work.filter(function(e){return Number(e.real)>0;}),po=possible();
   $('sQ').textContent=po?(Math.round(t.days/po*100)+' %'):'—';
-  var mc=missing().length;$('sMiss').textContent=mc+(mc===1?' Tag':' Tage');
   if(w.length){
     var s=w.slice().sort(function(a,b){return b.real-a.real;});
-    $('sMax').textContent=hh(s[0].real)+', '+fS(fromISO(s[0].date));
+    $('sMax').textContent=hh(s[0].real)+' am '+fS(fromISO(s[0].date)).slice(0,6);
   }else $('sMax').textContent='—';
 
   rBars(t);rHeat();renderTarget();
@@ -1975,7 +2010,7 @@ function rViz(t){
   var wd=Math.max(1,S.settings.workdays.length),n=total,F=[],i,r,k,groups=n,gsz=1;
   for(i=0;i<n;i++)F.push(Math.max(0,Math.min(1,dd-i)));
   function fl(f){return f>=.999?1:f;}
-  var W=Math.max(200,(el.clientWidth||352)-12),H=Math.max(80,Math.min(380,(el.clientHeight||226)-26)),h='',cls='viz viz-'+v,sty='';
+  var W=Math.max(200,(el.clientWidth||352)-12),H=Math.max(80,Math.min(380,(el.clientHeight||226)-(v==='stinto'?40:26))),h='',cls='viz viz-'+v,sty='';
   var ph=n1(per)+' h',unit,Wk=Math.ceil(n/wd),wl=wd+' × '+ph;
   if(v==='nilo'){
     var gw=Math.max(1,Math.ceil(Wk/24)),gs=wd*gw;
@@ -2033,11 +2068,19 @@ function rViz(t){
    Am Computer: Maus drücken und ziehen. */
 var vizScr=false,vizHot=null,vizOff=0,vizTouchT=0;
 function vizHit(x,y){var e=document.elementFromPoint(x,y);return e&&e.closest?e.closest('#viz [data-i]'):null;}
+var vizLastK=null;
+function vizPop(e){if(!e)return;e.classList.remove('pop');e.getBoundingClientRect();e.classList.add('pop');
+  clearTimeout(e._pt);e._pt=setTimeout(function(){e.classList.remove('pop');},450);}
 function vizAt(x,y){
   var e=vizHit(x,y);
   if(!e||e===vizHot)return;
   if(vizHot)vizHot.classList.remove('hot');
   e.classList.add('hot');vizHot=e;
+  if(e.classList.contains('nk')){
+    /* übersprungene Karten dazwischen poppen mit, damit schnelles Wischen nichts auslässt */
+    var nk=Number(e.getAttribute('data-k')),pk=vizLastK;vizLastK=nk;
+    if(pk!=null&&Math.abs(nk-pk)>1){var st=nk>pk?1:-1;for(var z=pk+st;z!==nk;z+=st)vizPop(document.querySelector('#viz .nk[data-k="'+z+'"]'));}
+    vizPop(e);}
   var c=vizCtx,i=Number(e.getAttribute('data-i')),txt,pos;
   if(e.hasAttribute('data-k')){
     var cnt=Number(e.getAttribute('data-n')),kk=Number(e.getAttribute('data-k')),sum=0,j;
@@ -2054,7 +2097,7 @@ function vizAt(x,y){
   snd('tick',pos);vib(6);
 }
 function vizEnd(ms){
-  vizScr=false;clearTimeout(vizOff);
+  vizScr=false;vizLastK=null;clearTimeout(vizOff);
   vizOff=setTimeout(function(){
     if(vizHot)vizHot.classList.remove('hot');vizHot=null;
     var lab=$('vlab');lab.textContent=vizInfo();lab.classList.remove('on');},ms||800);
@@ -2069,7 +2112,10 @@ function vizEnd(ms){
   },{passive:true});
   el.addEventListener('touchmove',function(ev){
     var p=ev.touches[0];if(!p)return;
-    if(vizScr){ev.preventDefault();vizAt(p.clientX,p.clientY);return;}
+    if(vizScr){ev.preventDefault();
+      var dx=p.clientX-sx,dy=p.clientY-sy,st=Math.max(1,Math.ceil(Math.hypot(dx,dy)/5));
+      for(var q=1;q<=st;q++)vizAt(sx+dx*q/st,sy+dy*q/st);
+      sx=p.clientX;sy=p.clientY;return;}
     if(armed&&(Math.abs(p.clientX-sx)>8||Math.abs(p.clientY-sy)>8)){armed=false;clearTimeout(tm);}
   },{passive:false});
   el.addEventListener('touchend',function(){
@@ -2183,11 +2229,11 @@ function obDraw(){
     obAdv(2600);return;
   }
   if(obStep===1){
-    h='<div class="obq">Wie heißt dein Praktikum?</div><p class="obsub">So nennt die App es überall.</p><input class="obinp" id="obName" placeholder="Eigener Name" maxlength="40" autocomplete="off"><div class="oblab">Oder such dir etwas aus</div><div class="oblist" style="margin-top:0">'
+    h='<div class="obq">Wie heißt dein Praktikum?</div><input class="obinp" id="obName" placeholder="Eigener Name" maxlength="40" autocomplete="off"><div class="oblab">Bsp.:</div><div class="oblist" style="margin-top:0">'
       +VOR.map(function(v){return '<button class="obrw'+(OB.name===v?' on':'')+'" data-ob="name:'+esc(v)+'">'+esc(v)+CHK+'</button>';}).join('')+'</div><button class="oblnk" data-ob="imp">Schon ein Backup? Hier laden</button><button class="obgo" id="obG1" style="display:none;margin-top:0">Weiter</button>';
   }
   if(obStep===2){
-    h='<div class="obq">Welches Handy hast du?</div><p class="obsub">Damit die App weiß, was bei dir geht.</p>'
+    h='<div class="obq">Welches Handy hast du?</div>'
       +'<button class="obrw obdev'+(OB.dev==='android'?' on':'')+'" data-ob="dev:android"><span class="obic"><svg viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M10.5 18h3"/></svg></span>Android'+CHK+'</button>'
       +'<button class="obrw obdev'+(OB.dev==='iphone'?' on':'')+'" data-ob="dev:iphone"><span class="obic"><svg viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="3"/><path d="M10.5 5.5h3"/></svg></span>iPhone'+CHK+'</button>';
   }
@@ -2209,10 +2255,10 @@ function obDraw(){
   }
   if(obStep===6){
     var z=obGoal();
-    h='<div class="obq">Wie viele Stunden musst du schaffen?</div><p class="obsub">Steht meist im Praktikumsvertrag oder in der Info von der Schule.</p>'
-      +'<input class="obinp" id="obGoal" type="number" inputmode="numeric" min="1" max="5000" placeholder="z. B. 800" value="'+(OB.gm==='zahl'?esc(OB.goal):'')+'">'
+    h='<div class="obq">Wie viele Stunden musst du schaffen?</div>'
+      +'<label class="obgoal'+(OB.gm==='zahl'?' on':'')+'"><input id="obGoal" type="number" inputmode="numeric" min="1" max="5000" placeholder="800" value="'+(OB.gm==='zahl'?esc(OB.goal):'')+'"><span>Stunden</span></label>'
       +'<button class="obrw'+(OB.gm==='auto'?' on':'')+'" data-ob="gauto" style="margin-top:10px"><span>Weiß ich nicht, rechne es aus<br><small style="color:#8A8984">'
-      +(z===null?'Geht nur mit einem Ende. Geh zurück und trag eins ein.':'ca. '+z.toLocaleString('de-DE')+' h: alle Praktikumstage bis zum Ende, ohne Feiertage und Urlaub, mal '+n1(OB.h)+' h')
+      +(z===null?'Geht nur mit einem Ende':'ca. '+z.toLocaleString('de-DE')+' h bis zum Ende')
       +'</small></span>'+CHK+'</button>'
       +'<div class="obline" style="margin-top:6px"><span>Urlaubstage</span>'+obStp('u',OB.urlaub)+'</div><div class="obpre" style="margin-top:10px">'
       +[0,20,24,30].map(function(x){return '<button class="'+(OB.urlaub===x?'on':'')+'" data-ob="urlaub:'+x+'">'+x+'</button>';}).join('')+'</div>'
@@ -2239,15 +2285,27 @@ function obDraw(){
     car.scrollLeft=OB.v*car.clientWidth;
   }
 }
-/* iPhone: einmal klar sagen, was wichtig ist */
-function obIos(){
-  var home=isStandalone()?'<p class="obiok">Stint liegt schon auf deinem Home-Bildschirm. Super, dann sind deine Daten sicher.</p>'
-    :'<p><b>Leg Stint auf deinen Home-Bildschirm.</b> Sonst kann Safari deine Daten löschen, wenn du Stint ein paar Wochen nicht öffnest.</p>'
-     +'<ol><li>Unten in Safari auf <b>Teilen</b> tippen (Viereck mit Pfeil nach oben)</li><li><b>„Zum Home-Bildschirm“</b> wählen</li><li>Oben rechts auf <b>Hinzufügen</b> tippen</li></ol>';
-  var d=document.createElement('div');d.id='obIos';d.className='obios';
-  d.innerHTML='<div class="obiosb"><div class="obq" style="font-size:24px">Wichtig fürs iPhone</div>'+home
-    +'<p class="obiosm">Vibration gibt es am iPhone leider nicht.</p><button class="obgo" data-ob="iosok">Verstanden</button></div>';
-  $('ob').appendChild(d);
+/* iPhone: erst fragen, ob Stint schon auf dem Home-Bildschirm liegt, dann ggf. kurz erklären, dann Vibration */
+var SHARE='<svg class="obshr" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+function obIos(st){
+  var d=$('obIos');
+  if(!d){d=document.createElement('div');d.id='obIos';d.className='obios';$('ob').appendChild(d);}
+  var h;
+  if(!st||st==='ask')h='<div class="obq" style="font-size:24px">Wichtig fürs iPhone</div>'
+    +'<p><b>Liegt Stint schon auf deinem Home-Bildschirm?</b></p><p class="obiosm">Also als eigenes App-Symbol zwischen deinen anderen Apps, nicht nur als Seite in Safari.</p>'
+    +'<div class="obyn"><button class="obno" data-ob="ios:how">Nein</button><button class="obgo" data-ob="ios:yes">Ja</button></div>';
+  else if(st==='yes')h='<div class="obok obok-s"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'
+    +'<div class="obq" style="font-size:24px;text-align:center">Super!</div><p style="text-align:center">Dann sind deine Daten sicher.</p>'
+    +'<button class="obgo" data-ob="ios:vib">Weiter</button>';
+  else if(st==='how')h='<div class="obq" style="font-size:24px">So geht’s</div>'
+    +'<ol class="obhow"><li><span>1</span>Öffne Stint in <b>Safari</b></li><li><span>2</span>Tipp unten auf <b>Teilen</b> '+SHARE+'</li>'
+    +'<li><span>3</span>Wähl <b>„Zum Home-Bildschirm“</b></li><li><span>4</span>Tipp auf <b>Hinzufügen</b></li></ol>'
+    +'<p class="obiosm">Sonst kann Safari deine Daten löschen, wenn du Stint ein paar Wochen nicht öffnest.</p>'
+    +'<button class="obgo" data-ob="ios:vib">Fertig</button>';
+  else h='<div class="obq" style="font-size:24px">Noch kurz</div><p>Vibration gibt es am iPhone leider nicht. Alles andere klappt genauso.</p>'
+    +'<button class="obgo" data-ob="iosok">Verstanden</button>';
+  d.innerHTML='<div class="obiosb">'+h+'</div>';
+  var bx=d.firstChild;bx.style.animation='none';void bx.offsetWidth;bx.style.animation='';
 }
 function obNm(){$('obNm').textContent=VNAME[OBV[OB.v]];}
 function obFinish(){
@@ -2272,10 +2330,11 @@ $('ob').addEventListener('click',function(e){
   if(k==='back'){obGo(Math.max(1,obStep-1));return;}
   if(k==='dev'){OB.dev=v;var dv=document.querySelectorAll('.obdev');for(var q2=0;q2<dv.length;q2++)dv[q2].classList.toggle('on',dv[q2]===b);
     if(v==='iphone'){OB.vib=false;obIos();}else obAdv();return;}
+  if(k==='ios'){obIos(v);return;}
   if(k==='iosok'){var ip=$('obIos');if(ip)ip.remove();obGo(3);return;}
   if(k==='sug'){var g=obSug();if(g){OB.von=g.start<today()?today():g.start;OB.bis=g.end;$('obVon').value=OB.von;$('obBis').value=OB.bis;b.classList.add('on');}return;}
   if(k==='gauto'){if(obGoal()===null){$('obE5').textContent='Dafür braucht die App ein Ende. Geh zurück und trag eins ein, oder schreib die Stunden oben rein.';return;}
-    OB.gm='auto';$('obGoal').value='';b.classList.add('on');$('obE5').textContent='';return;}
+    OB.gm='auto';$('obGoal').value='';$('obGoal').closest('.obgoal').classList.remove('on');b.classList.add('on');$('obE5').textContent='';return;}
   if(k==='go5'){
     if(OB.gm==='zahl'&&!(OB.goal>0)){$('obE5').textContent='Trag deine Stunden ein';return;}
     if(!OB.gm){$('obE5').textContent='Trag deine Stunden ein oder tipp auf „Weiß ich nicht“';return;}
@@ -2303,6 +2362,7 @@ $('ob').addEventListener('input',function(e){
   if(e.target.id==='obSrch'){$('obList').innerHTML=obRows(e.target.value.trim());}
   if(e.target.id==='obGoal'){var gv=Math.round(Number(e.target.value));
     if(gv>0){OB.goal=Math.min(5000,gv);OB.gm='zahl';}else if(OB.gm==='zahl')OB.gm='';
+    var gb=e.target.closest('.obgoal');if(gb)gb.classList.toggle('on',OB.gm==='zahl');
     var ga=document.querySelector('[data-ob="gauto"]');if(ga&&OB.gm==='zahl')ga.classList.remove('on');$('obE5').textContent='';}
 });
 
