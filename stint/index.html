@@ -31,7 +31,7 @@
   --scrim:rgba(13,14,24,.42);
   --blob1:rgba(79,70,229,.55); --blob2:rgba(168,85,247,.45); --blob3:rgba(56,189,248,.45); --sheen:rgba(255,255,255,.85); --gfill:rgba(255,255,255,.45);
   --glass:rgba(255,255,255,.38); --glass-strong:rgba(255,255,255,.72);
-  --glass-brd:rgba(255,255,255,.95); --glass-hi:rgba(255,255,255,1);
+  --glass-brd:rgba(255,255,255,.95); --glass-hi:rgba(255,255,255,1); --glass-flat:rgba(255,255,255,.46);
   --glass-sh:0 16px 40px rgba(40,40,120,.16);
   --serif:"Nunito",ui-rounded,"SF Pro Rounded","Google Sans","Product Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --sans:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -49,7 +49,7 @@
   --scrim:rgba(0,0,0,.58);
   --blob1:rgba(110,122,255,.40); --blob2:rgba(150,90,255,.28); --blob3:rgba(40,140,255,.24); --sheen:rgba(255,255,255,.08); --gfill:rgba(255,255,255,.06);
   --glass:rgba(34,36,52,.50); --glass-strong:rgba(24,26,38,.82);
-  --glass-brd:rgba(255,255,255,.10); --glass-hi:rgba(255,255,255,.16);
+  --glass-brd:rgba(255,255,255,.10); --glass-hi:rgba(255,255,255,.16); --glass-flat:rgba(34,36,52,.56);
   --glass-sh:0 12px 32px rgba(0,0,0,.40);
   color-scheme:dark;
 }
@@ -104,6 +104,10 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
   box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-sh);
   -webkit-backdrop-filter:blur(22px) saturate(210%) brightness(1.06);backdrop-filter:blur(22px) saturate(210%) brightness(1.06)}
 /* Glas-Kante: heller Rand oben links, dunkler unten rechts, wirkt wie echtes Glas */
+/* In den Seiten zum Wischen kein Weichzeichner: Chrome auf Android zeichnet ihn beim Wischen falsch (grauer Schleier).
+   Der Hintergrund dahinter ist sowieso schon weich, darum sieht es fast gleich aus. Tableiste und Fenster behalten ihn. */
+[data-glass="on"] .pager .surface,[data-glass="on"] .pager .sbtn,[data-glass="on"] .pager .chipbtn:not(.on){
+  -webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(160deg,var(--sheen),transparent 46%),var(--glass-flat)}
 [data-glass="on"] .surface,[data-glass="on"] .tabbar{box-shadow:inset 1.5px 1.5px 0 var(--glass-hi),inset -1px -1px 0 rgba(120,120,180,.18),var(--glass-sh)}
 
 [data-glass="on"] .cc.pd,[data-glass="on"] .seg,[data-glass="on"] .rbar,[data-glass="on"] .wdp button:not(.on),
@@ -2450,7 +2454,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=22;$('appV').textContent='Stint · Version '+APPV;
+var APPV=23;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
