@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F2F3F5">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -20,18 +20,18 @@
    einzige laute Element, alles andere bleibt ruhig.
    ================================================================ */
 :root{
-  --bg:#F2F3F5; --surface:#FFFFFF; --fill:#E9EBF0;
+  --bg:#FFFFFF; --surface:#F4F5F8; --fill:#ECEEF3;
   --ink:#15161C; --ink-2:#545766; --ink-3:#868A97; --line:#E1E3E9;
   --accent:#3340C4; --on-accent:#FFFFFF; --accent-soft:rgba(51,64,196,.11); --accent-ink:#2B36AD;
   --real:#A9ACB8; --danger:#B8352B;
   --warn-bg:#FFF2D9; --warn-ink:#7D5200;
   --toast-bg:#15161C; --toast-ink:#F2F3F5; --toast-btn:#A9B1FF;
   --scrim:rgba(13,14,24,.42);
-  --blob1:rgba(51,64,196,.40); --blob2:rgba(150,104,255,.32); --blob3:rgba(64,170,255,.30); --sheen:rgba(255,255,255,.6); --gfill:rgba(255,255,255,.5);
-  --glass:rgba(255,255,255,.56); --glass-strong:rgba(246,247,251,.80);
-  --glass-brd:rgba(255,255,255,.80); --glass-hi:rgba(255,255,255,.95);
-  --glass-sh:0 12px 32px rgba(28,34,96,.10);
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Serif","Droid Serif",serif;
+  --blob1:rgba(79,70,229,.55); --blob2:rgba(168,85,247,.45); --blob3:rgba(56,189,248,.45); --sheen:rgba(255,255,255,.85); --gfill:rgba(255,255,255,.45);
+  --glass:rgba(255,255,255,.38); --glass-strong:rgba(255,255,255,.72);
+  --glass-brd:rgba(255,255,255,.95); --glass-hi:rgba(255,255,255,1);
+  --glass-sh:0 16px 40px rgba(40,40,120,.16);
+  --serif:ui-rounded,"SF Pro Rounded","Nunito","Google Sans","Product Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
   --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.3,1.45,.55,1);
@@ -99,7 +99,9 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 .surface{background:var(--surface);border-radius:20px;transition:background-color .25s ease}
 [data-glass="on"] .surface,[data-glass="on"] .tabbar,[data-glass="on"] .sbtn,[data-glass="on"] .chipbtn:not(.on){background:linear-gradient(160deg,var(--sheen),transparent 46%),var(--glass);border:1px solid var(--glass-brd);
   box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-sh);
-  -webkit-backdrop-filter:blur(26px) saturate(175%);backdrop-filter:blur(26px) saturate(175%)}
+  -webkit-backdrop-filter:blur(22px) saturate(210%) brightness(1.06);backdrop-filter:blur(22px) saturate(210%) brightness(1.06)}
+/* Glas-Kante: heller Rand oben links, dunkler unten rechts, wirkt wie echtes Glas */
+[data-glass="on"] .surface,[data-glass="on"] .tabbar{box-shadow:inset 1.5px 1.5px 0 var(--glass-hi),inset -1px -1px 0 rgba(120,120,180,.18),var(--glass-sh)}
 
 [data-glass="on"] .cc.pd,[data-glass="on"] .seg,[data-glass="on"] .rbar,[data-glass="on"] .wdp button:not(.on),
 [data-glass="on"] .rowf input,[data-glass="on"] .rowf select,[data-glass="on"] .tgt input{background:var(--gfill)}
@@ -251,6 +253,7 @@ button.al:active{transform:scale(.98)}
 .cmp>.cl{grid-column:1/-1;padding-top:14px;margin-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-3);font-weight:600}
 .cmp .hd{font-size:14px;font-weight:650;color:var(--ink-3);text-align:left;padding-top:10px}
 .cmp .hd.o{color:var(--accent-ink)}
+.cmp .v .vs{display:block;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink-3);margin-top:2px}
 .cmp .v{font-family:var(--serif);font-weight:700;color:var(--ink);text-align:left;white-space:nowrap;font-size:clamp(17px,5.6vw,23px);line-height:1.2;padding-top:3px}
 .cmp .v.r{color:var(--ink-2)}
 [data-glass="on"] .cmp>span{border-color:var(--glass-brd)}
@@ -504,7 +507,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 .wdp button.we:not(.on){border:1.5px dashed var(--line);background:transparent;color:var(--ink-3)}
 /* ===== Einrichtung ===== */
 body.obopen{overflow:hidden}
-#ob{position:fixed;inset:0;z-index:300;background:#F6F5F2;color:#1B1B22;display:flex;justify-content:center;transition:opacity .4s ease}
+#ob{position:fixed;inset:0;z-index:300;background:#FFFFFF;color:#1B1B22;display:flex;justify-content:center;transition:opacity .4s ease}
 #ob[hidden]{display:none}
 #ob.out{opacity:0;pointer-events:none}
 #ob .obph{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;padding-top:var(--safe-t)}
@@ -514,7 +517,9 @@ body.obopen{overflow:hidden}
 #ob .obst{flex:1;min-height:0;overflow:hidden;padding:20px 22px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;animation:obin .38s cubic-bezier(.2,.8,.2,1)}
 @keyframes obin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 #ob .obq{font-family:var(--serif);font-size:28px;line-height:1.15;margin:8px 0 6px;font-weight:700}
-#ob .obsub{font-size:14px;color:#6B6A66;margin:0 0 16px;line-height:1.5}
+#ob .obsub{font-size:15px;color:#5E5D66;margin:0 0 16px;line-height:1.45}
+#ob .obtip{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#EEF0FF;color:#2D2A6E;font-size:14px;line-height:1.45;flex:none}
+#ob .obti{flex:none;width:20px;height:20px;border-radius:50%;background:#4F46E5;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;font-style:italic;font-family:Georgia,serif;margin-top:1px}
 #ob .obinp{width:100%;box-sizing:border-box;height:54px;border-radius:16px;border:1.5px solid #DDDAD2;background:#fff;padding:0 16px;font-size:17px;color:#1B1B22;outline:none}
 #ob .obinp:focus{border-color:#4F46E5}
 #ob .oblab{font-size:12px;color:#8A8984;margin:18px 0 8px}
@@ -540,7 +545,7 @@ body.obopen{overflow:hidden}
 #ob .obstp b{font-size:22px;font-weight:600;min-width:42px;text-align:center}
 #ob .obzl{background:#EEF0FF;border-radius:16px;padding:14px 16px;margin-top:16px;font-size:13px;color:#4338CA;line-height:1.45}
 #ob .obzl b{display:block;font-family:var(--serif);font-size:32px;font-weight:700;color:#2D2A6E}
-#ob .obdate{border:0;background:#fff;border-radius:12px;padding:10px 12px;font-size:15px;color:#1B1B22;min-height:44px}
+#ob .obdate{border:0;background:#F2F3F7;border-radius:12px;padding:10px 12px;font-size:15px;color:#1B1B22;min-height:44px}
 #ob .obcar{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;scroll-snap-type:x mandatory;margin:0 -22px;scrollbar-width:none}
 #ob .obcar::-webkit-scrollbar{display:none}
 #ob .obsl{flex:0 0 100%;scroll-snap-align:center;padding:2px 22px;box-sizing:border-box}
@@ -553,7 +558,7 @@ body.obopen{overflow:hidden}
 #ob .obdots{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
 #ob .obdots i{width:7px;height:7px;border-radius:4px;background:#DDDAD2;transition:all .25s}
 #ob .obdots i.on{width:20px;background:#4F46E5}
-#ob .obnm{font-size:13px;color:#6B6A66;text-align:center;margin:0 0 8px;min-height:40px}
+#ob .obnm{font-size:15px;font-weight:650;color:#1B1B22;text-align:center;margin:0 0 8px}
 #ob .obok{width:92px;height:92px;border-radius:50%;background:#1D9E75;margin:30px auto 20px;display:flex;align-items:center;justify-content:center;animation:obpop .6s cubic-bezier(.3,1.6,.5,1)}
 #ob .obok svg{width:48px;height:48px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @keyframes obpop{from{transform:scale(0)}to{transform:scale(1)}}
@@ -569,7 +574,7 @@ body.obopen{overflow:hidden}
 #ob .obbars i:nth-child(2)::after{animation-delay:.25s;background:#8B85F0}
 #ob .obbars i:nth-child(3)::after{animation-delay:.5s;background:#BDB9F7}
 @keyframes obfill{to{transform:scaleX(1)}}
-#ob .oblnk{margin-top:auto;padding:12px 0;background:none;border:0;color:#4F46E5;font-size:14px;font-weight:600;text-align:center;width:100%;flex:none}
+#ob .oblnk{margin-top:auto;min-height:50px;padding:12px 0;background:#fff;border:1.5px solid #C7CAF5;border-radius:16px;color:#4F46E5;font-size:15px;font-weight:650;text-align:center;width:100%;flex:none}
 #ob .oberr{font-size:13px;color:#B3261E;min-height:18px;margin-top:6px}
 @media (prefers-reduced-motion:reduce){#ob .obst,#ob .obok{animation:none}#ob .obbars i::after{animation:none;transform:none}}
 
@@ -604,7 +609,7 @@ body.obopen{overflow:hidden}
 #p0 .alerts:empty{display:none}
 
 /* ===== Zeitraum und Durchwischen ===== */
-#p0 .viz{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+#p0 .viz{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;touch-action:none}
 .viz-stinto{align-content:center}
 .viz-stinto .wk{align-items:center;gap:8px}
 .viz-stinto .wk i{border-radius:999px}
@@ -679,7 +684,6 @@ body.obopen{overflow:hidden}
     <h1>Tage</h1>
     <span style="flex:1"></span>
     <button class="chipbtn" id="multiBtn" data-act="multi">Auswählen</button>
-    <button class="ibtn" data-act="settings" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
 
   <div class="mnav">
@@ -720,7 +724,6 @@ body.obopen{overflow:hidden}
 <div class="pin">
   <header class="top">
     <h1>Statistik</h1>
-    <button class="ibtn" data-act="settings" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
 
   <section class="blk" style="margin-top:10px">
@@ -729,9 +732,8 @@ body.obopen{overflow:hidden}
     <p class="muted" id="pjNote" hidden></p>
   </section>
   <section class="blk">
-    <div class="bh"><h2>Stunden pro Monat</h2></div>
+    <div class="bh"><h2>So viel hast du gearbeitet</h2></div>
     <div class="bars surface" id="mBars"></div>
-    <div class="lg"><span><i class="i-ar"></i>Stunden</span></div>
   </section>
   <details class="more surface mega" id="moreStats">
     <summary>Mehr Zahlen</summary>
@@ -840,7 +842,9 @@ body.obopen{overflow:hidden}
           <button data-th="light" role="radio">Hell</button><button data-th="dark" role="radio">Dunkel</button><button data-th="auto" role="radio">System</button></div></div>
         <div class="rowf col"><span>Grafik auf der Startseite</span><div class="seg" id="varSeg" role="radiogroup" aria-label="Grafik auf der Startseite">
           <button data-var="stinto" role="radio">Balken</button><button data-var="nilo" role="radio">Karten</button><button data-var="orbi" role="radio">Kreise</button></div>
-          <span class="hint">Tipp lange auf die Grafik und fahr mit dem Finger darüber, dann siehst du jedes Stück einzeln.</span></div>
+          <span class="hint">Leg den Finger auf die Grafik und fahr darüber, dann siehst du jede Woche einzeln.</span></div>
+        <div class="rowf"><span>Liquid Glass<span class="hint">Glas-Effekt mit Farben im Hintergrund</span></span>
+          <span class="sw2"><input type="checkbox" id="sGlass" aria-label="Liquid Glass"><i></i></span></div>
         <div class="rowf"><span>Ton beim Abhaken</span>
           <span class="sw2"><input type="checkbox" id="sSound" aria-label="Ton beim Abhaken"><i></i></span></div>
         <div class="rowf"><span>Vibration<span class="hint">klappt auf Android, nicht im iPhone-Browser</span></span>
@@ -1072,7 +1076,7 @@ function cleanSettings(x){
   if(!RX_T.test(String(s.defEnd)))s.defEnd=DEF.defEnd;
   if(s.realMode!=='avg')s.realMode='fix';
   if(['light','dark','auto'].indexOf(s.theme)<0)s.theme='light'; /* alter Modus "paper" -> hell */
-  s.glass=true; /* Liquid Glass ist fest an, kein Schalter mehr */
+  s.glass=!(has&&x.glass===false); /* Liquid Glass: Schalter in den Einstellungen, Standard an */
   /* Stich und Bricks gibt es nicht mehr: Stich wird Balken, Bricks wird Kreise */
   if(s.variant==='stich')s.variant='stinto';else if(s.variant==='bricks')s.variant='orbi';
   if(VARS.indexOf(s.variant)<0)s.variant='stinto';
@@ -1317,7 +1321,7 @@ function rCal(){
   if(calDir&&!RM){gr.classList.remove('sl','sr2');void gr.offsetWidth;gr.classList.add(calDir>0?'sl':'sr2');}
   calDir=0;
   var fi=ferienIn(y,m),fn=$('ferNote');
-  fn.hidden=!fi.length;
+  fn.hidden=true; /* Ferien sieht man im Kalender, kein extra Text */
   fn.textContent=fi.map(function(f){return f.n+' '+fS(fromISO(f.a)).slice(0,6)+' bis '+fS(fromISO(f.b)).slice(0,6)+'.';}).join(' ')
     +(fi.length?' Nur ein Hinweis, die Tage zählen nicht automatisch als frei.':'');
 }
@@ -1369,7 +1373,7 @@ function rList(){
     if(!global&&e.date.slice(0,7)!==pre)return false;
     return true;}).sort(function(a,b){return b.date.localeCompare(a.date);});
   $('listTitle').textContent=global?'Suche':'Einträge im '+MON[calCur.getMonth()];
-  $('listMeta').textContent=l.length?(l.length+(l.length===1?' Eintrag':' Einträge')):'';
+  $('listMeta').textContent='';
   var el=$('list');
   if(!l.length){el.innerHTML='<div class="empty">'+(global?'Nichts gefunden.':'Für diesen Monat ist noch nichts eingetragen. Tipp oben auf einen Tag.')+'</div>';return;}
   var de={urlaub:'Urlaubstag',krank:'Krank, kein Urlaubsabzug',feiertag:'Feiertag',frei:'Betrieb geschlossen',schule:'Schultag'};
@@ -1402,9 +1406,10 @@ function rStats(t,P){
     else if(F.late)ch+=row('Ergebnis',F.late+' Arbeitstag'+(F.late===1?'':'e')+' zu spät','late');
     else if(F.buf!==null)ch+=row('Ergebnis','reicht, '+F.buf+' Tag'+(F.buf===1?'':'e')+' Puffer');}
   if(P.vl>0&&P.rO>0)ch+=row('wenn du allen Resturlaub nimmst',d(P.a2,P.rO));
+  if(vizCtx&&vizCtx.unit){var um=vizCtx.unit.match(/^(.*?) \((.*)\)$/);
+    ch+=row('Deine Grafik',um?esc(um[1])+'<small class="vs">'+esc(um[2])+'</small>':esc(vizCtx.unit));}
   $('cmp').innerHTML=ch;
   var pw=S.settings.workdays.length||1,nh=nextHol(),note='';
-  if(P.rO>0)note+='Gerechnet mit '+n1(oR)+' h pro Tag, noch etwa '+Math.ceil((P.a1.days||0)/pw)+' Wochen. Feiertage sind schon abgezogen.';
   $('pjNote').hidden=!note;$('pjNote').textContent=note;
   if(!$('tgt').value&&E)$('tgt').value=E;
 
@@ -1618,7 +1623,7 @@ function applyTheme(){
   r.setAttribute('data-glass',S.settings.glass?'on':'off');
   r.setAttribute('data-variant',S.settings.variant);
   var mt=document.querySelector('meta[name="theme-color"]');
-  if(mt)mt.setAttribute('content',t==='dark'?'#0F1017':'#F2F3F5');
+  if(mt)mt.setAttribute('content',t==='dark'?'#0F1017':'#FFFFFF');
 }
 
 /* ---------- Einstellungen ---------- */
@@ -1648,7 +1653,7 @@ function rSet(){
   for(var q=0;q<vb.length;q++){var vo=vb[q].getAttribute('data-var')===s.variant;
     vb[q].classList.toggle('on',vo);vb[q].setAttribute('aria-checked',vo?'true':'false');}
   $('dsHint').textContent='Ende dann '+defEnd()+' Uhr ('+n1(s.defOff)+' h'+(pauseFor(grossFor(s.defOff))?' plus Pause':'')+')';
-  $('sSound').checked=!!s.sound;$('sVib').checked=!!s.vibrate;
+  $('sSound').checked=!!s.sound;$('sGlass').checked=!!s.glass;$('sVib').checked=!!s.vibrate;
   var lb=s.lastBackup;$('bkInfo').textContent=lb?('zuletzt '+fS(new Date(lb))):'noch nie';
 }
 var SET_MAP={sLabel:['label','text'],sCo:['company','text'],sState:['state','str'],
@@ -1926,7 +1931,7 @@ function vizFit(n,W,H,gap,ar){
   for(c=1;c<=n;c++){r=Math.ceil(n/c);z=Math.min((W-(c-1)*gap)/c,((H-(r-1)*gap)/r)/ar);if(z>b.s)b={c:c,s:z};}
   return b;
 }
-function vizInfo(){return vizCtx?vizCtx.unit:'';}
+function vizInfo(){return '';} /* Einheit steht in der Statistik */
 function rViz(t){
   var el=$('viz'),v=S.settings.variant,g=S.settings.goal,per=offRate();
   var total=Math.max(1,Math.min(400,Math.round(g/per))),dd=Math.min(total,t.off/per+1e-6),done=Math.min(total,Math.floor(dd));
@@ -1987,8 +1992,8 @@ function rViz(t){
 }
 
 /* ---------- Finger über die Grafik ----------
-   Am Handy: lange drücken (eine Viertelsekunde), dann über die Grafik fahren. Kurz antippen zeigt ein Stück.
-   Normales Wischen wechselt weiter die Seite. Am Computer: Maus drücken und ziehen. */
+   Am Handy: Finger auf die Grafik und drüberfahren. Seite wechseln geht überall sonst.
+   Am Computer: Maus drücken und ziehen. */
 var vizScr=false,vizHot=null,vizOff=0,vizTouchT=0;
 function vizHit(x,y){var e=document.elementFromPoint(x,y);return e&&e.closest?e.closest('#viz [data-i]'):null;}
 function vizAt(x,y){
@@ -2021,8 +2026,9 @@ function vizEnd(ms){
   var el=$('viz'),tm=0,sx=0,sy=0,armed=false;
   el.addEventListener('touchstart',function(ev){
     vizTouchT=Date.now();
-    if(ev.touches.length!==1)return;var p=ev.touches[0];sx=p.clientX;sy=p.clientY;armed=true;
-    clearTimeout(tm);tm=setTimeout(function(){if(!armed)return;vizScr=true;clearTimeout(vizOff);vizAt(sx,sy);},250);
+    if(ev.touches.length!==1)return;var p=ev.touches[0];sx=p.clientX;sy=p.clientY;
+    /* sofort los: Finger drauf und drüberfahren */
+    vizScr=true;clearTimeout(vizOff);vizAt(sx,sy);
   },{passive:true});
   el.addEventListener('touchmove',function(ev){
     var p=ev.touches[0];if(!p)return;
@@ -2032,7 +2038,7 @@ function vizEnd(ms){
   el.addEventListener('touchend',function(){
     vizTouchT=Date.now();clearTimeout(tm);
     if(armed&&!vizScr){vizAt(sx,sy);armed=false;vizEnd(1400);return;}
-    armed=false;if(vizScr)vizEnd();
+    armed=false;if(vizScr)vizEnd(1400);
   });
   el.addEventListener('touchcancel',function(){clearTimeout(tm);armed=false;if(vizScr)vizEnd();});
   el.addEventListener('contextmenu',function(ev){ev.preventDefault();});
@@ -2145,14 +2151,14 @@ function obDraw(){
   if(obStep===2)h='<div class="obq">Wo machst du es?</div><p class="obsub">Für Feiertage und Ferien-Hinweise.</p><input class="obinp" id="obSrch" placeholder="Bundesland suchen" autocomplete="off"><div class="oblist" id="obList">'+obRows('')+'</div>';
   if(obStep===3){
     var sg=obSug(),sgVon=sg?(sg.start<today()?today():sg.start):'';
-    h='<div class="obq">Von wann bis wann?</div><p class="obsub">Das Ende kannst du auch später eintragen.</p><div class="obline"><span>Beginn</span><input type="date" class="obdate" id="obVon" value="'+esc(OB.von)+'"></div><div class="obline"><span>Ende</span><input type="date" class="obdate" id="obBis" value="'+esc(OB.bis)+'"></div>'
+    h='<div class="obq">Von wann bis wann?</div><p class="obsub">Das Ende kannst du später noch ändern.</p><div class="obline"><span>Beginn</span><input type="date" class="obdate" id="obVon" value="'+esc(OB.von)+'"></div><div class="obline"><span>Ende</span><input type="date" class="obdate" id="obBis" value="'+esc(OB.bis)+'"></div>'
       +(sg?'<button class="obrw" data-ob="sug" style="margin-top:16px"><span class="obic" style="font-size:16px">&#9733;</span><span>Bis zum Ende vom Schuljahr<br><small style="color:#8A8984">'+fS(fromISO(sgVon))+' bis '+fS(fromISO(sg.end))+'</small></span></button>'
-        +(sg.start<today()?'<p class="obsub" style="margin:2px 0 0">Schon länger dabei? Dann stell oben deinen echten Beginn ein. Die Tage davor kannst du danach nachtragen.</p>':''):'')
+        +(sg.start<today()?'<div class="obtip"><span class="obti">i</span><span>Schon länger dabei? Stell oben deinen echten Beginn ein. Die Tage davor trägst du danach nach.</span></div>':''):'')
       +'<div class="oberr" id="obE3"></div><button class="obgo" data-ob="go3">Weiter</button>';
   }
   if(obStep===4){
     var pk=OB.tage.slice().sort().join();
-    h='<div class="obq">An welchen Tagen bist du da?</div><p class="obsub">Tipp die Tage an. Sa und So sind nur für Ausnahmen da.</p><div class="obpre">'
+    h='<div class="obq">An welchen Tagen bist du da?</div><div class="obpre">'
       +[['mf','Mo–Fr','1,2,3,4,5'],['dd','Di–Do','2,3,4'],['mm','Mo–Mi','1,2,3']].map(function(x){return '<button class="'+(pk===x[2]?'on':'')+'" data-ob="pre:'+x[0]+'">'+x[1]+'</button>';}).join('')
       +'</div><div class="obdays">'
       +[['Mo',1],['Di',2],['Mi',3],['Do',4],['Fr',5],['Sa',6],['So',0]].map(function(t){var we=t[1]===6||t[1]===0;return '<button class="'+(OB.tage.indexOf(t[1])>=0?'on ':'')+(we?'we':'')+'" data-ob="day:'+t[1]+'">'+t[0]+'</button>';}).join('')
@@ -2167,19 +2173,19 @@ function obDraw(){
       +'</small></span>'+CHK+'</button>'
       +'<div class="obline" style="margin-top:6px"><span>Urlaubstage</span>'+obStp('u',OB.urlaub)+'</div><div class="obpre" style="margin-top:10px">'
       +[0,20,24,30].map(function(x){return '<button class="'+(OB.urlaub===x?'on':'')+'" data-ob="urlaub:'+x+'">'+x+'</button>';}).join('')+'</div>'
-      +'<p class="obsub" style="margin:8px 0 0">Urlaub zählt nicht als Arbeitszeit. Schulferien rechnet die App nie automatisch weg.</p>'
+      +'<div class="obtip"><span class="obti">i</span><span>Urlaub zählt nicht als Arbeitszeit. Schulferien rechnet die App nicht automatisch weg.</span></div>'
       +'<div class="oberr" id="obE5"></div><button class="obgo" data-ob="go5">Weiter</button>';
   }
   if(obStep===6){
     var gz=OB.gm==='auto'?(obGoal()||800):(OB.goal||800);
-    h='<div class="obq">Wie soll es aussehen?</div><p class="obsub">Wisch zur Seite. Wechseln geht später jederzeit.</p><div class="obcar" id="obCar">'
+    h='<div class="obq">Wie soll es aussehen?</div><div class="obcar" id="obCar">'
       +OBV.map(function(v){return '<div class="obsl"><div class="obcard"><p class="n">'+esc(OB.name)+'</p><div class="big">46,2<small>% von '+gz.toLocaleString('de-DE')+' h</small></div>'+obViz(v)+'<div class="k" style="background:#4F46E5">Heute war ich da</div></div></div>';}).join('')
       +'</div><div class="obdots" id="obDots">'+OBV.map(function(v,k){return '<i class="'+(k===OB.v?'on':'')+'"></i>';}).join('')+'</div><p class="obnm" id="obNm"></p><button class="obgo" data-ob="go">Das nehme ich</button>';
   }
   if(obStep===7){
     h='<div class="obok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="obq" style="text-align:center">Alles bereit</div><p class="obsub" style="text-align:center">'+esc(OB.name)+(OB.land?' · '+esc(landName(OB.land)):'')+' · '+VNAME[OBV[OB.v]]+'</p>'
       +'<div class="obtg"><span>Ton beim Abhaken</span><button class="obsw'+(OB.ton?'':' off')+'" data-ob="sw:ton" aria-label="Ton"></button></div><div class="obtg"><span>Vibration</span><button class="obsw'+(OB.vib?'':' off')+'" data-ob="sw:vib" aria-label="Vibration"></button></div>'
-      +'<p class="obsub" style="margin-top:10px">Vibration klappt auf Android, auf dem iPhone nicht im Browser.</p><button class="obgo" data-ob="fin">Los geht’s</button>';
+      +'<div class="obtip"><span class="obti">i</span><span>Vibration klappt auf Android, auf dem iPhone nicht.</span></div><button class="obgo" data-ob="fin">Los geht’s</button>';
   }
   if(obStep>=2&&obStep<=6)h='<button class="obbk" data-ob="back">‹ Zurück</button>'+h;
   el.innerHTML=h;
@@ -2190,7 +2196,7 @@ function obDraw(){
     car.scrollLeft=OB.v*car.clientWidth;
   }
 }
-function obNm(){var v=OBV[OB.v];$('obNm').textContent=VNAME[v]+(OB.v===0?' · Standard':'')+' · '+obTxt(v);}
+function obNm(){$('obNm').textContent=VNAME[OBV[OB.v]];}
 function obFinish(){
   var s=S.settings;
   s.label=(OB.name||'').trim().slice(0,40)||'Praktikum';s.state=OB.land;s.start=OB.von;s.end=OB.bis;
@@ -2294,6 +2300,7 @@ $('fS').addEventListener('input',recalc);
 $('fE').addEventListener('input',recalc);
 $('imp').addEventListener('change',impJSON);
 $('sGoalAuto').addEventListener('change',function(){S.settings.goalAuto=this.checked;save();render();});
+$('sGlass').addEventListener('change',function(){S.settings.glass=this.checked;save();applyTheme();});
 $('sSound').addEventListener('change',function(){S.settings.sound=this.checked;save();if(this.checked)snd('tick');});
 $('sVib').addEventListener('change',function(){S.settings.vibrate=this.checked;save();if(this.checked)vib(12);});
 Object.keys(SET_MAP).forEach(function(id){$(id).addEventListener('change',function(){setChange(id);});});
