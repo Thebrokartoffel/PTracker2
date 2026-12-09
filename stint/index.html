@@ -457,6 +457,11 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 .rbtn.kibtn:active{filter:brightness(.92);background:var(--accent)}
 .kist{margin:4px 0 20px;padding-left:22px;font-size:16px;line-height:1.5;color:var(--ink)}
 .kist li{margin:0 0 10px;padding-left:4px}
+.obalt{display:block;width:100%;margin:14px 0 0;padding:12px 8px;background:none;border:0;color:var(--accent-ink);font-size:15.5px;font-weight:650;text-align:center;line-height:1.35}
+.altp{margin:0 0 16px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.altbig{display:block;width:100%;min-height:54px;margin:0 0 16px;font-size:17px}
+#altIn{min-height:110px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.opt{font-weight:400;color:var(--ink-3)}
 [data-glass="on"] .rbtn{border-color:var(--glass-brd)}
 .sw2{position:relative;width:52px;height:32px;flex:0 0 52px}
 .sw2 input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
@@ -934,6 +939,28 @@ body.obopen{overflow:hidden}
   </div>
 </div>
 
+<!-- ===================== BISHERIGE TAGE MIT KI ===================== -->
+<div class="sw" id="sAlt">
+  <div class="scrim" data-close="sAlt"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="altTitle">
+    <div class="grab" data-drag="sAlt"><i></i></div>
+    <div class="shh"><h2 id="altTitle">Bisherige Tage übernehmen</h2>
+      <button class="ibtn" data-close="sAlt" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="altp">Du bist schon mittendrin im Praktikum und hast schon ins Berichtsheft geschrieben? Eine KI trägt die bisherigen Tage für dich in Stint ein.</p>
+    <div class="fld"><label for="altN">Wie viele Tage warst du schon dort? <span class="opt">optional</span></label><input type="number" id="altN" min="1" max="400" inputmode="numeric" placeholder="z. B. 25"></div>
+    <button class="b1 altbig" data-act="altcopy">1. Text kopieren</button>
+    <ol class="kist">
+      <li>Öffne eine KI deiner Wahl, zum Beispiel ChatGPT, Claude, Gemini oder eine andere KI.</li>
+      <li>Füge den Text ein und schick Fotos von allen Seiten mit, die du schon ins Berichtsheft geschrieben hast.</li>
+      <li>Die KI zeigt dir eine Liste zum Prüfen und danach einen Block mit deinen Tagen. Kopier diesen Block, meist mit dem Kopieren-Zeichen daran.</li>
+    </ol>
+    <div class="fld"><label for="altIn">2. Antwort der KI hier einfügen</label>
+      <textarea id="altIn" placeholder="Den kopierten Block hier einfügen" autocomplete="off" spellcheck="false"></textarea></div>
+    <button class="b1 altbig" data-act="altgo">Tage übernehmen</button>
+    <button class="obalt" data-act="restore" style="margin-top:0">Die KI hat eine Datei erstellt? Hier laden</button>
+  </div>
+</div>
+
 <!-- ===================== EINSTELLUNGEN ===================== -->
 <div class="sw" id="sSet">
   <div class="scrim" data-close="sSet"></div>
@@ -998,11 +1025,12 @@ body.obopen{overflow:hidden}
       <span class="flab exh">Berichtsheft und Nachweise</span>
       <div class="rows surface">
         <button class="rbtn kibtn" data-act="ki">Berichtsheft mit KI schreiben</button>
+        <button class="rbtn ex" data-act="altopen"><span><b>Bisherige Tage mit KI übernehmen</b><small>Schon mittendrin? Die KI trägt die Tage aus deinem Berichtsheft ein.</small></span></button>
         <button class="rbtn ex" data-act="bericht"><span><b>Berichtsheft als Text</b><small>Alle Tage mit Tätigkeiten, nach Wochen sortiert</small></span></button>
         <button class="rbtn ex" data-act="csv"><span><b>Stundentabelle für Excel</b><small>Alle Tage mit Beginn, Ende und Stunden</small></span></button>
         <button class="rbtn ex" data-act="print"><span><b>Stundennachweis drucken</b><small>Zum Unterschreiben im Betrieb, auch als PDF</small></span></button>
       </div>
-      <input type="file" id="imp" accept="application/json,.json" multiple hidden>
+      <input type="file" id="imp" accept="application/json,.json,text/plain,.txt" multiple hidden>
     </div>
 
     <div class="grp wipegrp" style="margin-bottom:6px">
@@ -1813,10 +1841,63 @@ function expJSON(){
   dl('stint-backup-'+today()+'.json',JSON.stringify(S,null,2),'application/json');
   render();tst('Backup gespeichert');
 }
+/* Liest ein Backup oder die Antwort einer KI: auch mit ```-Block, Text drumherum oder deutschen Feldnamen */
+function parseImp(txt){
+  var t=String(txt||'').replace(/^﻿/,'').replace(/```[a-zA-Z]*/g,'');
+  function pick(d){
+    if(Array.isArray(d))d={entries:d};
+    if(!d||typeof d!=='object')return null;
+    var e=d.entries||d.eintraege||d['einträge']||d.Eintraege||d['Einträge']||d.tage||d.days;
+    if(!Array.isArray(e)){for(var k in d)if(Array.isArray(d[k])&&d[k].length&&typeof d[k][0]==='object'){e=d[k];break;}}
+    if(!Array.isArray(e))return null;
+    return{entries:e,settings:d.settings&&typeof d.settings==='object'?d.settings:undefined};
+  }
+  try{var d0=pick(JSON.parse(t));if(d0)return d0;}catch(e){}
+  var a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));
+  if(a>=0&&b>a){try{var d1=pick(JSON.parse(t.slice(a,b+1)));if(d1)return d1;}catch(e){}}
+  var sv=salvage(t);if(sv){sv.fixed=true;return sv;}
+  return null;
+}
+function isoDe(v){
+  v=String(v==null?'':v).trim();if(RX_D.test(v))return v;
+  var m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);
+  m=v.match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{2,4})/);
+  if(m){var y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);}
+  return v;
+}
+function hhmm(v){
+  if(v==null||v==='')return null;var m=String(v).match(/(\d{1,2})(?:\s*[:.h]\s*(\d{2}))?/);
+  if(!m)return null;var h=Number(m[1]),mi=Number(m[2]||0);if(h>23||mi>59)return null;
+  return ('0'+h).slice(-2)+':'+('0'+mi).slice(-2);
+}
+var TMAP={arbeit:'arbeit',gearbeitet:'arbeit',arbeitstag:'arbeit',work:'arbeit',betrieb:'arbeit',anwesend:'arbeit',
+  urlaub:'urlaub',krank:'krank',krankheit:'krank',sick:'krank',feiertag:'feiertag',
+  frei:'frei','betrieb zu':'frei',betriebsferien:'frei',geschlossen:'frei',schule:'schule',berufsschule:'schule'};
+/* Einträge aus fremden Quellen (KI) in das Stint-Format bringen; echte Stint-Backups bleiben unverändert */
+function normEntry(e){
+  if(!e||typeof e!=='object')return e;
+  var o={},k;for(k in e)o[String(k).toLowerCase()]=e[k];
+  function g(){for(var i=0;i<arguments.length;i++)if(o[arguments[i]]!=null&&o[arguments[i]]!=='')return o[arguments[i]];return null;}
+  var r={id:o.id,date:isoDe(g('date','datum','tag','day')),
+    type:String(g('type','art','typ','status')||'arbeit').toLowerCase().trim(),
+    start:hhmm(g('start','beginn','von','from')),end:hhmm(g('end','ende','bis','to')),
+    taetigkeit:g('taetigkeit','tätigkeit','taetigkeiten','tätigkeiten','activity','beschreibung','text'),
+    note:g('note','notiz','bemerkung')};
+  r.type=TMAP[r.type]||(TYPES.indexOf(r.type)>=0?r.type:'arbeit');
+  var off=g('off','stunden','hours','h','credited');
+  if(off!=null){off=Number(String(off).replace(',','.').replace(/[^\d.]/g,''));}
+  if(r.type==='arbeit'){
+    if(!(off>0))off=(r.start&&r.end&&r.end>r.start)?Math.round(hBet(r.start,r.end)*100)/100:Number(S.settings.defOff)||8;
+    if(!r.start&&!r.end&&off===Number(S.settings.defOff)){r.start=S.settings.defStart;r.end=defEnd();}
+  }else{off=0;r.start=null;r.end=null;}
+  r.off=Math.min(24,off);r.real=r.off;
+  if(Array.isArray(r.taetigkeit))r.taetigkeit=r.taetigkeit.join(', ');
+  return r;
+}
 /* Beschädigte Datei: so viele Tage wie möglich einzeln herausholen */
 function salvage(txt){
   txt=String(txt).replace(/^\uFEFF/,'');
-  var ents=[],m,re=/\{[^{}]*"date"\s*:\s*"\d{4}-\d{2}-\d{2}"[^{}]*\}/g;
+  var ents=[],m,re=/\{[^{}]*"(?:date|datum)"\s*:\s*"[\d.\-]{8,10}"[^{}]*\}/gi;
   while((m=re.exec(txt))){try{ents.push(JSON.parse(m[0]));}catch(e){}}
   if(!ents.length)return null;
   var set,sm=txt.match(/"settings"\s*:\s*(\{[^{}]*\})/);
@@ -1832,7 +1913,7 @@ function impJSON(ev){
     var r=new FileReader();
     r.onload=function(){
       var d=null,fixed=false;
-      try{d=JSON.parse(r.result);if(Array.isArray(d))d={entries:d};if(!d||!Array.isArray(d.entries))d=null;}catch(err){d=null;}
+      d=parseImp(r.result);if(d&&d.fixed){fixed=true;}
       if(!d){d=salvage(r.result);fixed=!!d;}
       if(d)res.push({d:d,t:Number(d.settings&&d.settings.lastBackup)||f.lastModified||0,fixed:fixed});
       else bad.push(f.name);
@@ -1847,7 +1928,7 @@ function impMerge(res,bad){
   res.sort(function(a,b){return a.t-b.t;});
   var map={},cnt;
   res.forEach(function(x){x.d.entries.forEach(function(e){
-    var c=cleanEntry(e);if(c)map[c.date]=oneCounter(c);});});
+    var c=cleanEntry(normEntry(e));if(c)map[c.date]=oneCounter(c);});});
   var days=Object.keys(map);cnt=days.length;
   var fx=res.filter(function(x){return x.fixed;}).length;
   if(!cnt){alert('In diesen Dateien habe ich keine gültigen Tage gefunden.');return;}
@@ -1858,15 +1939,17 @@ function impMerge(res,bad){
   if(S.entries.length&&!confirm(res.length+' Backup'+(res.length>1?'s':'')+' mit zusammen '+cnt+' Tagen gefunden.\n'
     +add.length+' Tage sind neu, '+skip+' gibt es schon und bleiben, wie sie sind.'+(fx?'\n'+fx+' Datei'+(fx>1?'en':'')+' war beschädigt, die lesbaren Tage habe ich herausgeholt.':'')+'\nZusammenführen?'))return;
   var fresh=!S.settings.onboarded||!S.entries.length;
+  var ns=res[res.length-1].d.settings;
+  if(!ns||typeof ns!=='object')fresh=false;
   if(fresh){
-    var ns=res[res.length-1].d.settings,ss=cleanSettings(ns);
+    var ss=cleanSettings(ns);
     if(!(ns&&ns.onboarded===false))ss.onboarded=true;
     S.settings=ss;
   }
   add.forEach(function(c){if(ids[c.id])c.id='e'+c.date+'-'+Math.random().toString(36).slice(2,9);ids[c.id]=1;});
   S.entries=S.entries.concat(add).sort(byDate);
   save();prevPo=null;prevDone=null;firstPaint=true;
-  if(!$('ob').hidden)obClose();
+  if(fresh&&!$('ob').hidden)obClose();
   render();
   tst(add.length+' Einträge übernommen'+(skip?', '+skip+' schon vorhanden':'')+(fx?', '+fx+' beschädigte Datei'+(fx>1?'en':'')+' gerettet':'')+(bad.length?', '+bad.length+' Datei'+(bad.length>1?'en':'')+' ohne Tage übersprungen':''));
 }
@@ -1945,6 +2028,53 @@ function kiPrompt(show){
   copyText(o,function(ok){
     if(ok){if(show)openSheet('sKi');else tst('Text kopiert');}
     else dl('berichtsheft-ki-text-'+today()+'.txt',o,'text/plain;charset=utf-8');});
+}
+function altPrompt(){
+  var st=S.settings,n=parseInt($('altN').value,10);
+  var wd=st.workdays.map(function(d){return WD[d];}).join(', ');
+  var o='Du hilfst mir, die bisherigen Tage meines Praktikums in die App „Stint“ zu übertragen. Ich habe die App erst jetzt entdeckt und schon Tage in mein Berichtsheft (auch Praktikumsbericht) geschrieben.\n\n'
+   +'MEINE ANGABEN AUS STINT\n'
+   +'- Beginn des Praktikums: '+fS(fromISO(st.start))+'\n'
+   +(n>0?'- Ich war bisher etwa '+n+' Tage dort.\n':'')
+   +'- Meine Praktikumstage: '+wd+'\n'
+   +'- Normale Arbeitszeit: '+st.defStart+' bis '+defEnd()+', also '+n1(st.defOff)+' Stunden pro Tag\n'
+   +'- Heute laut Stint: '+fS(new Date())+'\n\n'
+   +'SO GEHST DU VOR\n'
+   +'1. Frag mich zuerst, ob ich wirklich Fotos von ALLEN Seiten hochgeladen habe, die ich bisher geschrieben habe. Wenn noch keine Fotos da sind, bitte mich darum. Warte auf meine Antwort.\n'
+   +'2. Lies aus den Fotos jeden Tag heraus: Datum, Art des Tages, Uhrzeiten (falls angegeben) und die Tätigkeit.\n'
+   +'   - Steht nur eine Woche mit Tätigkeiten da, ordne sie sinnvoll den Praktikumstagen dieser Woche zu.\n'
+   +'   - Fehlen Uhrzeiten, nimm meine normale Arbeitszeit.\n'
+   +'   - Erfinde nichts. Ist etwas unleserlich oder unklar, frag mich.\n'
+   +'3. Zeig mir dann eine kurze Liste zum Prüfen (Datum, Art, Zeit, Tätigkeit in wenigen Worten) und schreib dazu, wie viele Tage du erkannt hast und welche unklar sind. Frag, ob alles stimmt.\n'
+   +'4. Erst wenn ich bestätige: Gib die Tage in EINEM Codeblock aus, genau im Format unten. Schreib in den Codeblock nichts anderes. Kannst du Dateien erstellen, biete zusätzlich die Datei „stint-import.json“ mit genau diesem Inhalt an.\n'
+   +'5. Sag mir danach: „Kopier den Block (Kopieren-Zeichen am Block), geh in Stint zu ‚Bisherige Tage übernehmen‘, füg ihn bei ‚Antwort der KI hier einfügen‘ ein und tipp auf ‚Tage übernehmen‘.“\n'
+   +'6. Sind es mehr als 60 Tage, teil sie auf mehrere Codeblöcke auf (Teil 1, Teil 2 …). Jeder Block muss für sich vollständig im Format unten sein. Ich füge sie nacheinander ein.\n\n'
+   +'FORMAT (genau so, gültiges JSON)\n'
+   +'{"stint":"import","entries":[\n'
+   +'{"date":"2026-09-01","type":"arbeit","start":"08:00","end":"16:00","off":8,"taetigkeit":"Werkstatt kennengelernt, Sicherheitsunterweisung","note":""},\n'
+   +'{"date":"2026-09-02","type":"schule","start":null,"end":null,"off":0,"taetigkeit":"","note":""}\n'
+   +']}\n\n'
+   +'REGELN FÜR DAS FORMAT\n'
+   +'- Ein Eintrag pro Tag, nach Datum sortiert. Jedes Datum nur einmal.\n'
+   +'- "date": JJJJ-MM-TT, also z. B. 2026-09-01.\n'
+   +'- "type": genau einer von arbeit, urlaub, krank, feiertag, frei (Betrieb zu), schule.\n'
+   +'- "start" und "end": Uhrzeit als HH:MM im 24-Stunden-Format, bei allem außer arbeit null.\n'
+   +'- "off": Arbeitsstunden als Zahl mit Punkt (z. B. 7.5), bei allem außer arbeit 0.\n'
+   +'- "taetigkeit": die Tätigkeit als Text, "note": Notiz oder leer.\n'
+   +'- Keine Kommentare, keine weiteren Felder, kein Komma nach dem letzten Eintrag.\n'
+   +'- Nur Tage, die wirklich im Berichtsheft stehen. Keine Tage nach heute.\n';
+  copyText(o,function(ok){
+    if(ok)tst('Text kopiert, jetzt in eine KI einfügen');
+    else dl('stint-ki-text-'+today()+'.txt',o,'text/plain;charset=utf-8');});
+}
+function altGo(){
+  var t=$('altIn').value;
+  if(!t.trim()){tst('Füg zuerst die Antwort der KI ein');$('altIn').focus();return;}
+  var d=parseImp(t);
+  var ok=d&&d.entries.filter(function(e){return cleanEntry(normEntry(e));}).length;
+  if(!ok){alert('In dem eingefügten Text habe ich keine Tage gefunden.\nKopier bitte den ganzen Block der KI und füg ihn nochmal ein.');return;}
+  closeSheet('sAlt',true);$('altIn').value='';
+  setTimeout(function(){impMerge([{d:{entries:d.entries},t:Date.now(),fixed:false}],[]);},80);
 }
 function copyText(t,cb){
   function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');
@@ -2358,7 +2488,8 @@ function obDraw(){
   if(obStep===8){
     h='<div class="obok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="obq" style="text-align:center">Alles bereit</div><p class="obsub" style="text-align:center">'+esc(OB.name)+(OB.land?' · '+esc(landName(OB.land)):'')+' · '+VNAME[OBV[OB.v]]+'</p>'
       +'<div class="obtg"><span>Ton beim Abhaken</span><button class="obsw'+(OB.ton?'':' off')+'" data-ob="sw:ton" aria-label="Ton"></button></div>'+(OB.dev==='iphone'?'':'<div class="obtg"><span>Vibration</span><button class="obsw'+(OB.vib?'':' off')+'" data-ob="sw:vib" aria-label="Vibration"></button></div>')+''
-      +'<button class="obgo" data-ob="fin">Los geht’s</button>';
+      +'<button class="obgo" data-ob="fin">Los geht’s</button>'
+      +(OB.von&&OB.von<today()?'<button class="obalt" data-ob="finalt">Schon mittendrin? Bisherige Tage mit KI übernehmen</button>':'');
   }
   if(obStep>=2&&obStep<=7)h='<button class="obbk" data-ob="back">‹ Zurück</button>'+h;
   el.innerHTML=h;
@@ -2439,6 +2570,7 @@ $('ob').addEventListener('click',function(e){
   if(k==='go'){obGo(obStep+1);return;}
   if(k==='sw'){OB[v]=!OB[v];b.classList.toggle('off');return;}
   if(k==='fin'){obFinish();return;}
+  if(k==='finalt'){obFinish();setTimeout(function(){openSheet('sAlt');},460);return;}
   if(k==='imp'){$('imp').click();return;}
 });
 $('ob').addEventListener('input',function(e){
@@ -2473,6 +2605,9 @@ document.addEventListener('click',function(ev){
       case 'csv':expCSV();break;
       case 'ki':kiPrompt(true);break;
       case 'kicopy':kiPrompt(false);break;
+      case 'altopen':closeSheet('sSet',true);setTimeout(function(){openSheet('sAlt');},60);break;
+      case 'altcopy':altPrompt();break;
+      case 'altgo':altGo();break;
       case 'print':printNw();break;
       case 'wipe':wipeOpen(1);break;
       case 'mprev':calMove(-1);break;
@@ -2522,7 +2657,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=28;$('appV').textContent='Stint · Version '+APPV;
+var APPV=29;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
