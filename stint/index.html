@@ -453,6 +453,10 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 .rbtn.ex b{display:block;font-weight:650}
 .rbtn.ex small{display:block;margin-top:2px;font-weight:400;line-height:1.35}
 .exh{display:block;margin:22px 4px 8px}
+.rbtn.kibtn{min-height:64px;justify-content:center;font-size:17px;font-weight:700;color:#fff;background:var(--accent);border-radius:inherit}
+.rbtn.kibtn:active{filter:brightness(.92);background:var(--accent)}
+.kist{margin:4px 0 20px;padding-left:22px;font-size:16px;line-height:1.5;color:var(--ink)}
+.kist li{margin:0 0 10px;padding-left:4px}
 [data-glass="on"] .rbtn{border-color:var(--glass-brd)}
 .sw2{position:relative;width:52px;height:32px;flex:0 0 52px}
 .sw2 input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
@@ -912,6 +916,23 @@ body.obopen{overflow:hidden}
   </div>
 </div>
 
+<!-- ===================== BERICHTSHEFT MIT KI ===================== -->
+<div class="sw" id="sKi">
+  <div class="scrim" data-close="sKi"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="kiTitle">
+    <div class="grab" data-drag="sKi"><i></i></div>
+    <div class="shh"><h2 id="kiTitle">Text kopiert</h2>
+      <button class="ibtn" data-close="sKi" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="kist">
+      <li>Öffne eine KI deiner Wahl, zum Beispiel ChatGPT, Claude, Gemini oder eine andere KI.</li>
+      <li>Füge den kopierten Text dort ein und schick ihn ab.</li>
+      <li>Die KI fragt kurz nach, wie dein Berichtsheft aussehen soll, und schreibt es dann für dich.</li>
+      <li>Du musst es nur noch abschreiben.</li>
+    </ol>
+    <div class="fbtns"><button class="b2" data-act="kicopy">Kopieren</button><button class="b1" data-close="sKi">Fertig</button></div>
+  </div>
+</div>
+
 <!-- ===================== EINSTELLUNGEN ===================== -->
 <div class="sw" id="sSet">
   <div class="scrim" data-close="sSet"></div>
@@ -975,7 +996,7 @@ body.obopen{overflow:hidden}
       <p class="muted" style="margin:10px 4px 0">Deine Daten liegen nur auf diesem Handy, nirgends sonst. Wenn du die Browserdaten löschst, sind sie weg, also regelmäßig sichern.</p>
       <span class="flab exh">Berichtsheft und Nachweise</span>
       <div class="rows surface">
-        <button class="rbtn ex a" data-act="ki"><span><b>Berichtsheft mit KI schreiben</b><small>Kopiert einen fertigen Auftrag mit deinen Tagen. In ChatGPT, Claude oder Gemini einfügen.</small></span></button>
+        <button class="rbtn kibtn" data-act="ki">Berichtsheft mit KI schreiben</button>
         <button class="rbtn ex" data-act="bericht"><span><b>Berichtsheft als Text</b><small>Alle Tage mit Tätigkeiten, nach Wochen sortiert</small></span></button>
         <button class="rbtn ex" data-act="csv"><span><b>Stundentabelle für Excel</b><small>Alle Tage mit Beginn, Ende und Stunden</small></span></button>
         <button class="rbtn ex" data-act="print"><span><b>Stundennachweis drucken</b><small>Zum Unterschreiben im Betrieb, auch als PDF</small></span></button>
@@ -1891,7 +1912,7 @@ function expBericht(){
   dl('berichtsheft-'+today()+'.txt',o,'text/plain;charset=utf-8');
 }
 /* Fertiger Auftrag für eine beliebige KI: schreibt das Berichtsheft aus den eingetragenen Tagen */
-function kiPrompt(){
+function kiPrompt(show){
   var st=S.settings,w=S.entries.slice().sort(byDate);
   if(!w.length){tst('Noch keine Tage eingetragen');return;}
   var gr={},or=[];
@@ -1924,7 +1945,7 @@ function kiPrompt(){
       if(e.note)o+=' | Notiz: '+e.note.replace(/\s+/g,' ');
       o+='\n';});});
   copyText(o,function(ok){
-    if(ok)tst('Auftrag kopiert, jetzt in ChatGPT, Claude oder Gemini einfügen');
+    if(ok){if(show)openSheet('sKi');else tst('Text kopiert');}
     else dl('berichtsheft-ki-auftrag-'+today()+'.txt',o,'text/plain;charset=utf-8');});
 }
 function copyText(t,cb){
@@ -2452,7 +2473,8 @@ document.addEventListener('click',function(ev){
       case 'restore':$('imp').click();break;
       case 'bericht':expBericht();break;
       case 'csv':expCSV();break;
-      case 'ki':kiPrompt();break;
+      case 'ki':kiPrompt(true);break;
+      case 'kicopy':kiPrompt(false);break;
       case 'print':printNw();break;
       case 'wipe':wipeOpen(1);break;
       case 'mprev':calMove(-1);break;
@@ -2502,7 +2524,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=26;$('appV').textContent='Stint · Version '+APPV;
+var APPV=27;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
