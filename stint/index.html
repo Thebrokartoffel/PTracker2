@@ -924,12 +924,13 @@ body.obopen{overflow:hidden}
     <div class="shh"><h2 id="kiTitle">Text kopiert</h2>
       <button class="ibtn" data-close="sKi" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <ol class="kist">
+      <li>Speichere ein Backup von heute, mit dem Knopf unten.</li>
       <li>Öffne eine KI deiner Wahl, zum Beispiel ChatGPT, Claude, Gemini oder eine andere KI.</li>
-      <li>Füge den kopierten Text dort ein und schick ihn ab.</li>
+      <li>Füge den kopierten Text dort ein. Schick die Backup-Datei mit und, wenn du hast, ein Foto von ein paar Seiten deines Berichtshefts.</li>
       <li>Die KI fragt kurz nach, wie dein Berichtsheft aussehen soll, und schreibt es dann für dich.</li>
       <li>Du musst es nur noch abschreiben.</li>
     </ol>
-    <div class="fbtns"><button class="b2" data-act="kicopy">Kopieren</button><button class="b1" data-close="sKi">Fertig</button></div>
+    <div class="fbtns"><button class="b2" data-act="backup">Backup speichern</button><button class="b1" data-close="sKi">Fertig</button></div>
   </div>
 </div>
 
@@ -1913,40 +1914,37 @@ function expBericht(){
 }
 /* Fertiger Auftrag für eine beliebige KI: schreibt das Berichtsheft aus den eingetragenen Tagen */
 function kiPrompt(show){
-  var st=S.settings,w=S.entries.slice().sort(byDate);
-  if(!w.length){tst('Noch keine Tage eingetragen');return;}
-  var gr={},or=[];
-  w.forEach(function(e){var d=fromISO(e.date),k='KW '+isoWeek(d)+' / '+d.getFullYear();
-    if(!gr[k]){gr[k]=[];or.push(k);}gr[k].push(e);});
-  var o='Du hilfst mir, mein Berichtsheft (Ausbildungs- bzw. Praktikumsnachweis) zu schreiben.\n\n'
+  var st=S.settings;
+  var o='Du hilfst mir, mein Berichtsheft (auch Praktikumsbericht oder Ausbildungsnachweis) zu schreiben. Meine Tage und Tätigkeiten habe ich in der App „Stint“ eingetragen.\n\n'
+   +'WAS DU VON MIR BRAUCHST\n'
+   +'1. Das Stint-Backup: eine Datei namens „stint-backup-JJJJ-MM-TT.json“. Ich erstelle sie in Stint unter Einstellungen → Sichern und Exportieren → „Backup speichern“.\n'
+   +'2. Wenn vorhanden: ein Foto oder Screenshot von ein paar Seiten meines Berichtshefts bzw. einer Vorlage, damit du Aufbau, Länge und Stil übernimmst.\n\n'
    +'SO GEHST DU VOR\n'
-   +'1. Schreib noch nichts. Stell mir zuerst kurz diese Fragen und warte auf meine Antworten:\n'
-   +'   a) Passt dir ein Bericht pro Woche, oder willst du einen pro Tag?\n'
-   +'   b) Hast du eine Vorlage oder alte Seiten deines Berichtshefts? Dann schick mir gern ein Foto oder einen Screenshot, ich übernehme Aufbau, Länge und Stil.\n'
-   +'   c) Gibt es Vorgaben von Schule oder Betrieb, zum Beispiel Ich-Form oder neutrale Form, Stichpunkte oder ganze Sätze, Länge, Fachbegriffe, Abschnitte wie Betrieb, Schule, Unterweisung?\n'
-   +'   d) Soll ich noch etwas Besonderes beachten?\n'
-   +'2. Schreib dann den Bericht für die erste Woche und frag, ob er so passt oder was ich ändern soll.\n'
-   +'3. Wenn er passt, mach mit den weiteren Wochen im selben Stil weiter.\n\n'
+   +'1. Schau zuerst, was ich schon mitgeschickt habe, und frag nur nach dem, was noch fehlt.\n'
+   +'   - Fehlt das Backup: Erinnere mich, in Stint ein Backup zu machen und die neueste Datei hier in den Chat zu schicken.\n'
+   +'   - Fehlt ein Bild vom Berichtsheft: Frag, ob ich ein Heft oder eine Vorlage habe, und bitte mich, ein Foto davon zu schicken. Wenn ich keins habe, frag, wie es aussehen soll.\n'
+   +'2. Prüf das Backup auf Aktualität:\n'
+   +'   - Stell fest, welches Datum heute ist. Wenn du es nicht sicher weißt, frag mich.\n'
+   +'   - Vergleich das Datum im Dateinamen und den Wert „lastBackup“ (Zeitstempel in Millisekunden) mit heute.\n'
+   +'   - Schau, bis zu welchem Tag Einträge vorhanden sind. Fehlen die letzten Tage bis heute oder ist das Backup nicht von heute, sag mir das konkret (z. B. „Einträge gehen nur bis zum 01.12.“) und bitte mich, in Stint ein neues Backup vom heutigen Tag zu machen und zu schicken. Vielleicht habe ich die Tage schon eingetragen, aber nicht neu gesichert.\n'
+   +'3. Frag mich kurz nach den Vorgaben, soweit das Bild sie nicht schon zeigt:\n'
+   +'   - ein Bericht pro Woche oder pro Tag\n'
+   +'   - wie detailliert (kurze Stichpunkte, ein paar Sätze oder ausführlich)\n'
+   +'   - Ich-Form oder neutrale Form, Fachbegriffe, Abschnitte wie Betrieb, Schule, Unterweisung\n'
+   +'   - ob es sonst noch etwas Besonderes gibt\n'
+   +'4. Schreib dann den Bericht für die erste Woche so, dass ich ihn direkt ins Heft abschreiben kann, und frag, ob er so passt oder was ich ändern soll.\n'
+   +'5. Wenn er passt, mach mit den weiteren Wochen im selben Stil weiter.\n\n'
+   +'SO IST DAS BACKUP AUFGEBAUT\n'
+   +'- „entries“: ein Eintrag pro Tag mit „date“ (JJJJ-MM-TT), „type“ (arbeit = gearbeitet, urlaub, krank, feiertag, frei = Betrieb zu, schule), „start“ und „end“ (Uhrzeit), „off“ (Stunden), „taetigkeit“ (Tätigkeit fürs Berichtsheft) und „note“ (Notiz).\n'
+   +'- „settings“: u. a. „label“ (Bezeichnung), „company“ (Betrieb), „start“ und „end“ (Zeitraum), „lastBackup“.\n\n'
    +'REGELN\n'
-   +'- Erfinde keine Tätigkeiten. Nutze nur, was unten steht, formuliere es aber sauber und vollständig aus.\n'
+   +'- Erfinde keine Tätigkeiten. Nutze nur, was im Backup steht, formuliere es aber sauber und vollständig aus.\n'
    +'- Fehlt bei Arbeitstagen die Tätigkeit, frag mich danach statt zu raten.\n'
-   +'- Urlaub, Krank, Feiertag, Schule und Betrieb zu übernimmst du als solche, ohne Tätigkeit dazuzuerfinden.\n\n'
-   +'MEINE ANGABEN\n'
-   +(st.label?'Bezeichnung: '+st.label+'\n':'')
-   +(st.company?'Betrieb: '+st.company+'\n':'')
-   +'Zeitraum: ab '+fS(fromISO(st.start))+(st.end?' bis '+fS(fromISO(st.end)):'')+'\n\n'
-   +'MEINE TAGE\n';
-  or.forEach(function(k){
-    var l=gr[k],wo=l.reduce(function(s,e){return s+Number(e.type==='arbeit'?e.off||0:0);},0);
-    o+='\n'+k+' ('+n1(wo)+' h)\n';
-    l.forEach(function(e){var d=fromISO(e.date);
-      o+='- '+WD[d.getDay()]+' '+fS(d)+': '+(e.type==='arbeit'?(e.start&&e.end?e.start+'–'+e.end+', ':'')+n1(e.off)+' h':(TL[e.type]||e.type));
-      if(e.taetigkeit)o+=' | Tätigkeit: '+e.taetigkeit.replace(/\s+/g,' ');
-      if(e.note)o+=' | Notiz: '+e.note.replace(/\s+/g,' ');
-      o+='\n';});});
+   +'- Urlaub, Krank, Feiertag, Schule und Betrieb zu übernimmst du als solche, ohne Tätigkeit dazuzuerfinden.\n'
+   +(st.label||st.company?'\nZUR INFO\n'+(st.label?'Bezeichnung: '+st.label+'\n':'')+(st.company?'Betrieb: '+st.company+'\n':''):'');
   copyText(o,function(ok){
     if(ok){if(show)openSheet('sKi');else tst('Text kopiert');}
-    else dl('berichtsheft-ki-auftrag-'+today()+'.txt',o,'text/plain;charset=utf-8');});
+    else dl('berichtsheft-ki-text-'+today()+'.txt',o,'text/plain;charset=utf-8');});
 }
 function copyText(t,cb){
   function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');
@@ -2524,7 +2522,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=27;$('appV').textContent='Stint · Version '+APPV;
+var APPV=28;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
