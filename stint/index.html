@@ -703,7 +703,7 @@ body.obopen{overflow:hidden}
 .viz-nilo .nk.pop.hot{animation-name:nkpoph}
 @keyframes nkpoph{0%{transform:translateY(0)}35%{transform:translateY(-15px)}100%{transform:translateY(-9px)}}
 /* Balken poppt raus: etwas Rand links und rechts, damit er dabei nie abgeschnitten wird */
-#p0 .viz.viz-stinto{padding:18px calc(6px + 3.5%);overflow:visible}
+#p0 .viz.viz-stinto{padding:12px calc(6px + 3.5%);overflow:visible}
 .viz-stinto .wk{transition:transform .18s var(--ease)}
 .viz-stinto .wk i{transition:transform .18s var(--ease)}
 .viz-stinto .wk.hot{transform:translateY(-3px) scale(1.06);filter:brightness(1.1);z-index:1}
@@ -2017,16 +2017,16 @@ function rViz(t){
   var wd=Math.max(1,S.settings.workdays.length),n=total,F=[],i,r,k,groups=n,gsz=1;
   for(i=0;i<n;i++)F.push(Math.max(0,Math.min(1,dd-i)));
   function fl(f){return f>=.999?1:f;}
-  var W=Math.max(200,(el.clientWidth||352)-12),H=Math.max(80,Math.min(380,(el.clientHeight||226)-(v==='stinto'?40:26))),h='',cls='viz viz-'+v,sty='';
+  var W=Math.max(200,(el.clientWidth||352)-12),H=Math.max(80,Math.min(380,(el.clientHeight||226)-(v==='stinto'?30:26))),h='',cls='viz viz-'+v,sty='';
   var ph=n1(per)+' h',unit,Wk=Math.ceil(n/wd),wl=wd+' × '+ph;
   if(v==='nilo'){
     var gw=Math.max(1,Math.ceil(Wk/24)),gs=wd*gw;
-    var m=Math.ceil(n/gs),cw=76,ch=84,VW=Math.max(200,Math.min(420,Math.round(124*W/Math.max(60,H)))),dx=m>1?(VW-cw-8)/(m-1):0,dy=m>1?(124-ch-26)/(m-1):0,df='';
+    var m=Math.ceil(n/gs),cw=76,ch=88,dx=m>1?(200-cw-4)/(m-1):0,dy=m>1?(120-ch-14)/(m-1):0,df='';
     groups=m;gsz=gs;
     unit='1 Karte = '+(gw===1?'1 Woche ('+wl+')':gw+' Wochen ('+n1(gs*per)+' h)');
     for(k=m-1;k>=0;k--){
       var s0=k*gs,s1=Math.min(n,s0+gs),sum=0;for(i=s0;i<s1;i++)sum+=F[i];
-      var f=sum/(s1-s0),col=vizCol(k,m),x=(4+k*dx).toFixed(1),y=(22+k*dy).toFixed(1),fill;
+      var f=sum/(s1-s0),col=vizCol(k,m),x=(2+k*dx).toFixed(1),y=(12+k*dy).toFixed(1),fill;
       if(f>=.999)fill='fill="'+col+'"';
       else if(f<=.001)fill='fill="'+col+'" fill-opacity=".17"';
       else{df+='<linearGradient id="ng'+k+'" x1="0" y1="1" x2="0" y2="0"><stop offset="'+f.toFixed(3)+'" stop-color="'+col+'"/><stop offset="'+f.toFixed(3)+'" stop-color="'+col+'" stop-opacity=".17"/></linearGradient>';fill='fill="url(#ng'+k+')"';}
@@ -2034,7 +2034,7 @@ function rViz(t){
       h+='<g class="nk" data-i="'+s0+'" data-n="'+(s1-s0)+'" data-k="'+k+'"><rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" rx="11" style="fill:var(--bg)"/>'
         +'<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" rx="11" '+fill+' style="stroke:var(--bg);stroke-width:2.5"/></g>';
     }
-    h='<svg viewBox="0 0 '+VW+' 124" preserveAspectRatio="xMidYMid meet" style="overflow:visible">'+(df?'<defs>'+df+'</defs>':'')+h+'</svg>';
+    h='<svg viewBox="0 -10 200 132" preserveAspectRatio="xMidYMid meet" style="overflow:visible">'+(df?'<defs>'+df+'</defs>':'')+h+'</svg>';
   }else if(v==='orbi'){
     /* 1 Kreis = 1 Woche, bei sehr vielen Wochen mehrere zusammen */
     var ow=Math.max(1,Math.ceil(Wk/120)),og=wd*ow,oc=Math.ceil(n/og);groups=oc;gsz=og;
@@ -2048,8 +2048,7 @@ function rViz(t){
   }else{
     /* Balken: jeder Balken füllt sich bis 100 % */
     var cs=Wk<=8?1:Wk<=20?2:Wk<=36?3:4,rs=Math.ceil(Wk/cs),
-      gp=Math.max(3,Math.min(7,Math.floor((H-rs*9)/Math.max(1,rs-1)))),
-      bh2=Math.max(6,Math.min(Wk===1?60:28,Math.floor((H-(rs-1)*gp)/rs))),showP=bh2>=16&&cs<=2;
+      pt=H/rs,bh2=Math.max(6,Math.min(Wk===1?60:40,Math.floor(pt*.68))),gp=Math.max(3,Math.floor((H-rs*bh2)/Math.max(1,rs-1))),showP=false;
     groups=Wk;gsz=wd;
     unit='1 Balken = 1 Woche ('+wl+')';
     sty='--r:'+rs+';--c:'+cs+';--bh:'+bh2+'px;--gp:'+gp+'px;--sy:'+Math.min(1.45,1+9/bh2).toFixed(2);
@@ -2448,7 +2447,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=18;$('appV').textContent='Stint · Version '+APPV;
+var APPV=19;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
