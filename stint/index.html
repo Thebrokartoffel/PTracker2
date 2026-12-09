@@ -892,7 +892,7 @@ body.obopen{overflow:hidden}
       <div class="two" style="margin-bottom:16px">
         <div class="hb o"><label class="hl" for="fO">Stunden</label><input type="number" step="0.25" id="fO" inputmode="decimal">
           <div class="hs" id="fRh">zählt für dein Stundenziel, du kannst sie ändern</div></div>
-        <div class="hb" hidden><input type="number" id="fR"></div>
+        <div class="hb" hidden><input type="number" id="fR" inputmode="decimal"></div>
       </div>
     </div>
     <div class="fld"><label for="fT">Tätigkeit fürs Berichtsheft</label>
@@ -992,7 +992,7 @@ body.obopen{overflow:hidden}
    Neu in settings (optional): glass, end, goalAuto, label, company, state. Ein Zähler: real = off.
    ================================================================ */
 var KEY='stint-v1';
-var LEGACY=['diller-praktikum-v2','diller-praktikum-tracker']; /* nur lesen, nie überschreiben */
+/* Daten der alten App werden nicht mehr automatisch übernommen: Stint startet leer mit der Einrichtung. Alte Backups lassen sich weiter laden. */
 var DEF={start:today(),end:'',goal:800,goalAuto:true,vacationTotal:0,workdays:[1,2,3,4,5],
   defStart:'08:00',defEnd:'16:00',defOff:8,pauseMin:0,pause:'nein',lastBackup:null,
   label:'Praktikum',company:'',state:'',
@@ -1183,8 +1183,6 @@ function load(){
   try{
     var raw=localStorage.getItem(KEY);
     if(raw){setData(JSON.parse(raw));save();return;}
-    for(var i=0;i<LEGACY.length;i++){var o=localStorage.getItem(LEGACY[i]);
-      if(o){setData(JSON.parse(o));save();return;}}
   }catch(err){console.error(err);}
   S.settings=cleanSettings({onboarded:false});
 }
@@ -1719,7 +1717,6 @@ function rSet(){
   setV('sStart',s.start);setV('sEnd',s.end);setV('sGoal',s.goal);setV('sVac',s.vacationTotal);
   setV('sDs',s.defStart);setV('sDo',s.defOff);$('sVibRow').hidden=s.device==='iphone';
   $('sGoalAuto').checked=s.goalAuto;
-  $('sGoal').readOnly=s.goalAuto&&!!s.end;
   var sg=s.state?suggestYear(s.state,Number(s.start.slice(0,4))-(s.start.slice(5)<'08-15'?1:0)):null;
   var sgOn=sg&&(sg.start!==s.start||sg.end!==s.end);
   $('sSugRow').hidden=!sgOn;
@@ -2448,7 +2445,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=20;$('appV').textContent='Stint · Version '+APPV;
+var APPV=21;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
