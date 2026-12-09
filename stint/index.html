@@ -1025,7 +1025,6 @@ body.obopen{overflow:hidden}
       <span class="flab exh">Berichtsheft und Nachweise</span>
       <div class="rows surface">
         <button class="rbtn kibtn" data-act="ki">Berichtsheft mit KI schreiben</button>
-        <button class="rbtn ex" data-act="altopen"><span><b>Bisherige Tage mit KI übernehmen</b><small>Schon mittendrin? Die KI trägt die Tage aus deinem Berichtsheft ein.</small></span></button>
         <button class="rbtn ex" data-act="bericht"><span><b>Berichtsheft als Text</b><small>Alle Tage mit Tätigkeiten, nach Wochen sortiert</small></span></button>
         <button class="rbtn ex" data-act="csv"><span><b>Stundentabelle für Excel</b><small>Alle Tage mit Beginn, Ende und Stunden</small></span></button>
         <button class="rbtn ex" data-act="print"><span><b>Stundennachweis drucken</b><small>Zum Unterschreiben im Betrieb, auch als PDF</small></span></button>
@@ -2396,7 +2395,7 @@ var CHK='<svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/><
 function landName(c){for(var i=0;i<LAND.length;i++)if(LAND[i][0]===c)return LAND[i][1];return '';}
 function obStart(){
   var s=S.settings;
-  OB={name:s.onboarded?s.label:'',land:s.state,von:s.start,bis:s.end,tage:s.workdays.slice(),h:s.defOff,urlaub:s.vacationTotal,goal:s.goal,
+  OB={first:!s.onboarded,name:s.onboarded?s.label:'',land:s.state,von:s.start,bis:s.end,tage:s.workdays.slice(),h:s.defOff,urlaub:s.vacationTotal,goal:s.goal,
     gm:s.onboarded?(s.goalAuto&&s.end?'auto':'zahl'):'',
     dev:s.device||(/iPhone|iPad|iPod/.test(navigator.userAgent||'')?'iphone':''),
     v:Math.max(0,OBV.indexOf(s.variant)),ton:s.sound,vib:s.vibrate};
@@ -2489,7 +2488,7 @@ function obDraw(){
     h='<div class="obok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="obq" style="text-align:center">Alles bereit</div><p class="obsub" style="text-align:center">'+esc(OB.name)+(OB.land?' · '+esc(landName(OB.land)):'')+' · '+VNAME[OBV[OB.v]]+'</p>'
       +'<div class="obtg"><span>Ton beim Abhaken</span><button class="obsw'+(OB.ton?'':' off')+'" data-ob="sw:ton" aria-label="Ton"></button></div>'+(OB.dev==='iphone'?'':'<div class="obtg"><span>Vibration</span><button class="obsw'+(OB.vib?'':' off')+'" data-ob="sw:vib" aria-label="Vibration"></button></div>')+''
       +'<button class="obgo" data-ob="fin">Los geht’s</button>'
-      +(OB.von&&OB.von<today()?'<button class="obalt" data-ob="finalt">Schon mittendrin? Bisherige Tage mit KI übernehmen</button>':'');
+      +(OB.first&&OB.von&&OB.von<today()?'<button class="obalt" data-ob="finalt">Schon mittendrin? Bisherige Tage mit KI übernehmen</button>':'');
   }
   if(obStep>=2&&obStep<=7)h='<button class="obbk" data-ob="back">‹ Zurück</button>'+h;
   el.innerHTML=h;
@@ -2535,7 +2534,7 @@ function obFinish(noAlt){
   var ob=$('ob');ob.classList.add('out');document.body.classList.remove('obopen');
   setTimeout(function(){ob.hidden=true;ob.classList.remove('out');},420);
   /* Beginn liegt zurück und noch nichts eingetragen: Fenster für bisherige Tage direkt anbieten */
-  if(!noAlt&&s.start<today()&&!S.entries.length)setTimeout(function(){if(!sheetOpen)openSheet('sAlt');},700);
+  if(!noAlt&&OB.first&&s.start<today()&&!S.entries.length)setTimeout(function(){if(!sheetOpen)openSheet('sAlt');},700);
 }
 $('ob').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
@@ -2607,7 +2606,6 @@ document.addEventListener('click',function(ev){
       case 'csv':expCSV();break;
       case 'ki':kiPrompt(true);break;
       case 'kicopy':kiPrompt(false);break;
-      case 'altopen':closeSheet('sSet',true);setTimeout(function(){openSheet('sAlt');},60);break;
       case 'altcopy':altPrompt();break;
       case 'altgo':altGo();break;
       case 'print':printNw();break;
@@ -2659,7 +2657,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=30;$('appV').textContent='Stint · Version '+APPV;
+var APPV=31;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
