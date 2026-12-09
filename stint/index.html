@@ -2523,7 +2523,7 @@ function obIos(st){
   var bx=d.firstChild;bx.style.animation='none';void bx.offsetWidth;bx.style.animation='';
 }
 function obNm(){$('obNm').textContent=VNAME[OBV[OB.v]];}
-function obFinish(){
+function obFinish(noAlt){
   var s=S.settings;
   s.label=(OB.name||'').trim().slice(0,40)||'Praktikum';s.state=OB.land;s.start=OB.von;s.end=OB.bis;
   s.workdays=OB.tage.slice();s.defOff=OB.h;s.vacationTotal=OB.urlaub;
@@ -2534,6 +2534,8 @@ function obFinish(){
   snd('done');vib([15,40,15]);
   var ob=$('ob');ob.classList.add('out');document.body.classList.remove('obopen');
   setTimeout(function(){ob.hidden=true;ob.classList.remove('out');},420);
+  /* Beginn liegt zurück und noch nichts eingetragen: Fenster für bisherige Tage direkt anbieten */
+  if(!noAlt&&s.start<today()&&!S.entries.length)setTimeout(function(){if(!sheetOpen)openSheet('sAlt');},700);
 }
 $('ob').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
@@ -2570,7 +2572,7 @@ $('ob').addEventListener('click',function(e){
   if(k==='go'){obGo(obStep+1);return;}
   if(k==='sw'){OB[v]=!OB[v];b.classList.toggle('off');return;}
   if(k==='fin'){obFinish();return;}
-  if(k==='finalt'){obFinish();setTimeout(function(){openSheet('sAlt');},460);return;}
+  if(k==='finalt'){obFinish(true);setTimeout(function(){openSheet('sAlt');},460);return;}
   if(k==='imp'){$('imp').click();return;}
 });
 $('ob').addEventListener('input',function(e){
@@ -2657,7 +2659,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=29;$('appV').textContent='Stint · Version '+APPV;
+var APPV=30;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
