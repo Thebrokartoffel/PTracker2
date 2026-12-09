@@ -669,7 +669,7 @@ body.obopen{overflow:hidden}
 #p0 .pin{display:flex;flex-direction:column;min-height:100%}
 #p0 .hero{flex:1 1 0;min-height:min-content;display:flex;flex-direction:column;margin-top:4px}
 #p0 .hsub{margin-top:10px;font-size:18px}
-#p0 .viz{flex:1 1 0;min-height:96px;margin:14px 0 0;overflow:hidden}
+#p0 .viz{flex:1 1 0;min-height:96px;margin:14px 0 0;overflow:visible}
 #p0 .viz-nilo{display:flex;flex-direction:column}
 #p0 .viz-nilo svg{flex:1 1 0;min-height:0;width:100%}
 #p0 .facts{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding:0}
@@ -2020,13 +2020,13 @@ function rViz(t){
   var W=Math.max(200,(el.clientWidth||352)-12),H=Math.max(80,Math.min(380,(el.clientHeight||226)-(v==='stinto'?40:26))),h='',cls='viz viz-'+v,sty='';
   var ph=n1(per)+' h',unit,Wk=Math.ceil(n/wd),wl=wd+' × '+ph;
   if(v==='nilo'){
-    var gw=Math.max(1,Math.ceil(Wk/52)),gs=wd*gw;
-    var m=Math.ceil(n/gs),cw=76,ch=88,dx=m>1?(200-cw-4)/(m-1):0,dy=m>1?(120-ch-14)/(m-1):0,df='';
+    var gw=Math.max(1,Math.ceil(Wk/24)),gs=wd*gw;
+    var m=Math.ceil(n/gs),cw=76,ch=84,VW=Math.max(200,Math.min(420,Math.round(124*W/Math.max(60,H)))),dx=m>1?(VW-cw-8)/(m-1):0,dy=m>1?(124-ch-26)/(m-1):0,df='';
     groups=m;gsz=gs;
     unit='1 Karte = '+(gw===1?'1 Woche ('+wl+')':gw+' Wochen ('+n1(gs*per)+' h)');
     for(k=m-1;k>=0;k--){
       var s0=k*gs,s1=Math.min(n,s0+gs),sum=0;for(i=s0;i<s1;i++)sum+=F[i];
-      var f=sum/(s1-s0),col=vizCol(k,m),x=(2+k*dx).toFixed(1),y=(12+k*dy).toFixed(1),fill;
+      var f=sum/(s1-s0),col=vizCol(k,m),x=(4+k*dx).toFixed(1),y=(22+k*dy).toFixed(1),fill;
       if(f>=.999)fill='fill="'+col+'"';
       else if(f<=.001)fill='fill="'+col+'" fill-opacity=".17"';
       else{df+='<linearGradient id="ng'+k+'" x1="0" y1="1" x2="0" y2="0"><stop offset="'+f.toFixed(3)+'" stop-color="'+col+'"/><stop offset="'+f.toFixed(3)+'" stop-color="'+col+'" stop-opacity=".17"/></linearGradient>';fill='fill="url(#ng'+k+')"';}
@@ -2034,7 +2034,7 @@ function rViz(t){
       h+='<g class="nk" data-i="'+s0+'" data-n="'+(s1-s0)+'" data-k="'+k+'"><rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" rx="11" style="fill:var(--bg)"/>'
         +'<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" rx="11" '+fill+' style="stroke:var(--bg);stroke-width:2.5"/></g>';
     }
-    h='<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet">'+(df?'<defs>'+df+'</defs>':'')+h+'</svg>';
+    h='<svg viewBox="0 0 '+VW+' 124" preserveAspectRatio="xMidYMid meet" style="overflow:visible">'+(df?'<defs>'+df+'</defs>':'')+h+'</svg>';
   }else if(v==='orbi'){
     /* 1 Kreis = 1 Woche, bei sehr vielen Wochen mehrere zusammen */
     var ow=Math.max(1,Math.ceil(Wk/120)),og=wd*ow,oc=Math.ceil(n/og);groups=oc;gsz=og;
@@ -2448,7 +2448,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=17;$('appV').textContent='Stint · Version '+APPV;
+var APPV=18;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
