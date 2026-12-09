@@ -390,6 +390,28 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 .tbtn{display:block;width:100%;margin-top:12px;min-height:48px;border:0;background:none;color:var(--danger);font-weight:600;font-size:16px}
 
 /* Einstellungen */
+/* Einstellungen: erst vier Punkte, dann je eine Unterseite */
+#sSet .grp[data-sub]{display:none}
+#sSet[data-sub="dar"] .grp[data-sub="dar"],#sSet[data-sub="pra"] .grp[data-sub="pra"],
+#sSet[data-sub="std"] .grp[data-sub="std"],#sSet[data-sub="sic"] .grp[data-sub="sic"]{display:block;animation:subin .32s var(--ease) both}
+#sSet[data-sub] .setmenu,#sSet[data-sub] .wipegrp{display:none}
+@keyframes subin{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+#sSet .sbk{display:none;margin-left:-10px}
+#sSet[data-sub] .sbk{display:grid}
+#sSet .shh h2{flex:1}
+.setmenu{margin-bottom:22px}
+.smenu{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:none;text-align:left;transition:background-color .15s}
+.smenu:first-child{border-top:0}
+.smenu:active{background:var(--fill)}
+.smi{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.smi svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.smt{flex:1;min-width:0}
+.smt b{display:block;font-size:17px;font-weight:650}
+.smt small{display:block;font-size:14px;color:var(--ink-3);margin-top:1px}
+.chev{flex:none;width:18px;height:18px;fill:none;stroke:var(--ink-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rbtn.redo{min-height:64px}
+.rbtn.redo small{display:block;font-weight:400;margin-top:1px}
+.rbtn.redo .chev{stroke:var(--accent)}
 .grp{margin-bottom:26px}
 .grp>h3{font-size:15px;font-weight:650;color:var(--ink-3);margin:0 4px 8px}
 .rows{overflow:hidden}
@@ -575,6 +597,16 @@ body.obopen{overflow:hidden}
 #ob .obbars i:nth-child(3)::after{animation-delay:.5s;background:#BDB9F7}
 @keyframes obfill{to{transform:scaleX(1)}}
 #ob .oblnk{margin-top:auto;min-height:50px;padding:12px 0;background:#fff;border:1.5px solid #C7CAF5;border-radius:16px;color:#4F46E5;font-size:15px;font-weight:650;text-align:center;width:100%;flex:none}
+#ob .obdev{min-height:64px;font-size:17px;font-weight:600}
+#ob .obic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#ob .obios{position:absolute;inset:0;z-index:5;background:rgba(13,14,24,.42);display:flex;align-items:flex-end;justify-content:center;animation:fadein .2s ease both}
+#ob .obiosb{width:100%;max-width:520px;background:#fff;border-radius:26px 26px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom,0px));animation:fadeup .3s cubic-bezier(.2,.8,.2,1) both;font-size:16px;line-height:1.5;color:#1B1B22}
+#ob .obiosb p{margin:10px 0}
+#ob .obiosb ol{margin:6px 0 14px;padding-left:22px}
+#ob .obiosb li{margin:6px 0}
+#ob .obiosm{color:#5E5D66;font-size:15px}
+#ob .obiok{background:#E7F6EF;color:#14603F;border-radius:14px;padding:12px 14px}
+#ob .obiosb .obgo{margin-top:14px}
 #ob .oberr{font-size:13px;color:#B3261E;min-height:18px;margin-top:6px}
 @media (prefers-reduced-motion:reduce){#ob .obst,#ob .obok{animation:none}#ob .obbars i::after{animation:none;transform:none}}
 
@@ -833,53 +865,57 @@ body.obopen{overflow:hidden}
   <div class="scrim" data-close="sSet"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <div class="grab" data-drag="sSet"><i></i></div>
-    <div class="shh"><h2 id="setTitle">Einstellungen</h2>
+    <div class="shh"><button class="ibtn sbk" data-act="subback" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="setTitle">Einstellungen</h2>
       <button class="ibtn" data-close="sSet" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 
-    <div class="grp"><h3>Darstellung</h3>
+    <div class="setmenu rows surface">
+      <button class="smenu" data-act="sub" data-sub="dar"><span class="smi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></span><span class="smt"><b>Darstellung</b><small>Farben, Grafik, Ton</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="smenu" data-act="sub" data-sub="pra"><span class="smi"><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg></span><span class="smt"><b>Dein Praktikum</b><small>Name, Zeitraum, Tage</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="smenu" data-act="sub" data-sub="std"><span class="smi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="smt"><b>Stunden</b><small>Ziel und Stunden pro Tag</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="smenu" data-act="sub" data-sub="sic"><span class="smi"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 15.5v2A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg></span><span class="smt"><b>Sichern und exportieren</b><small>Backup, Berichtsheft, Tabelle</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="grp" data-sub="dar">
       <div class="rows surface">
         <div class="rowf col"><div class="seg" id="themeSeg" role="radiogroup" aria-label="Farbmodus">
           <button data-th="light" role="radio">Hell</button><button data-th="dark" role="radio">Dunkel</button><button data-th="auto" role="radio">System</button></div></div>
         <div class="rowf col"><span>Grafik auf der Startseite</span><div class="seg" id="varSeg" role="radiogroup" aria-label="Grafik auf der Startseite">
-          <button data-var="stinto" role="radio">Balken</button><button data-var="nilo" role="radio">Karten</button><button data-var="orbi" role="radio">Kreise</button></div>
-          <span class="hint">Leg den Finger auf die Grafik und fahr darüber, dann siehst du jede Woche einzeln.</span></div>
-        <div class="rowf"><span>Liquid Glass<span class="hint">Glas-Effekt mit Farben im Hintergrund</span></span>
+          <button data-var="stinto" role="radio">Balken</button><button data-var="nilo" role="radio">Karten</button><button data-var="orbi" role="radio">Kreise</button></div></div>
+        <div class="rowf"><span>Liquid Glass</span>
           <span class="sw2"><input type="checkbox" id="sGlass" aria-label="Liquid Glass"><i></i></span></div>
         <div class="rowf"><span>Ton beim Abhaken</span>
           <span class="sw2"><input type="checkbox" id="sSound" aria-label="Ton beim Abhaken"><i></i></span></div>
-        <div class="rowf"><span>Vibration<span class="hint">klappt auf Android, nicht im iPhone-Browser</span></span>
+        <div class="rowf" id="sVibRow"><span>Vibration</span>
           <span class="sw2"><input type="checkbox" id="sVib" aria-label="Vibration"><i></i></span></div>
       </div>
     </div>
 
-    <div class="grp"><h3>Dein Praktikum</h3>
+    <div class="grp" data-sub="pra">
       <div class="rows surface">
         <div class="rowf"><label for="sLabel">Name vom Praktikum</label><input type="text" id="sLabel" maxlength="40" placeholder="Praktikum"></div>
         <div class="rowf"><label for="sCo">Betrieb<span class="hint">optional</span></label><input type="text" id="sCo" maxlength="60"></div>
-        <div class="rowf"><label for="sState">Bundesland<span class="hint">für Feiertage und Ferien</span></label>
+        <div class="rowf"><label for="sState">Bundesland</label>
           <select id="sState"></select></div>
         <div class="rowf"><label for="sStart">Beginn</label><input type="date" id="sStart"></div>
         <div class="rowf"><label for="sEnd">Ende<span class="hint">optional</span></label><input type="date" id="sEnd"></div>
         <div class="rowf" id="sSugRow" hidden><span id="sSugTxt"></span><button class="chipbtn" data-act="suggest">Übernehmen</button></div>
         <div class="rowf"><label for="sVac">Urlaubstage</label><input type="number" id="sVac" step="1" min="0" inputmode="numeric"></div>
-        <div class="rowf col"><span>Praktikumstage<span class="hint">Sa und So sind nur für Ausnahmen</span></span><div class="wdp" id="wdP"></div></div>
-        <button class="rbtn" data-act="redo">Einrichtung nochmal durchgehen<small>Einträge bleiben</small></button>
+        <div class="rowf col"><span>Praktikumstage</span><div class="wdp" id="wdP"></div></div>
+        <button class="rbtn a redo" data-act="redo"><span>Einrichtung nochmal durchgehen<small>Deine Einträge bleiben</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
 
-    <div class="grp"><h3>Stunden</h3>
+    <div class="grp" data-sub="std">
       <div class="rows surface">
-        <div class="rowf"><label for="sDo">Stunden pro Tag<span class="hint">Standard für neue Einträge</span></label><input type="number" id="sDo" step="0.25" inputmode="decimal"></div>
-        <div class="rowf"><label for="sGoalAuto">Ziel automatisch<span class="hint" id="goalHint"></span></label>
+        <div class="rowf"><label for="sDo">Stunden pro Tag</label><input type="number" id="sDo" step="0.25" inputmode="decimal"></div>
+        <div class="rowf"><label for="sGoalAuto">Ziel automatisch ausrechnen</label>
           <span class="sw2"><input type="checkbox" id="sGoalAuto" aria-label="Stundenziel automatisch berechnen"><i></i></span></div>
         <div class="rowf"><label for="sGoal">Zielstunden</label><input type="number" id="sGoal" step="1" inputmode="numeric"></div>
-        <div class="rowf"><label for="sDs">Arbeitsbeginn<span class="hint" id="dsHint">das Ende rechnet die App aus</span></label><input type="time" id="sDs"></div>
-        <div class="rowf"><label for="sPa">Pause abziehen<span class="hint">nach dem Arbeitszeitgesetz</span></label><select id="sPa"><option value="nein">nein</option><option value="erw">ab 18 Jahren</option><option value="jung">unter 18 Jahren</option></select></div>
-        <p class="muted" style="margin:0;padding:0 16px 14px;font-size:13px">Ab 18: 30 Min ab 6 h, 45 Min ab 9 h. Unter 18: 30 Min ab 4,5 h, 60 Min ab 6 h.</p>
+        <div class="rowf"><label for="sDs">Arbeitsbeginn</label><input type="time" id="sDs"></div>
       </div>
     </div>
 
-    <div class="grp"><h3>Sichern und exportieren</h3>
+    <div class="grp" data-sub="sic">
       <div class="rows surface">
         <button class="rbtn a" data-act="backup">Backup speichern<small id="bkInfo"></small></button>
         <button class="rbtn" data-act="restore">Backup laden<small>auch mehrere</small></button>
@@ -887,11 +923,11 @@ body.obopen{overflow:hidden}
         <button class="rbtn" data-act="csv">Stundentabelle<small>.csv</small></button>
         <button class="rbtn" data-act="print">Nachweis drucken<small>PDF</small></button>
       </div>
-      <p class="muted" style="margin:10px 4px 0">Deine Daten liegen nur auf diesem Handy, nirgends sonst. Wenn du die Browserdaten löschst, sind sie weg, also regelmäßig sichern. Am iPhone: Leg Stint auf den Home-Bildschirm (Teilen, dann „Zum Home-Bildschirm“). Sonst kann Safari die Daten löschen, wenn du die Seite länger nicht öffnest.</p>
+      <p class="muted" style="margin:10px 4px 0">Deine Daten liegen nur auf diesem Handy, nirgends sonst. Wenn du die Browserdaten löschst, sind sie weg, also regelmäßig sichern.</p>
       <input type="file" id="imp" accept="application/json,.json" multiple hidden>
     </div>
 
-    <div class="grp" style="margin-bottom:6px">
+    <div class="grp wipegrp" style="margin-bottom:6px">
       <div class="rows surface"><button class="rbtn d" data-act="wipe">Alle Daten löschen</button></div>
     </div>
   </div>
@@ -915,7 +951,7 @@ var LEGACY=['diller-praktikum-v2','diller-praktikum-tracker']; /* nur lesen, nie
 var DEF={start:today(),end:'',goal:800,goalAuto:true,vacationTotal:0,workdays:[1,2,3,4,5],
   defStart:'08:00',defEnd:'16:00',defOff:8,pauseMin:0,pause:'nein',lastBackup:null,
   label:'Praktikum',company:'',state:'',
-  realMode:'fix',realFix:7,theme:'light',glass:true,variant:'stinto',zoom:'alles',sound:true,vibrate:true,onboarded:false,installSeen:false};
+  realMode:'fix',realFix:7,theme:'light',glass:true,variant:'stinto',zoom:'alles',sound:true,vibrate:true,onboarded:false,installSeen:false,device:''};
 var ZOOMS=['alles','jahr','monat'];
 var VARS=['stinto','nilo','orbi'],VNAME={stinto:'Balken',nilo:'Karten',orbi:'Kreise'};
 var PAUSES=['nein','erw','jung'];
@@ -1081,8 +1117,8 @@ function cleanSettings(x){
   if(s.variant==='stich')s.variant='stinto';else if(s.variant==='bricks')s.variant='orbi';
   if(VARS.indexOf(s.variant)<0)s.variant='stinto';
   /* Pause: alte Daten hatten pauseMin (0, 30, 45) */
-  if(!has||x.pause===undefined)s.pause=Number(s.pauseMin)>0?'erw':'nein';
-  if(PAUSES.indexOf(s.pause)<0)s.pause='nein';
+  s.pause='nein'; /* Pause zählt zu den Stunden, keine eigene Einstellung mehr */
+  s.device=s.device==='iphone'?'iphone':s.device==='android'?'android':'';
   s.installSeen=!!s.installSeen;
   if(ZOOMS.indexOf(s.zoom)<0)s.zoom=(s.zoom==='woche'||s.zoom==='tag')?'monat':'alles';
   s.sound=s.sound!==false;s.vibrate=s.vibrate!==false;
@@ -1638,10 +1674,9 @@ function rSet(){
     return '<option value="'+k+'">'+STATES[k]+'</option>';}).join('');
   setV('sLabel',s.label);setV('sCo',s.company);setV('sState',s.state);
   setV('sStart',s.start);setV('sEnd',s.end);setV('sGoal',s.goal);setV('sVac',s.vacationTotal);
-  setV('sDs',s.defStart);setV('sDo',s.defOff);setV('sPa',s.pause);
+  setV('sDs',s.defStart);setV('sDo',s.defOff);$('sVibRow').hidden=s.device==='iphone';
   $('sGoalAuto').checked=s.goalAuto;
   $('sGoal').readOnly=s.goalAuto&&!!s.end;
-  $('goalHint').textContent=s.end?'Arbeitstage ohne Feiertage und Urlaub, mal Stunden pro Tag':'Trag ein Ende ein, dann rechnet die App mit';
   var sg=s.state?suggestYear(s.state,Number(s.start.slice(0,4))-(s.start.slice(5)<'08-15'?1:0)):null;
   var sgOn=sg&&(sg.start!==s.start||sg.end!==s.end);
   $('sSugRow').hidden=!sgOn;
@@ -1652,13 +1687,12 @@ function rSet(){
   var vb=$('varSeg').querySelectorAll('button');
   for(var q=0;q<vb.length;q++){var vo=vb[q].getAttribute('data-var')===s.variant;
     vb[q].classList.toggle('on',vo);vb[q].setAttribute('aria-checked',vo?'true':'false');}
-  $('dsHint').textContent='Ende dann '+defEnd()+' Uhr ('+n1(s.defOff)+' h'+(pauseFor(grossFor(s.defOff))?' plus Pause':'')+')';
   $('sSound').checked=!!s.sound;$('sGlass').checked=!!s.glass;$('sVib').checked=!!s.vibrate;
   var lb=s.lastBackup;$('bkInfo').textContent=lb?('zuletzt '+fS(new Date(lb))):'noch nie';
 }
 var SET_MAP={sLabel:['label','text'],sCo:['company','text'],sState:['state','str'],
   sStart:['start','date'],sEnd:['end','dateopt'],sGoal:['goal','num'],sVac:['vacationTotal','num'],sDs:['defStart','time'],
-  sDo:['defOff','num'],sPa:['pause','pause']};
+  sDo:['defOff','num']};
 function setChange(id){
   var m=SET_MAP[id];if(!m)return;
   var v=$(id).value;
@@ -1852,6 +1886,9 @@ function wipe(){
 
 /* ---------- Sheets ---------- */
 var sheetOpen=null,nextInstant=false;
+var SUBT={dar:'Darstellung',pra:'Dein Praktikum',std:'Stunden',sic:'Sichern und exportieren'};
+function setSub(k){var w=$('sSet');if(k)w.setAttribute('data-sub',k);else w.removeAttribute('data-sub');
+  $('setTitle').textContent=k?SUBT[k]:'Einstellungen';w.querySelector('.sheet').scrollTop=0;}
 function openSheet(id){
   if(sheetOpen&&sheetOpen!==id)hideSheet(sheetOpen,true);
   var w=$(id);w.classList.remove('closing');w.classList.add('on');w.querySelector('.sheet').scrollTop=0;
@@ -2101,6 +2138,7 @@ function obStart(){
   var s=S.settings;
   OB={name:s.onboarded?s.label:'',land:s.state,von:s.start,bis:s.end,tage:s.workdays.slice(),h:s.defOff,urlaub:s.vacationTotal,goal:s.goal,
     gm:s.onboarded?(s.goalAuto&&s.end?'auto':'zahl'):'',
+    dev:s.device||(/iPhone|iPad|iPod/.test(navigator.userAgent||'')?'iphone':''),
     v:Math.max(0,OBV.indexOf(s.variant)),ton:s.sound,vib:s.vibrate};
   obStep=0;$('ob').classList.remove('out');$('ob').hidden=false;document.body.classList.add('obopen');obDraw();
 }
@@ -2137,7 +2175,7 @@ function obViz(v){
 }
 function obDraw(){
   var pg='',i,h='',el=$('obst');
-  for(i=0;i<8;i++)pg+='<i class="'+(i<=obStep?'on':'')+'"></i>';
+  for(i=0;i<9;i++)pg+='<i class="'+(i<=obStep?'on':'')+'"></i>';
   $('obpg').innerHTML=pg;
   el.style.animation='none';void el.offsetWidth;el.style.animation='';
   if(obStep===0){
@@ -2148,15 +2186,20 @@ function obDraw(){
     h='<div class="obq">Wie heißt dein Praktikum?</div><p class="obsub">So nennt die App es überall.</p><input class="obinp" id="obName" placeholder="Eigener Name" maxlength="40" autocomplete="off"><div class="oblab">Oder such dir etwas aus</div><div class="oblist" style="margin-top:0">'
       +VOR.map(function(v){return '<button class="obrw'+(OB.name===v?' on':'')+'" data-ob="name:'+esc(v)+'">'+esc(v)+CHK+'</button>';}).join('')+'</div><button class="oblnk" data-ob="imp">Schon ein Backup? Hier laden</button><button class="obgo" id="obG1" style="display:none;margin-top:0">Weiter</button>';
   }
-  if(obStep===2)h='<div class="obq">Wo machst du es?</div><p class="obsub">Für Feiertage und Ferien-Hinweise.</p><input class="obinp" id="obSrch" placeholder="Bundesland suchen" autocomplete="off"><div class="oblist" id="obList">'+obRows('')+'</div>';
-  if(obStep===3){
+  if(obStep===2){
+    h='<div class="obq">Welches Handy hast du?</div><p class="obsub">Damit die App weiß, was bei dir geht.</p>'
+      +'<button class="obrw obdev'+(OB.dev==='android'?' on':'')+'" data-ob="dev:android"><span class="obic"><svg viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M10.5 18h3"/></svg></span>Android'+CHK+'</button>'
+      +'<button class="obrw obdev'+(OB.dev==='iphone'?' on':'')+'" data-ob="dev:iphone"><span class="obic"><svg viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="3"/><path d="M10.5 5.5h3"/></svg></span>iPhone'+CHK+'</button>';
+  }
+  if(obStep===3)h='<div class="obq">Wo machst du es?</div><p class="obsub">Für Feiertage und Ferien-Hinweise.</p><input class="obinp" id="obSrch" placeholder="Bundesland suchen" autocomplete="off"><div class="oblist" id="obList">'+obRows('')+'</div>';
+  if(obStep===4){
     var sg=obSug(),sgVon=sg?(sg.start<today()?today():sg.start):'';
     h='<div class="obq">Von wann bis wann?</div><p class="obsub">Das Ende kannst du später noch ändern.</p><div class="obline"><span>Beginn</span><input type="date" class="obdate" id="obVon" value="'+esc(OB.von)+'"></div><div class="obline"><span>Ende</span><input type="date" class="obdate" id="obBis" value="'+esc(OB.bis)+'"></div>'
       +(sg?'<button class="obrw" data-ob="sug" style="margin-top:16px"><span class="obic" style="font-size:16px">&#9733;</span><span>Bis zum Ende vom Schuljahr<br><small style="color:#8A8984">'+fS(fromISO(sgVon))+' bis '+fS(fromISO(sg.end))+'</small></span></button>'
         +(sg.start<today()?'<div class="obtip"><span class="obti">i</span><span>Schon länger dabei? Stell oben deinen echten Beginn ein. Die Tage davor trägst du danach nach.</span></div>':''):'')
       +'<div class="oberr" id="obE3"></div><button class="obgo" data-ob="go3">Weiter</button>';
   }
-  if(obStep===4){
+  if(obStep===5){
     var pk=OB.tage.slice().sort().join();
     h='<div class="obq">An welchen Tagen bist du da?</div><div class="obpre">'
       +[['mf','Mo–Fr','1,2,3,4,5'],['dd','Di–Do','2,3,4'],['mm','Mo–Mi','1,2,3']].map(function(x){return '<button class="'+(pk===x[2]?'on':'')+'" data-ob="pre:'+x[0]+'">'+x[1]+'</button>';}).join('')
@@ -2164,7 +2207,7 @@ function obDraw(){
       +[['Mo',1],['Di',2],['Mi',3],['Do',4],['Fr',5],['Sa',6],['So',0]].map(function(t){var we=t[1]===6||t[1]===0;return '<button class="'+(OB.tage.indexOf(t[1])>=0?'on ':'')+(we?'we':'')+'" data-ob="day:'+t[1]+'">'+t[0]+'</button>';}).join('')
       +'</div><div class="obline" style="margin-top:12px"><span>Stunden pro Tag</span>'+obStp('h',n1(OB.h))+'</div><div class="oberr" id="obE4"></div><button class="obgo" data-ob="go4">Weiter</button>';
   }
-  if(obStep===5){
+  if(obStep===6){
     var z=obGoal();
     h='<div class="obq">Wie viele Stunden musst du schaffen?</div><p class="obsub">Steht meist im Praktikumsvertrag oder in der Info von der Schule.</p>'
       +'<input class="obinp" id="obGoal" type="number" inputmode="numeric" min="1" max="5000" placeholder="z. B. 800" value="'+(OB.gm==='zahl'?esc(OB.goal):'')+'">'
@@ -2176,25 +2219,35 @@ function obDraw(){
       +'<div class="obtip"><span class="obti">i</span><span>Urlaub zählt nicht als Arbeitszeit. Schulferien rechnet die App nicht automatisch weg.</span></div>'
       +'<div class="oberr" id="obE5"></div><button class="obgo" data-ob="go5">Weiter</button>';
   }
-  if(obStep===6){
+  if(obStep===7){
     var gz=OB.gm==='auto'?(obGoal()||800):(OB.goal||800);
     h='<div class="obq">Wie soll es aussehen?</div><div class="obcar" id="obCar">'
       +OBV.map(function(v){return '<div class="obsl"><div class="obcard"><p class="n">'+esc(OB.name)+'</p><div class="big">46,2<small>% von '+gz.toLocaleString('de-DE')+' h</small></div>'+obViz(v)+'<div class="k" style="background:#4F46E5">Heute war ich da</div></div></div>';}).join('')
       +'</div><div class="obdots" id="obDots">'+OBV.map(function(v,k){return '<i class="'+(k===OB.v?'on':'')+'"></i>';}).join('')+'</div><p class="obnm" id="obNm"></p><button class="obgo" data-ob="go">Das nehme ich</button>';
   }
-  if(obStep===7){
+  if(obStep===8){
     h='<div class="obok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="obq" style="text-align:center">Alles bereit</div><p class="obsub" style="text-align:center">'+esc(OB.name)+(OB.land?' · '+esc(landName(OB.land)):'')+' · '+VNAME[OBV[OB.v]]+'</p>'
-      +'<div class="obtg"><span>Ton beim Abhaken</span><button class="obsw'+(OB.ton?'':' off')+'" data-ob="sw:ton" aria-label="Ton"></button></div><div class="obtg"><span>Vibration</span><button class="obsw'+(OB.vib?'':' off')+'" data-ob="sw:vib" aria-label="Vibration"></button></div>'
-      +'<div class="obtip"><span class="obti">i</span><span>Vibration klappt auf Android, auf dem iPhone nicht.</span></div><button class="obgo" data-ob="fin">Los geht’s</button>';
+      +'<div class="obtg"><span>Ton beim Abhaken</span><button class="obsw'+(OB.ton?'':' off')+'" data-ob="sw:ton" aria-label="Ton"></button></div>'+(OB.dev==='iphone'?'':'<div class="obtg"><span>Vibration</span><button class="obsw'+(OB.vib?'':' off')+'" data-ob="sw:vib" aria-label="Vibration"></button></div>')+''
+      +'<button class="obgo" data-ob="fin">Los geht’s</button>';
   }
-  if(obStep>=2&&obStep<=6)h='<button class="obbk" data-ob="back">‹ Zurück</button>'+h;
+  if(obStep>=2&&obStep<=7)h='<button class="obbk" data-ob="back">‹ Zurück</button>'+h;
   el.innerHTML=h;
-  if(obStep===6){
+  if(obStep===7){
     var car=$('obCar');obNm();
     car.addEventListener('scroll',function(){var k=Math.round(car.scrollLeft/car.clientWidth);
       if(k!==OB.v&&k>=0&&k<OBV.length){OB.v=k;var d=document.querySelectorAll('#obDots i');for(var j=0;j<d.length;j++)d[j].className=j===k?'on':'';obNm();}});
     car.scrollLeft=OB.v*car.clientWidth;
   }
+}
+/* iPhone: einmal klar sagen, was wichtig ist */
+function obIos(){
+  var home=isStandalone()?'<p class="obiok">Stint liegt schon auf deinem Home-Bildschirm. Super, dann sind deine Daten sicher.</p>'
+    :'<p><b>Leg Stint auf deinen Home-Bildschirm.</b> Sonst kann Safari deine Daten löschen, wenn du Stint ein paar Wochen nicht öffnest.</p>'
+     +'<ol><li>Unten in Safari auf <b>Teilen</b> tippen (Viereck mit Pfeil nach oben)</li><li><b>„Zum Home-Bildschirm“</b> wählen</li><li>Oben rechts auf <b>Hinzufügen</b> tippen</li></ol>';
+  var d=document.createElement('div');d.id='obIos';d.className='obios';
+  d.innerHTML='<div class="obiosb"><div class="obq" style="font-size:24px">Wichtig fürs iPhone</div>'+home
+    +'<p class="obiosm">Vibration gibt es am iPhone leider nicht.</p><button class="obgo" data-ob="iosok">Verstanden</button></div>';
+  $('ob').appendChild(d);
 }
 function obNm(){$('obNm').textContent=VNAME[OBV[OB.v]];}
 function obFinish(){
@@ -2202,7 +2255,7 @@ function obFinish(){
   s.label=(OB.name||'').trim().slice(0,40)||'Praktikum';s.state=OB.land;s.start=OB.von;s.end=OB.bis;
   s.workdays=OB.tage.slice();s.defOff=OB.h;s.vacationTotal=OB.urlaub;
   if(OB.gm==='auto'&&OB.bis){s.goalAuto=true;}else{s.goalAuto=false;s.goal=OB.goal;}
-  s.variant=OBV[OB.v];s.sound=OB.ton;s.vibrate=OB.vib;s.onboarded=true;
+  s.variant=OBV[OB.v];s.sound=OB.ton;s.vibrate=OB.dev==='iphone'?false:OB.vib;s.device=OB.dev||'';s.onboarded=true;
   S.settings=cleanSettings(s);save();
   firstPaint=true;prevPo=null;prevDone=null;render();
   snd('done');vib([15,40,15]);
@@ -2217,17 +2270,20 @@ $('ob').addEventListener('click',function(e){
   if(k==='name'){OB.name=v;var r=document.querySelectorAll('[data-ob^="name:"]');for(var i=0;i<r.length;i++)r[i].classList.toggle('on',r[i]===b);obAdv();return;}
   if(k==='land'){OB.land=v;var l=document.querySelectorAll('[data-ob^="land:"]');for(var j=0;j<l.length;j++)l[j].classList.toggle('on',l[j]===b);obAdv();return;}
   if(k==='back'){obGo(Math.max(1,obStep-1));return;}
+  if(k==='dev'){OB.dev=v;var dv=document.querySelectorAll('.obdev');for(var q2=0;q2<dv.length;q2++)dv[q2].classList.toggle('on',dv[q2]===b);
+    if(v==='iphone'){OB.vib=false;obIos();}else obAdv();return;}
+  if(k==='iosok'){var ip=$('obIos');if(ip)ip.remove();obGo(3);return;}
   if(k==='sug'){var g=obSug();if(g){OB.von=g.start<today()?today():g.start;OB.bis=g.end;$('obVon').value=OB.von;$('obBis').value=OB.bis;b.classList.add('on');}return;}
   if(k==='gauto'){if(obGoal()===null){$('obE5').textContent='Dafür braucht die App ein Ende. Geh zurück und trag eins ein, oder schreib die Stunden oben rein.';return;}
     OB.gm='auto';$('obGoal').value='';b.classList.add('on');$('obE5').textContent='';return;}
   if(k==='go5'){
     if(OB.gm==='zahl'&&!(OB.goal>0)){$('obE5').textContent='Trag deine Stunden ein';return;}
     if(!OB.gm){$('obE5').textContent='Trag deine Stunden ein oder tipp auf „Weiß ich nicht“';return;}
-    obGo(6);return;}
+    obGo(7);return;}
   if(k==='go3'){var a1=$('obVon').value,a2=$('obBis').value;
     if(!a1){$('obE3').textContent='Trag einen Beginn ein';return;}
     if(a2&&a2<a1){$('obE3').textContent='Das Ende liegt vor dem Beginn';return;}
-    OB.von=a1;OB.bis=a2;obGo(4);return;}
+    OB.von=a1;OB.bis=a2;obGo(5);return;}
   if(k==='pre'){OB.tage=v==='mf'?[1,2,3,4,5]:v==='dd'?[2,3,4]:[1,2,3];obDraw();return;}
   if(k==='day'){var d=Number(v),x=OB.tage.indexOf(d);if(x>=0)OB.tage.splice(x,1);else OB.tage.push(d);b.classList.toggle('on');$('obE4').textContent='';return;}
   if(k==='s'){var q=v.split(':'),dd=Number(q[1]);
@@ -2236,7 +2292,7 @@ $('ob').addEventListener('click',function(e){
     else OB.goal=Math.min(5000,Math.max(1,OB.goal+dd*10));
     obDraw();return;}
   if(k==='urlaub'){OB.urlaub=Number(v);obDraw();return;}
-  if(k==='go4'){if(!OB.tage.length){$('obE4').textContent='Wähl mindestens einen Tag';return;}obGo(5);return;}
+  if(k==='go4'){if(!OB.tage.length){$('obE4').textContent='Wähl mindestens einen Tag';return;}obGo(6);return;}
   if(k==='go'){obGo(obStep+1);return;}
   if(k==='sw'){OB[v]=!OB[v];b.classList.toggle('off');return;}
   if(k==='fin'){obFinish();return;}
@@ -2258,7 +2314,9 @@ document.addEventListener('click',function(ev){
   if((a=el.getAttribute('data-tab'))!==null){goTab(Number(a));return;}
   if((a=el.getAttribute('data-act'))){
     switch(a){
-      case 'settings':openSheet('sSet');break;
+      case 'settings':setSub('');openSheet('sSet');break;
+      case 'sub':setSub(el.getAttribute('data-sub'));break;
+      case 'subback':setSub('');break;
       case 'today':quickToday();break;
       case 'form':openForm();break;
       case 'bulk':bulk();break;
