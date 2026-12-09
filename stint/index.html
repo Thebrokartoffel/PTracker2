@@ -687,12 +687,13 @@ body.obopen{overflow:hidden}
 #p0 .fact .fc{display:block;margin-top:3px;font-size:13.5px;hyphens:auto;-webkit-hyphens:auto;line-height:1.25;font-weight:600;color:var(--ink)}
 #p0 .fact .fc.late{color:var(--late)}
 #p0 .act{margin-top:14px}
-.tdo{display:flex;align-items:center;gap:10px;margin-top:10px;padding:0 14px;height:50px;border-radius:16px;background:var(--fill);cursor:text}
-.tdo[hidden]{display:none}
-.tdo svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.tdo input{flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;font:inherit;font-size:16px;color:var(--ink)}
-.tdo input::placeholder{color:var(--ink-3)}
-[data-glass="on"] .tdo{background:var(--glass-flat);border:1px solid var(--glass-brd);box-shadow:inset 1.5px 1.5px 0 var(--glass-hi)}
+.hsum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 16px;padding:14px 16px;border-radius:16px;background:var(--fill)}
+.hsum span{font-size:15px;font-weight:600;color:var(--ink-2)}
+.hsum b{font-family:var(--serif);font-size:24px;font-weight:800;color:var(--ink)}
+.hsum.bad b{font-size:16px;color:var(--danger)}
+[data-glass="on"] .hsum{background:var(--gfill)}
+#tkBlock .tks{margin:8px 0 0}
+#tkBlock .tks:empty{display:none}
 #p0 .alerts:empty{display:none}
 
 /* ===== Zeitraum und Durchwischen ===== */
@@ -763,8 +764,6 @@ body.obopen{overflow:hidden}
       <span class="ph" id="todayH">8 h</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
     <button class="sbtn" data-act="form" aria-label="Anderen Tag eintragen"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
-  <label class="tdo" id="todayDo" hidden><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
-    <input id="todayIn" type="text" maxlength="200" placeholder="Was hast du heute gemacht?" enterkeyhint="done" autocomplete="off" aria-label="Tätigkeit heute"></label>
 
   <div class="alerts" id="alerts"></div>
 </div>
@@ -891,25 +890,18 @@ body.obopen{overflow:hidden}
       <button data-t="arbeit">Gearbeitet</button><button data-t="urlaub">Urlaub</button><button data-t="krank">Krank</button>
       <button data-t="feiertag">Feiertag</button><button data-t="frei">Betrieb zu</button><button data-t="schule">Schule</button>
     </div>
+    <div class="fld" id="tkBlock"><label for="fT">Tätigkeit fürs Berichtsheft</label>
+      <textarea id="fT" placeholder="Was hast du gemacht?"></textarea>
+      <div class="tks" id="tkChips"></div></div>
     <div id="wBlock">
       <span class="flab">Zeit</span>
-      <div class="pres" id="pres">
-        <button data-p="08:00-16:00">8–16</button><button data-p="09:00-17:00">9–17</button>
-        <button data-p="08:00-12:00">8–12</button><button data-p="08:00-14:00">8–14</button>
-      </div>
       <div class="two">
         <div class="fld"><label for="fS">Beginn</label><input type="time" id="fS"></div>
         <div class="fld"><label for="fE">Ende</label><input type="time" id="fE"></div>
       </div>
-      <div class="two" style="margin-bottom:16px">
-        <div class="hb o"><label class="hl" for="fO">Stunden</label><input type="number" step="0.25" id="fO" inputmode="decimal">
-          <div class="hs" id="fRh">zählt für dein Stundenziel, du kannst sie ändern</div></div>
-        <div class="hb" hidden><input type="number" id="fR" inputmode="decimal"></div>
-      </div>
+      <div class="hsum" id="fSum"><span>Stunden</span><b id="fSumV">8 h</b></div>
+      <input type="hidden" id="fO"><input type="hidden" id="fR"><span id="fRh" hidden></span>
     </div>
-    <div class="fld"><label for="fT">Tätigkeit fürs Berichtsheft</label>
-      <div class="tks" id="tkChips"></div>
-      <textarea id="fT" placeholder="z. B. entklammert, Kapitalband angebracht, mit Goldfolie geprägt"></textarea></div>
     <div class="fld"><label for="fN">Notiz</label><input type="text" id="fN" placeholder="optional, z. B. früher gegangen"></div>
     <div class="fbtns"><button class="b2" data-close="sForm">Abbrechen</button><button class="b1" id="fSave">Speichern</button></div>
     <button class="tbtn" id="fDel" hidden>Eintrag löschen</button>
@@ -1341,8 +1333,6 @@ function rHome(t,P){
 
   var te=byD(today()),b=$('todayBtn');
   b.classList.toggle('done',!!te);
-  var tdo=$('todayDo'),tin=$('todayIn');tdo.hidden=!(te&&te.type==='arbeit');
-  if(te&&document.activeElement!==tin)tin.value=te.taetigkeit||'';
   if(te){$('todayTxt').textContent=te.type==='arbeit'?'Heute eingetragen':('Heute: '+TL[te.type]);
     $('todayH').textContent=te.type==='arbeit'?n1(te.off)+' h':'';}
   else{$('todayTxt').textContent='Heute war ich da';$('todayH').textContent=n1(offRate())+' h';}
@@ -1619,9 +1609,7 @@ function openForm(iso){
     $('fO').value=S.settings.defOff;$('fT').value='';$('fN').value=hol||'';
   }
   $('fDel').hidden=!ex;
-  $('fRh').textContent='zählt für dein Stundenziel, du kannst sie ändern';$('fRh').style.color='';
-  $('fO').min='0.25';$('fO').max='16';
-  markPreset();onDate();
+  showSum();onDate();
   openSheet('sForm');
 }
 function setType(t){
@@ -1630,18 +1618,15 @@ function setType(t){
   for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-t')===t);
   $('wBlock').style.display=(t==='arbeit')?'block':'none';
 }
-function markPreset(){
-  var k=$('fS').value+'-'+$('fE').value,b=$('pres').querySelectorAll('button');
-  for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-p')===k);
-}
+function markPreset(){}
+/* Stunden werden nur angezeigt: sie ergeben sich aus Beginn und Ende */
+function showSum(err){var b=$('fSumV'),w=$('fSum');w.classList.toggle('bad',!!err);
+  b.textContent=err||((Number($('fO').value)||0).toLocaleString('de-DE',{maximumFractionDigits:2})+' h');}
 function recalc(){ /* Beginn oder Ende geändert: Stunden daraus ableiten (bleiben änderbar) */
-  var s=$('fS').value,en=$('fE').value,fr=$('fRh');
-  fr.style.color='';
-  if(s&&en&&en<=s){fr.textContent='Das Ende liegt vor dem Beginn';fr.style.color='var(--danger)';markPreset();return;}
-  var raw=hBet(s,en),pm=pauseFor(raw),net=pauseD(raw);
-  $('fO').value=Math.round(net*100)/100;
-  fr.textContent=pm?(n1(raw)+' h minus '+pm+' Min Pause'):'aus Beginn und Ende';
-  markPreset();
+  var s=$('fS').value,en=$('fE').value;
+  if(s&&en&&en<=s){showSum('Ende vor Beginn');return;}
+  if(!s||!en){showSum();return;}
+  $('fO').value=Math.round(hBet(s,en)*100)/100;showSum();
 }
 function onDate(){
   var d=$('fDate').value,w=$('fWarn');
@@ -1664,7 +1649,7 @@ function saveEntry(){
   if(w){
     var hv=Number(String($('fO').value).replace(',','.'));
     if($('fS').value&&$('fE').value&&$('fE').value<=$('fS').value){tst('Das Ende liegt vor dem Beginn');return;}
-    if(!(hv>0)||hv>16){tst('Stunden bitte zwischen 0,25 und 16');$('fO').focus();return;}
+    if(!(hv>0)||hv>16){tst('Bitte Beginn und Ende prüfen (höchstens 16 Stunden)');$('fE').focus();return;}
   }
   var e={id:editId||('e'+d+'-'+Date.now()),date:d,type:curType,
     start:w?($('fS').value||null):null,end:w?($('fE').value||null):null,
@@ -1678,7 +1663,8 @@ function saveEntry(){
   save();closeSheet('sForm');render();tst(fS(fromISO(d))+' gespeichert');
   if(nachFlow){var ms=missing();if(ms.length)setTimeout(function(){openForm(ms[0]);},280);else nachFlow=false;}
 }
-function quickToday(){
+function quickToday(){openForm(today());}
+function quickTodayOld(){
   var d=today(),ex=byD(d);
   if(ex){openForm(d);return;}
   S.entries.push({id:'e'+d+'-'+Date.now(),date:d,type:'arbeit',
@@ -2438,11 +2424,6 @@ document.addEventListener('click',function(ev){
   if(el.id==='tstB'){if(tFn)tFn();$('tst').classList.remove('on');return;}
 });
 $('srch').addEventListener('input',rList);
-/* Tätigkeit für heute direkt auf der Übersicht eintippen */
-function saveTodayDo(){var e=byD(today()),v=String($('todayIn').value).trim().slice(0,200);
-  if(!e||e.type!=='arbeit'||(e.taetigkeit||'')===v)return;e.taetigkeit=v;save();rList&&rList();tst('Tätigkeit gespeichert');}
-$('todayIn').addEventListener('change',saveTodayDo);
-$('todayIn').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();this.blur();}});
 $('wpDlg').addEventListener('change',function(e){if(e.target.id==='wpChk')$('wpDel').disabled=!e.target.checked;});
 $('flt').addEventListener('change',rList);
 $('tgt').addEventListener('change',renderTarget);
@@ -2469,7 +2450,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV=24;$('appV').textContent='Stint · Version '+APPV;
+var APPV=25;$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
