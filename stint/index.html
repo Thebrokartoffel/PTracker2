@@ -664,8 +664,13 @@ body.obopen{overflow:hidden}
 #ob .obpg{display:flex;gap:5px;padding:16px 22px 0;flex:none}
 #ob .obpg i{flex:1;height:4px;border-radius:2px;background:#DDDAD2;transition:background .3s}
 #ob .obpg i.on{background:#4F46E5}
-#ob .obst{flex:1;min-height:0;overflow:hidden;padding:20px 22px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;animation:obin .38s cubic-bezier(.2,.8,.2,1)}
-@keyframes obin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+#ob .obst{flex:1;min-height:0;overflow:hidden;padding:20px 22px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;animation:obin .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes obin{from{opacity:0;transform:translateX(56px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes obinb{from{opacity:0;transform:translateX(-56px) scale(.98)}to{opacity:1;transform:none}}
+#ob .obst.obof,#ob .obst.obob{animation:none;transition:opacity .17s ease,transform .17s ease;opacity:0}
+#ob .obst.obof{transform:translateX(-44px) scale(.98)}
+#ob .obst.obob{transform:translateX(44px) scale(.98)}
+#ob .gsl{margin-top:8px}
 #ob .obq{font-family:var(--serif);font-size:28px;line-height:1.15;margin:8px 0 6px;font-weight:700}
 #ob .obsub{font-size:15px;color:#5E5D66;margin:0 0 16px;line-height:1.45}
 #ob .obtip{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#EEF0FF;color:#2D2A6E;font-size:14px;line-height:1.45;flex:none}
@@ -2353,7 +2358,7 @@ var PL=(function(){
     if(fs){hide();return;}
     /* Langsam drübergefahren: auslösen, auch wenn der Finger schon neben dem Knopf ist */
     if(!cancel&&c.moved&&(c.mode==='drag'||c.mode==='press')){var pe=c.item;sup=Date.now()+450;aim(pe,0);c=null;ln.classList.remove('on');go();pe.click();return;}
-    if(!cancel&&c.mode==='slide'&&c.moved&&!c.gsl){var it=itemAt(e.clientX,e.clientY)||c.item;sup=Date.now()+450;hide();it.click();return;}
+    if(!cancel&&c.mode==='slide'&&c.moved&&(!c.gsl||c.box.id==='obGl')){var it=itemAt(e.clientX,e.clientY)||c.item;sup=Date.now()+450;hide();it.click();return;}
     hide();}
   document.addEventListener('pointerup',function(e){end(e,false);},true);
   document.addEventListener('pointercancel',function(e){end(e,true);},true);
@@ -2621,14 +2626,19 @@ var CHK='<svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/><
 function landName(c){for(var i=0;i<LAND.length;i++)if(LAND[i][0]===c)return LAND[i][1];return '';}
 function obStart(){
   var s=S.settings;
-  OB={name:s.onboarded?s.label:'',land:s.state,von:s.start,bis:s.end,tage:s.workdays.slice(),h:s.defOff,urlaub:s.vacationTotal,goal:s.goal,
+  /* Beim Einrichten ist nichts vorausgewählt (Name, Handy, Bundesland, Tage); Liquid Glass steht auf Stark, Ton ist an */
+  OB={name:'',land:'',von:s.start,bis:s.end,tage:[],h:s.defOff,urlaub:s.vacationTotal,goal:s.goal,
     gm:s.onboarded?(s.goalAuto&&s.end?'auto':'zahl'):'',
-    dev:s.device||(/iPhone|iPad|iPod/.test(navigator.userAgent||'')?'iphone':''),
-    v:Math.max(0,OBV.indexOf(s.variant)),ton:s.sound,vib:s.vibrate};
+    dev:'',v:Math.max(0,OBV.indexOf(s.variant)),ton:true,vib:true,gl:2};
   obStep=0;$('ob').classList.remove('out');$('ob').hidden=false;document.body.classList.add('obopen');obDraw();
 }
 function obClose(){clearTimeout(obTimer);$('ob').hidden=true;$('ob').classList.remove('out');document.body.classList.remove('obopen');}
-function obGo(i){clearTimeout(obTimer);obStep=i;obDraw();}
+var obTok=0;
+function obGo(i){clearTimeout(obTimer);var el=$('obst'),dir=i<obStep?-1:1,t=++obTok;obStep=i;
+  /* alter Schritt gleitet weg, neuer kommt von der anderen Seite */
+  if(RM||!el.firstChild){obDraw(dir);return;}
+  el.classList.remove('obof','obob');void el.offsetWidth;el.classList.add(dir<0?'obob':'obof');
+  setTimeout(function(){if(t===obTok)obDraw(dir);},170);}
 function obAdv(ms){clearTimeout(obTimer);obTimer=setTimeout(function(){obGo(obStep+1);},ms||420);}
 function obSug(){
   if(!OB.land)return null;
@@ -2658,11 +2668,11 @@ function obViz(v){
   else{for(i=0;i<24;i++){var cc=mixC(NILOC,i/23);s+='<circle cx="'+(14+(i%6)*18)+'" cy="'+(12+Math.floor(i/6)*20)+'" r="8" fill="'+(i<11?cc:'none')+'" stroke="'+(i<11?'none':'#DCD3F5')+'" stroke-width="2"/>';}}
   return '<svg viewBox="0 0 120 84" aria-hidden="true">'+s+'</svg>';
 }
-function obDraw(){
-  var pg='',i,h='',el=$('obst');
+function obDraw(dir){
+  var pg='',i,h='',el=$('obst');el.classList.remove('obof','obob');
   for(i=0;i<9;i++)pg+='<i class="'+(i<=obStep?'on':'')+'"></i>';
   $('obpg').innerHTML=pg;
-  el.style.animation='none';void el.offsetWidth;el.style.animation='';
+  el.style.animation='none';void el.offsetWidth;el.style.animation=dir<0?'obinb .42s cubic-bezier(.2,.8,.2,1)':'';
   if(obStep===0){
     el.innerHTML='<div class="oblogo">Stint</div><p class="obsub" style="text-align:center;margin-top:10px;font-size:16px">Deine Stunden. Ohne Stress.</p><div class="obbars"><i></i><i></i><i></i></div>';
     obAdv(2600);return;
@@ -2712,7 +2722,9 @@ function obDraw(){
   }
   if(obStep===8){
     h='<div class="obok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="obq" style="text-align:center">Alles bereit</div><p class="obsub" style="text-align:center">'+esc(OB.name)+(OB.land?' · '+esc(landName(OB.land)):'')+' · '+VNAME[OBV[OB.v]]+'</p>'
-      +'<div class="obtg"><span>Ton beim Abhaken</span><button class="obsw'+(OB.ton?'':' off')+'" data-ob="sw:ton" aria-label="Ton"></button></div>'+(OB.dev==='iphone'?'':'<div class="obtg"><span>Vibration</span><button class="obsw'+(OB.vib?'':' off')+'" data-ob="sw:vib" aria-label="Vibration"></button></div>')+''
+      +'<div class="obtg" style="display:block"><span>Liquid Glass</span><div class="gsl" id="obGl" role="radiogroup" aria-label="Liquid Glass"><i class="gth" style="transform:translateX('+(OB.gl*100)+'%)" aria-hidden="true"></i>'
+      +['Aus','Normal','Stark'].map(function(t,k){return '<button class="'+(OB.gl===k?'on':'')+'" data-ob="gl:'+k+'" role="radio" aria-checked="'+(OB.gl===k)+'">'+t+'</button>';}).join('')+'</div></div>'
+      +'<div class="obtg"><span>Ton</span><button class="obsw'+(OB.ton?'':' off')+'" data-ob="sw:ton" aria-label="Ton"></button></div>'
       +'<button class="obgo" data-ob="fin">Los geht’s</button>';
   }
   if(obStep>=2&&obStep<=7)h='<button class="obbk" data-ob="back">‹ Zurück</button>'+h;
@@ -2752,7 +2764,7 @@ function obFinish(){
   s.label=(OB.name||'').trim().slice(0,40)||'Praktikum';s.state=OB.land;s.start=OB.von;s.end=OB.bis;
   s.workdays=OB.tage.slice();s.defOff=OB.h;s.vacationTotal=OB.urlaub;
   if(OB.gm==='auto'&&OB.bis){s.goalAuto=true;}else{s.goalAuto=false;s.goal=OB.goal;}
-  s.variant=OBV[OB.v];s.sound=OB.ton;s.vibrate=OB.dev==='iphone'?false:OB.vib;s.device=OB.dev||'';s.onboarded=true;
+  s.variant=OBV[OB.v];s.sound=OB.ton;s.vibrate=OB.dev==='iphone'?false:OB.ton;s.glass=OB.gl>0;s.glassFx=OB.gl===2?'stark':'normal';s.gfxPick=true;s.device=OB.dev||'';s.onboarded=true;
   S.settings=cleanSettings(s);save();
   firstPaint=true;prevPo=null;prevDone=null;render();
   snd('done');vib([15,40,15]);
@@ -2764,6 +2776,8 @@ $('ob').addEventListener('click',function(e){
   if(b.id==='obG1'){var t=$('obName').value.trim();if(t)OB.name=t;obGo(2);return;}
   var a=b.getAttribute('data-ob');if(!a)return;
   var p=a.split(':'),k=p[0],v=p.slice(1).join(':');
+  if(k==='gl'){OB.gl=Number(v);var gb=document.querySelectorAll('#obGl button');for(var g2=0;g2<gb.length;g2++){gb[g2].classList.toggle('on',g2===OB.gl);gb[g2].setAttribute('aria-checked',g2===OB.gl?'true':'false');}
+    document.querySelector('#obGl .gth').style.transform='translateX('+(OB.gl*100)+'%)';vib(8);return;}
   if(k==='name'){OB.name=v;var r=document.querySelectorAll('[data-ob^="name:"]');for(var i=0;i<r.length;i++)r[i].classList.toggle('on',r[i]===b);obAdv();return;}
   if(k==='land'){OB.land=v;var l=document.querySelectorAll('[data-ob^="land:"]');for(var j=0;j<l.length;j++)l[j].classList.toggle('on',l[j]===b);obAdv();return;}
   if(k==='back'){obGo(Math.max(1,obStep-1));return;}
@@ -2877,7 +2891,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.9';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.10';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
