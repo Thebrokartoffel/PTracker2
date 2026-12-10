@@ -2274,7 +2274,6 @@ var PL=(function(){
     if(hor){lo=b.left-5+s2/2;hi=b.right+5-s2/2;p=Math.max(lo,Math.min(hi,c.x));T.x=p-s2/2;T.y=b.top-5;T.w=s2;T.h=s1;}
     else{lo=b.top-5+s2/2;hi=b.bottom+5-s2/2;p=Math.max(lo,Math.min(hi,c.y));T.y=p-s2/2;T.x=b.left-5;T.w=s1;T.h=s2;}
     T.r=Math.min(T.w,T.h)/2;}
-  function inEl(el,x,y){var b=el.getBoundingClientRect();return x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom;}
   function aim(el,pad){var b=el.getBoundingClientRect(),w=b.width+2*pad,h=b.height+2*pad,dx=0,dy=0;
     if(c&&c.mode==='press'){dx=Math.max(-8,Math.min(8,(c.x-(b.left+b.width/2))*.1));dy=Math.max(-5,Math.min(5,(c.y-(b.top+b.height/2))*.1));}
     T.x=b.left-pad+dx;T.y=b.top-pad+dy;T.w=w;T.h=h;T.r=Math.min(h/2,rad(el,b.height)+pad);}
@@ -2296,22 +2295,23 @@ var PL=(function(){
     var box=e.target.closest(SLIDE),it=box?e.target.closest('button'):null,el;
     if(box&&it&&box.contains(it)&&!it.disabled){
       var hold=box.matches(HOLD)&&e.pointerType!=='mouse';
-      c={mode:'slide',box:box,item:it,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,
+      c={mode:'slide',box:box,item:it,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,t0:Date.now(),hs:[],
         locked:!hold,hold:hold,moved:false,gsl:box.classList.contains('gsl')};
       show(it,box.id==='calGr'?3:4);
       if(hold){clearTimeout(ht);ht=setTimeout(function(){if(c&&c.hold){c.locked=true;vib(8);aim(c.item,6);go();}},230);}
       return;}
     el=e.target.closest(DRAG);
     if(el&&!el.disabled){var dh=el.matches(DHOLD)&&e.pointerType!=='mouse';
-      c={mode:'drag',item:el,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,hold:dh,locked:!dh,moved:false};
+      c={mode:'drag',item:el,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,t0:Date.now(),hs:[],hold:dh,locked:!dh,moved:false};
       mk();clearTimeout(hideT);aimDrop(el);if(!ln.classList.contains('on'))first();ln.classList.add('on');go();
       if(dh){clearTimeout(ht);ht=setTimeout(function(){if(c&&c.hold){c.locked=true;vib(8);}},230);}
       return;}
     el=e.target.closest(PRESS);if(!el||el.disabled)return;
-    c={mode:'press',item:el,x:e.clientX,y:e.clientY,pid:e.pointerId};show(el,5);
+    c={mode:'press',item:el,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,t0:Date.now(),hs:[],moved:false};show(el,5);
   },true);
   document.addEventListener('pointermove',function(e){if(!c||e.pointerId!==c.pid)return;c.x=e.clientX;c.y=e.clientY;
-    if(c.mode==='press'){aim(c.item,5);go();return;}
+    c.hs.push({x:c.x,y:c.y,t:Date.now()});if(c.hs.length>8)c.hs.shift();
+    if(c.mode==='press'){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>6)c.moved=true;aim(c.item,5);go();return;}
     if(c.mode==='drag'){if(!c.locked){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>10)hide();return;}
       if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>6)c.moved=true;aimDrop(c.item);go();return;}
     if(!c.locked){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>10)hide();return;}
@@ -2320,9 +2320,18 @@ var PL=(function(){
     aim(c.item,c.hold?6:4);go();},true);
   /* Kalender und Art des Tages: nach dem Halten soll der Finger die Lupe schieben, nicht die Seite */
   document.addEventListener('touchmove',function(e){if(c&&c.mode!=='press'&&c.hold&&c.locked)e.preventDefault();},{passive:false});
+  /* Schnelles Wischen ist kein Tippen: Tempo der letzten ~100 ms (oder kurzer, weiter Wisch) */
+  function fast(e){var now=Date.now(),h=c.hs.filter(function(p){return now-p.t<=110;}),a=h[0];
+    if(a){var dt=Math.max(16,now-a.t),v=Math.hypot(e.clientX-a.x,e.clientY-a.y)/dt;if(v>.6)return true;}
+    return now-c.t0<180&&Math.hypot(e.clientX-c.x0,e.clientY-c.y0)>40;}
   function end(e,cancel){if(!c||e.pointerId!==c.pid)return;clearTimeout(ht);
-    if(c.mode==='drag'){var de=c.item,hit=!cancel&&c.moved&&inEl(de,e.clientX,e.clientY);if(hit)sup=Date.now()+450;
-      aim(de,0);c=null;ln.classList.remove('on');go();if(hit)de.click();return;}
+    var fs=!cancel&&c.moved&&fast(e),dx=e.clientX-c.x0,dy=e.clientY-c.y0;
+    /* Schneller Wisch zur Seite auf einem Knopf in den Seiten: wie Wischen, einen Tab weiter */
+    if(fs&&c.mode==='drag'&&Math.abs(dx)>1.5*Math.abs(dy)&&c.item.closest('.pager')){var ti=Math.max(0,Math.min(2,tabIdx+(dx<0?1:-1)));
+      aim(c.item,0);c=null;ln.classList.remove('on');go();if(ti!==tabIdx)goTab(ti);return;}
+    if(fs){hide();return;}
+    /* Langsam drübergefahren: auslösen, auch wenn der Finger schon neben dem Knopf ist */
+    if(!cancel&&c.moved&&(c.mode==='drag'||c.mode==='press')){var pe=c.item;sup=Date.now()+450;aim(pe,0);c=null;ln.classList.remove('on');go();pe.click();return;}
     if(!cancel&&c.mode==='slide'&&c.moved&&!c.gsl){var it=itemAt(e.clientX,e.clientY)||c.item;sup=Date.now()+450;hide();it.click();return;}
     hide();}
   document.addEventListener('pointerup',function(e){end(e,false);},true);
@@ -2334,7 +2343,7 @@ var PL=(function(){
 
 /* ---------- Tabs mit Wischen ---------- */
 var pager=$('pager'),raf=0;
-function goTab(i){pager.scrollTo({left:i*pager.clientWidth,behavior:RM?'auto':'smooth'});}
+function goTab(i){swFrom=null;clearTimeout(swT);pager.scrollTo({left:i*pager.clientWidth,behavior:RM?'auto':'smooth'});}
 function onPager(){
   raf=0;var w=pager.clientWidth||1,p=Math.max(0,Math.min(2,pager.scrollLeft/w));
   $('tind').style.transform='translateX('+(p*100)+'%)';
@@ -2345,7 +2354,14 @@ function onPager(){
     for(var j=0;j<b.length;j++){var on=j===i;b[j].classList.toggle('on',on);b[j].setAttribute('aria-selected',on?'true':'false');}
     if(i!==1&&multiOn)toggleMulti();}
 }
-pager.addEventListener('scroll',function(){LG.moving();if(!raf)raf=requestAnimationFrame(onPager);},{passive:true});
+/* Ein Wisch geht höchstens einen Tab weiter (auch bei sehr starkem Wischen). Über die Leiste unten geht jeder Tab direkt. */
+var swFrom=null,swT=0,swTouch=false;
+pager.addEventListener('touchstart',function(){var w=pager.clientWidth||1;swTouch=true;swFrom=Math.round(pager.scrollLeft/w);},{passive:true});
+pager.addEventListener('touchend',function(){swTouch=false;clearTimeout(swT);swT=setTimeout(function(){if(!swTouch)swFrom=null;},400);},{passive:true});
+function swClamp(){if(swFrom===null)return;var w=pager.clientWidth||1,lo=Math.max(0,swFrom-1)*w,hi=Math.min(2,swFrom+1)*w,sl=pager.scrollLeft;
+  if(sl<lo-1||sl>hi+1)pager.scrollLeft=sl<lo?lo:hi;
+  if(!swTouch){clearTimeout(swT);swT=setTimeout(function(){if(!swTouch)swFrom=null;},220);}}
+pager.addEventListener('scroll',function(){swClamp();LG.moving();if(!raf)raf=requestAnimationFrame(onPager);},{passive:true});
 window.addEventListener('resize',function(){pager.scrollLeft=tabIdx*pager.clientWidth;onPager();});
 
 /* ---------- Toast ---------- */
@@ -2824,7 +2840,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.5';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.6';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
