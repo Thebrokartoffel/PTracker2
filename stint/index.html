@@ -214,7 +214,7 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 /* ===== HERO ===== */
 .hero{margin-top:18px}
 .big{display:flex;align-items:flex-start;font-weight:700;font-size:clamp(92px,31vw,132px);line-height:.84;letter-spacing:-.035em;margin:0}
-.big .u{font-size:.4em;line-height:1;color:var(--ink-3);margin:.1em 0 0 .08em;letter-spacing:0;font-weight:600}
+.big .u{font-size:.4em;line-height:1;color:var(--ink);margin:.1em 0 0 .08em;letter-spacing:0;font-weight:800}
 .hsub{margin:14px 0 0;font-size:18px;color:var(--ink-2)}
 .hsub b{color:var(--ink);font-weight:650}
 
@@ -395,9 +395,9 @@ button.al:active{transform:scale(.98)}
 .tile{padding:14px 16px;display:flex;flex-direction:column;min-height:104px}
 .tile .ts{margin-top:auto}
 .kvbox{margin-top:10px;overflow:hidden}
-.tile .tl{font-size:14px;font-weight:600;color:var(--ink-3)}
-.tile .tv{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.15;margin-top:4px}
-.tile .ts{font-size:14px;color:var(--ink-3)}
+.tile .tl{font-size:17px;font-weight:700;color:var(--ink)}
+.tile .tv{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.15;margin-top:6px;color:var(--accent-ink)}
+.tile .ts{font-size:15px;font-weight:600;color:var(--ink-2)}
 details.more{margin-top:10px}
 details.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;font-weight:600;color:var(--ink-2)}
 details.more summary::-webkit-details-marker{display:none}
@@ -561,6 +561,12 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 .exh{display:block;margin:22px 4px 8px}
 .rbtn.kibtn{min-height:64px;justify-content:center;font-size:17px;font-weight:700;color:#fff;background:var(--accent);border-radius:inherit}
 .rbtn.kibtn:active{filter:brightness(.92);background:var(--accent)}
+/* Sichern und Exportieren: Knöpfe mit Symbol wie im Einstellungs-Menü */
+.rbtn.ico{justify-content:flex-start;gap:14px;min-height:64px;padding:10px 14px}
+.rbtn.ico b{font-weight:650}
+.rbtn.ico small{margin-left:auto;padding-left:8px;text-align:right}
+.rbtn.kibtn{gap:12px}
+.rbtn.kibtn .smi{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.2);color:#fff}
 .kist{margin:4px 0 20px;padding-left:22px;font-size:16px;line-height:1.5;color:var(--ink)}
 .kist li{margin:0 0 10px;padding-left:4px}
 [data-glass="on"] .rbtn{border-color:var(--glass-brd)}
@@ -597,7 +603,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 
 /* ===== Vereinfachung v5 ===== */
 .top{min-height:calc(var(--safe-t) + 60px)}
-.who b{font-size:16px;font-weight:600;color:var(--ink-3)}
+.who b{font-size:19px;font-weight:800;color:var(--ink)}
 .hero{margin-top:26px}
 .hsub{margin-top:18px;font-size:20px}
 .obar{height:10px;border-radius:5px;background:var(--fill);overflow:hidden;margin-top:22px}
@@ -789,7 +795,8 @@ body.obopen{overflow:hidden}
 /* ===== Übersicht: passt auf einen Bildschirm, kein Scrollen am Handy ===== */
 #p0 .pin{display:flex;flex-direction:column;min-height:100%}
 #p0 .hero{flex:1 1 0;min-height:min-content;display:flex;flex-direction:column;margin-top:4px}
-#p0 .hsub{margin-top:10px;font-size:18px}
+#p0 .hsub{margin-top:10px;font-size:18px;font-weight:700;color:var(--ink)}
+#p0 .hsub b{font-weight:700;color:var(--ink)}
 #p0 .viz{flex:1 1 0;min-height:96px;margin:14px 0 0;overflow:visible}
 #p0 .viz-nilo{display:flex;flex-direction:column}
 #p0 .viz-nilo svg{flex:1 1 0;min-height:0;width:100%}
@@ -971,7 +978,6 @@ body.obopen{overflow:hidden}
       <div class="tile surface"><div class="tl">Schnitt</div><div class="tv" id="kA">—</div><div class="ts">pro Tag</div></div>
       <div class="tile surface"><div class="tl">Anwesenheit</div><div class="tv" id="sQ">—</div><div class="ts">der Arbeitstage</div></div>
     </div>
-    <div class="surface kvbox"><div class="kv" style="border-top:0"><span>Längster Tag</span><b id="sMax">—</b></div></div>
   </section>
   <section class="blk">
     <div class="bh"><h2>Das Jahr</h2></div>
@@ -979,7 +985,7 @@ body.obopen{overflow:hidden}
     <div class="lg"><span><i class="i-ar"></i>Gearbeitet</span><span><i class="i-ur"></i>Urlaub</span><span><i class="i-kr"></i>Krank</span><span><i class="i-mi"></i>Fehlt</span></div>
   </section>
   <section class="blk">
-    <div class="bh"><h2>Reicht es bis …</h2></div>
+    <div class="bh"><h2>Reicht es bis zu diesem Datum?</h2></div>
     <div class="tgt surface">
       <input type="date" id="tgt" aria-label="Zieldatum">
       <div class="tgo" id="tgtOut">Wähl ein Datum, dann siehst du, ob die Tage reichen.</div>
@@ -1113,16 +1119,16 @@ body.obopen{overflow:hidden}
 
     <div class="grp" data-sub="sic">
       <div class="rows surface">
-        <button class="rbtn a" data-act="backup">Backup speichern<small id="bkInfo"></small></button>
-        <button class="rbtn" data-act="restore">Backup laden<small>auch mehrere</small></button>
+        <button class="rbtn ico a" data-act="backup"><span class="smi"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 15.5v2A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg></span><b>Backup speichern</b><small id="bkInfo"></small></button>
+        <button class="rbtn ico" data-act="restore"><span class="smi"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 15.5v2A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg></span><b>Backup laden</b></button>
       </div>
       <p class="muted" style="margin:10px 4px 0">Deine Daten liegen nur auf diesem Handy, nirgends sonst. Wenn du die Browserdaten löschst, sind sie weg, also regelmäßig sichern.</p>
       <span class="flab exh">Berichtsheft und Nachweise</span>
       <div class="rows surface">
-        <button class="rbtn kibtn" data-act="ki">Berichtsheft mit KI schreiben</button>
-        <button class="rbtn ex" data-act="bericht"><span><b>Berichtsheft als Text</b><small>Alle Tage mit Tätigkeiten, nach Wochen sortiert</small></span></button>
-        <button class="rbtn ex" data-act="csv"><span><b>Stundentabelle für Excel</b><small>Alle Tage mit Beginn, Ende und Stunden</small></span></button>
-        <button class="rbtn ex" data-act="print"><span><b>Stundennachweis drucken</b><small>Zum Unterschreiben im Betrieb, auch als PDF</small></span></button>
+        <button class="rbtn kibtn" data-act="ki"><span class="smi"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></span>Berichtsheft mit KI schreiben</button>
+        <button class="rbtn ico" data-act="bericht"><span class="smi"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5M9 8.5h6"/></svg></span><b>Berichtsheft als Text</b></button>
+        <button class="rbtn ico" data-act="csv"><span class="smi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5h16M4 14.5h16M10 4v16"/></svg></span><b>Stundentabelle für Excel</b></button>
+        <button class="rbtn ico" data-act="print"><span class="smi"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7.5" rx="2"/><path d="M7 14h10v6H7z"/></svg></span><b>Stundennachweis drucken</b></button>
       </div>
       <input type="file" id="imp" accept="application/json,.json" multiple hidden>
     </div>
@@ -1425,6 +1431,15 @@ function isMiss(iso){
   if(iso<S.settings.start||iso>toISO(lastDue()))return false;
   var d=fromISO(iso);return isWd(d)&&!holN(iso)&&!byD(iso);
 }
+function attend(){
+  var td=today(),st=S.settings.start||td;
+  S.entries.forEach(function(e){if(e.date<st)st=e.date;});
+  var cur=fromISO(st),end=fromISO(td),soll=0,da=0,g=0;
+  while(cur<=end&&g<5000){g++;var iso=toISO(cur),e=byD(iso);
+    if(e&&e.type==='arbeit'&&Number(e.real)>0){soll++;da++;}
+    else if(isWd(cur)&&!holN(iso)&&!(e&&(e.type==='feiertag'||e.type==='frei'||e.type==='schule'))&&iso<td)soll++;
+    cur=addD(cur,1);}
+  return soll?Math.min(100,Math.round(da/soll*100)):null;}
 function possible(){
   var cur=fromISO(S.settings.start),end=lastDue(),n=0,g=0;
   while(cur<=end&&g<5000){g++;var iso=toISO(cur);
@@ -1670,11 +1685,8 @@ function rStats(t,P){
   $('kK').textContent=t.sick;
   $('kA').textContent=av>0?hh(av):'—';
   var w=t.work.filter(function(e){return Number(e.real)>0;}),po=possible();
-  $('sQ').textContent=po?(Math.round(t.days/po*100)+' %'):'—';
-  if(w.length){
-    var s=w.slice().sort(function(a,b){return b.real-a.real;});
-    $('sMax').textContent=hh(s[0].real)+' am '+fS(fromISO(s[0].date)).slice(0,6);
-  }else $('sMax').textContent='—';
+  /* Anwesenheit: an wie vielen Arbeitstagen bis heute man da war (Urlaub, krank, gefehlt zählen als nicht da), höchstens 100 % */
+  var aq=attend();$('sQ').textContent=aq===null?'—':aq+' %';
 
   rBars(t);rHeat();renderTarget();
 }
