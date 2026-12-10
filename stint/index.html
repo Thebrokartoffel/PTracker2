@@ -2751,6 +2751,7 @@ function obDraw(dir){
       +'<div class="obtg" style="display:block"><span>Liquid Glass</span><div class="gsl" id="obGl" role="radiogroup" aria-label="Liquid Glass"><i class="gth" style="transform:translateX('+(OB.gl*100)+'%)" aria-hidden="true"></i>'
       +['Aus','Normal','Stark'].map(function(t,k){return '<button class="'+(OB.gl===k?'on':'')+'" data-ob="gl:'+k+'" role="radio" aria-checked="'+(OB.gl===k)+'">'+t+'</button>';}).join('')+'</div></div>'
       +'<div class="obtg"><span>Ton</span><button class="obsw'+(OB.ton?'':' off')+'" data-ob="sw:ton" aria-label="Ton"></button></div>'
+      +(OB.dev==='iphone'?'':'<div class="obtg"><span>Vibration</span><button class="obsw'+(OB.vib?'':' off')+'" data-ob="sw:vib" aria-label="Vibration"></button></div>')
       +'<button class="obgo" data-ob="fin">Los geht’s</button>';
   }
   if(obStep>=2&&obStep<=7)h='<button class="obbk" data-ob="back">‹ Zurück</button>'+h;
@@ -2790,7 +2791,7 @@ function obFinish(){
   s.label=(OB.name||'').trim().slice(0,40)||'Praktikum';s.state=OB.land;s.start=OB.von;s.end=OB.bis;
   s.workdays=OB.tage.slice();s.defOff=OB.h;s.vacationTotal=OB.urlaub;
   if(OB.gm==='auto'&&OB.bis){s.goalAuto=true;}else{s.goalAuto=false;s.goal=OB.goal;}
-  s.variant=OBV[OB.v];s.sound=OB.ton;s.vibrate=OB.dev==='iphone'?false:OB.ton;s.glass=OB.gl>0;s.glassFx=OB.gl===2?'stark':'normal';s.gfxPick=true;s.device=OB.dev||'';s.onboarded=true;
+  s.variant=OBV[OB.v];s.sound=OB.ton;s.vibrate=OB.dev==='iphone'?false:OB.vib;s.glass=OB.gl>0;s.glassFx=OB.gl===2?'stark':'normal';s.gfxPick=true;s.device=OB.dev||'';s.onboarded=true;
   S.settings=cleanSettings(s);save();
   firstPaint=true;prevPo=null;prevDone=null;render();
   snd('done');vib([15,40,15]);
@@ -2808,7 +2809,7 @@ $('ob').addEventListener('click',function(e){
   if(k==='land'){OB.land=v;var l=document.querySelectorAll('[data-ob^="land:"]');for(var j=0;j<l.length;j++)l[j].classList.toggle('on',l[j]===b);obAdv();return;}
   if(k==='back'){obGo(Math.max(1,obStep-1));return;}
   if(k==='dev'){OB.dev=v;var dv=document.querySelectorAll('.obdev');for(var q2=0;q2<dv.length;q2++)dv[q2].classList.toggle('on',dv[q2]===b);
-    if(v==='iphone'){OB.vib=false;obIos();}else obAdv();return;}
+    if(v==='iphone'){OB.vib=false;obIos();}else{OB.vib=true;obAdv();}return;}
   if(k==='ios'){obIos(v);return;}
   if(k==='iosok'){var ip=$('obIos');if(ip)ip.remove();obGo(3);return;}
   if(k==='sug'){var g=obSug();if(g){OB.von=g.start<today()?today():g.start;OB.bis=g.end;$('obVon').value=OB.von;$('obBis').value=OB.bis;b.classList.add('on');}return;}
@@ -2917,7 +2918,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.11';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.12';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
