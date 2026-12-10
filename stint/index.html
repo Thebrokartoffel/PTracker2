@@ -334,10 +334,18 @@ button.al:active{transform:scale(.98)}
 [data-glass="on"] .mini{border-color:var(--glass-brd)}
 
 /* ===== Einträge ===== */
-.find{display:flex;gap:8px}
-.find input{flex:1;min-width:0;height:48px;border:0;border-radius:15px;padding:0 14px;background:var(--surface)}
-.find select{width:auto;max-width:44%;height:48px;border:0;border-radius:15px;padding:0 12px;background:var(--surface);font-size:15px;color:var(--ink-2)}
-[data-glass="on"] .find input,[data-glass="on"] .find select{background:var(--glass);border:1px solid var(--glass-brd)}
+/* Suchen und filtern: eine Zeile mit Lupe und Filtersymbol */
+.find{display:flex;gap:8px;padding:8px;margin-bottom:12px}
+.find .fin,.find .fsel{position:relative;display:flex;align-items:center;height:46px;border-radius:14px;background:var(--fill)}
+.find .fin{flex:1;min-width:0}
+.find .fsel{flex:none}
+.find svg{position:absolute;left:13px;top:50%;width:19px;height:19px;margin-top:-9.5px;fill:none;stroke:var(--ink-2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.find .fin input,[data-glass="on"] .find .fin input{width:100%;min-width:0;height:100%;border:2px solid transparent;border-radius:14px;padding:0 12px 0 40px;background:transparent;color:var(--ink);font-size:16px;box-sizing:border-box}
+.find .fsel select,[data-glass="on"] .find .fsel select{-webkit-appearance:none;appearance:none;width:auto;height:100%;border:2px solid transparent;border-radius:14px;padding:0 14px 0 38px;background:transparent;color:var(--ink-2);font-size:15px;font-weight:700;box-sizing:border-box}
+.find .fin input:focus,.find .fsel select:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.find .fin:focus-within svg,.find .fsel.on svg{stroke:var(--accent)}
+.find .fsel.on select{color:var(--accent)}
+.find input::-webkit-search-cancel-button{-webkit-appearance:none}
 .list{margin-top:12px;overflow:hidden}
 .en{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;border:0;background:transparent;padding:14px 16px;border-top:1px solid var(--line);transition:background-color .15s}
 .en:first-child{border-top:0}
@@ -605,8 +613,6 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 .fact .fv b{display:inline;font-size:26px;margin-right:.3em}
 .act{margin-top:34px}
 .alerts{margin-top:16px}
-.fdet summary{font-size:16px}
-.fdet .find{padding:0 12px 12px}
 .mega{margin-top:30px}
 .mega summary{font-size:17px}
 .megab{padding:0 16px 22px}
@@ -916,15 +922,15 @@ body.obopen{overflow:hidden}
 
   <section class="blk">
     <div class="bh"><h2 id="listTitle">Einträge</h2><span class="meta" id="listMeta"></span></div>
-    <details class="more surface fdet"><summary>Suchen und filtern</summary>
-    <div class="find">
-      <input type="search" id="srch" placeholder="Suchen" aria-label="Tätigkeit oder Notiz suchen" autocomplete="off">
+    <div class="find surface">
+      <label class="fin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" id="srch" placeholder="" aria-label="Tätigkeit oder Notiz suchen" autocomplete="off"></label>
+      <label class="fsel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
       <select id="flt" aria-label="Art filtern">
-        <option value="alle">Alle Arten</option><option value="arbeit">Gearbeitet</option><option value="urlaub">Urlaub</option>
+        <option value="alle">Alle</option><option value="arbeit">Gearbeitet</option><option value="urlaub">Urlaub</option>
         <option value="krank">Krank</option><option value="feiertag">Feiertag</option><option value="frei">Betrieb zu</option><option value="schule">Schule</option>
-      </select>
+      </select></label>
     </div>
-    </details>
     <div class="list surface" id="list"></div>
   </section>
 </div>
@@ -2385,6 +2391,10 @@ pager.addEventListener('touchstart',function(){pgTouch=true;clearTimeout(pgT);lo
 pager.addEventListener('touchend',function(e){if(e.touches.length)return;pgTouch=false;lockLater();},{passive:true});
 pager.addEventListener('touchcancel',function(e){if(e.touches.length)return;pgTouch=false;lockLater();},{passive:true});
 pager.addEventListener('scroll',function(){pgLast=Date.now();},{passive:true});
+/* Tippt man in ein Feld (z. B. Suchen), schiebt der Browser die Seiten sonst seitlich weg: zurück auf den aktuellen Tab */
+function pgFix(){if(pgTouch||pgLk)return;var w=pager.clientWidth||1;if(Math.abs(pager.scrollLeft-tabIdx*w)>1)pager.scrollLeft=tabIdx*w;}
+pager.addEventListener('focusin',function(){pgFix();requestAnimationFrame(pgFix);setTimeout(pgFix,120);setTimeout(pgFix,450);});
+window.addEventListener('resize',function(){setTimeout(pgFix,60);});
 pager.addEventListener('scroll',function(){LG.moving();if(!raf)raf=requestAnimationFrame(onPager);},{passive:true});
 window.addEventListener('resize',function(){lockOff();pager.scrollLeft=tabIdx*pager.clientWidth;onPager();});
 
@@ -2843,7 +2853,7 @@ document.addEventListener('click',function(ev){
 });
 $('srch').addEventListener('input',rList);
 $('wpDlg').addEventListener('change',function(e){if(e.target.id==='wpChk')$('wpDel').disabled=!e.target.checked;});
-$('flt').addEventListener('change',rList);
+$('flt').addEventListener('change',function(){$('flt').parentNode.classList.toggle('on',$('flt').value!=='alle');rList();});
 $('tgt').addEventListener('change',renderTarget);
 $('fDate').addEventListener('change',onDate);
 $('fS').addEventListener('input',recalc);
@@ -2867,7 +2877,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.8';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.9';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
