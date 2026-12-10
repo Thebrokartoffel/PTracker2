@@ -200,7 +200,8 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 .plens.nolens{background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(3px) saturate(170%);backdrop-filter:blur(3px) saturate(170%)}
 [data-theme="dark"] .plens{background:rgba(255,255,255,.03);box-shadow:0 12px 26px -10px rgba(0,0,0,.7),inset 0 0 12px rgba(255,255,255,.1)}
 [data-theme="dark"] .plens.nolens{background:rgba(255,255,255,.1)}
-[data-gfx="stark"] .seg,[data-gfx="stark"] .gsl{touch-action:pan-y}
+[data-gfx="stark"] .seg,[data-gfx="stark"] .gsl,[data-gfx="stark"] #todayBtn,[data-gfx="stark"] .al,[data-gfx="stark"] #multiBtn,
+[data-gfx="stark"] details.more>summary,[data-gfx="stark"] .pres button,[data-gfx="stark"] .fbtns button,[data-gfx="stark"] .smenu,[data-gfx="stark"] .chipbtn{touch-action:pan-y}
 /* Schalter: der runde Knopf wird beim Drücken zur kleinen Lupe */
 [data-gfx="stark"] .sw2 i::after{transition:transform .35s var(--spring),background-color .2s,box-shadow .2s}
 [data-gfx="stark"] .sw2 input:active+i::after{transform:scale(1.45);background:rgba(255,255,255,.35);
@@ -2258,12 +2259,22 @@ LG.update();
    beim Loslassen wird der Knopf unter dem Finger gewählt. Kalender und Art des Tages: kurz halten, dann drüberfahren
    (sonst würde Wischen und Scrollen nicht mehr gehen). Nur Stufe Stark, nicht bei weniger Bewegung. */
 var PL=(function(){
-  var PRESS='#todayBtn,.pager .sbtn,.al,.ibtn,#multiBtn,.en,details.more>summary,.pres button,.fbtns button,.smenu';
+  /* Runde Knöpfe: Lupe ploppt kurz auf. Lange und eckige Knöpfe (Balken, Karten): Glastropfen folgt dem Finger,
+     nur zum Anschauen; Loslassen auf dem Knopf löst ihn aus, daneben nicht. Einträge in der Liste: erst kurz halten (Wischen bleibt). */
+  var PRESS='.pager .sbtn,.ibtn';
+  var DRAG='#todayBtn,.al,#multiBtn,.en,details.more>summary,.pres button,.fbtns button,.smenu,.chipbtn',DHOLD='.en';
   var SLIDE='#calGr,.types,.seg,.gsl',HOLD='#calGr,.types';
   var ln=null,c=null,raf=0,sup=0,ht=0,P={x:0,y:0,w:0,h:0},T={x:0,y:0,w:0,h:0,r:12},fk='',hideT=0;
   function act(){return !!(S.settings.glass&&S.settings.glassFx==='stark'&&!RM);}
   function mk(){if(ln)return;ln=document.createElement('span');ln.className='plens';ln.setAttribute('aria-hidden','true');document.body.appendChild(ln);}
   function rad(el,h){var r=parseFloat(getComputedStyle(el).borderTopLeftRadius)||12;return Math.min(h/2,r);}
+  /* Tropfen auf einem Balken: so hoch wie der Knopf, etwas breiter als hoch, folgt dem Finger und bleibt auf dem Knopf */
+  function aimDrop(el){var b=el.getBoundingClientRect(),hor=b.width>=b.height,s1=(hor?b.height:b.width)+10,s2=Math.min((hor?b.width:b.height)+10,s1*1.5),
+      lo,hi,p;
+    if(hor){lo=b.left-5+s2/2;hi=b.right+5-s2/2;p=Math.max(lo,Math.min(hi,c.x));T.x=p-s2/2;T.y=b.top-5;T.w=s2;T.h=s1;}
+    else{lo=b.top-5+s2/2;hi=b.bottom+5-s2/2;p=Math.max(lo,Math.min(hi,c.y));T.y=p-s2/2;T.x=b.left-5;T.w=s1;T.h=s2;}
+    T.r=Math.min(T.w,T.h)/2;}
+  function inEl(el,x,y){var b=el.getBoundingClientRect();return x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom;}
   function aim(el,pad){var b=el.getBoundingClientRect(),w=b.width+2*pad,h=b.height+2*pad,dx=0,dy=0;
     if(c&&c.mode==='press'){dx=Math.max(-8,Math.min(8,(c.x-(b.left+b.width/2))*.1));dy=Math.max(-5,Math.min(5,(c.y-(b.top+b.height/2))*.1));}
     T.x=b.left-pad+dx;T.y=b.top-pad+dy;T.w=w;T.h=h;T.r=Math.min(h/2,rad(el,b.height)+pad);}
@@ -2290,18 +2301,28 @@ var PL=(function(){
       show(it,box.id==='calGr'?3:4);
       if(hold){clearTimeout(ht);ht=setTimeout(function(){if(c&&c.hold){c.locked=true;vib(8);aim(c.item,6);go();}},230);}
       return;}
+    el=e.target.closest(DRAG);
+    if(el&&!el.disabled){var dh=el.matches(DHOLD)&&e.pointerType!=='mouse';
+      c={mode:'drag',item:el,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,hold:dh,locked:!dh,moved:false};
+      mk();clearTimeout(hideT);aimDrop(el);if(!ln.classList.contains('on'))first();ln.classList.add('on');go();
+      if(dh){clearTimeout(ht);ht=setTimeout(function(){if(c&&c.hold){c.locked=true;vib(8);}},230);}
+      return;}
     el=e.target.closest(PRESS);if(!el||el.disabled)return;
     c={mode:'press',item:el,x:e.clientX,y:e.clientY,pid:e.pointerId};show(el,5);
   },true);
   document.addEventListener('pointermove',function(e){if(!c||e.pointerId!==c.pid)return;c.x=e.clientX;c.y=e.clientY;
     if(c.mode==='press'){aim(c.item,5);go();return;}
+    if(c.mode==='drag'){if(!c.locked){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>10)hide();return;}
+      if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>6)c.moved=true;aimDrop(c.item);go();return;}
     if(!c.locked){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>10)hide();return;}
     if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>6)c.moved=true;
     var it=itemAt(c.x,c.y);if(it&&it!==c.item){c.item=it;c.moved=true;vib(5);}
     aim(c.item,c.hold?6:4);go();},true);
   /* Kalender und Art des Tages: nach dem Halten soll der Finger die Lupe schieben, nicht die Seite */
-  document.addEventListener('touchmove',function(e){if(c&&c.mode==='slide'&&c.hold&&c.locked)e.preventDefault();},{passive:false});
+  document.addEventListener('touchmove',function(e){if(c&&c.mode!=='press'&&c.hold&&c.locked)e.preventDefault();},{passive:false});
   function end(e,cancel){if(!c||e.pointerId!==c.pid)return;clearTimeout(ht);
+    if(c.mode==='drag'){var de=c.item,hit=!cancel&&c.moved&&inEl(de,e.clientX,e.clientY);if(hit)sup=Date.now()+450;
+      aim(de,0);c=null;ln.classList.remove('on');go();if(hit)de.click();return;}
     if(!cancel&&c.mode==='slide'&&c.moved&&!c.gsl){var it=itemAt(e.clientX,e.clientY)||c.item;sup=Date.now()+450;hide();it.click();return;}
     hide();}
   document.addEventListener('pointerup',function(e){end(e,false);},true);
@@ -2803,7 +2824,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.4';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.5';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
