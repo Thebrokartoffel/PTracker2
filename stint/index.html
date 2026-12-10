@@ -117,11 +117,15 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 /* ===== Liquid Glass stark (seit 1.0.1) =====
    Nur bei Stufe "Stark" (html data-gfx="stark"). Klare Karten, Lichtkante, Plus rund.
    Lichtbrechung und Glastropfen in der Leiste macht das Skript (LG). lgref = Browser kann Lichtbrechung (Chrome). */
-:root{--rimA:rgba(255,255,255,1);--rimB:rgba(255,255,255,.6);--rimC:rgba(255,255,255,.28);--clear:rgba(255,255,255,.10)}
-[data-theme="dark"]{--rimA:rgba(255,255,255,.6);--rimB:rgba(255,255,255,.22);--rimC:rgba(255,255,255,.07);--clear:rgba(20,22,34,.18)}
-[data-gfx="stark"] .tabbar::after,[data-gfx="stark"] .pager .pbtn::after,[data-gfx="stark"] .pager .sbtn::after,.tdrop.up::after,[data-gfx="stark"] .gsl .gth::after{
+:root{--rimA:rgba(255,255,255,1);--rimB:rgba(255,255,255,.6);--rimC:rgba(255,255,255,.28);--rimP:rgba(255,175,225,.6);--rimS:rgba(150,205,255,.65);--clear:rgba(255,255,255,.10);
+  --gcb:linear-gradient(170deg,rgba(255,255,255,.62),rgba(255,255,255,.2));
+  --gcs:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 1px 0 #fff,inset 0 -7px 10px -8px rgba(80,90,210,.28),0 6px 14px -10px rgba(20,20,70,.35)}
+[data-theme="dark"]{--rimA:rgba(255,255,255,.6);--rimB:rgba(255,255,255,.22);--rimC:rgba(255,255,255,.07);--rimP:rgba(255,150,215,.28);--rimS:rgba(130,185,255,.32);--clear:rgba(20,22,34,.18);
+  --gcb:linear-gradient(170deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+  --gcs:inset 0 0 0 1px rgba(255,255,255,.11),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -7px 10px -8px rgba(140,150,255,.22),0 6px 14px -10px rgba(0,0,0,.6)}
+[data-gfx="stark"] .tabbar::after,[data-gfx="stark"] .pager .pbtn::after,[data-gfx="stark"] .pager .sbtn::after,.tdrop.up::after,[data-gfx="stark"] .gsl .gth::after,[data-gfx="stark"] .surface::before{
   content:'';position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;
-  background:conic-gradient(from 315deg,var(--rimA),var(--rimB) 10%,var(--rimC) 24%,var(--rimC) 38%,var(--rimB) 50%,var(--rimC) 62%,var(--rimC) 80%,var(--rimB) 90%,var(--rimA));
+  background:conic-gradient(from 315deg,var(--rimA),var(--rimB) 10%,var(--rimP) 20%,var(--rimC) 30%,var(--rimC) 40%,var(--rimB) 50%,var(--rimS) 60%,var(--rimC) 70%,var(--rimC) 82%,var(--rimB) 90%,var(--rimA));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 [data-gfx="stark"] .tabbar{border-color:transparent;box-shadow:inset 0 0 10px rgba(255,255,255,.3),0 14px 30px -14px rgba(20,20,70,.3)}
 [data-theme="dark"][data-gfx="stark"] .tabbar{box-shadow:inset 0 0 10px rgba(255,255,255,.06),0 14px 30px -14px rgba(0,0,0,.7)}
@@ -132,10 +136,27 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 .tdrop.up{background:rgba(255,255,255,.03);box-shadow:0 12px 26px -8px rgba(10,10,40,.32),inset 0 0 12px rgba(255,255,255,.35)}
 .tdrop.up.nolens{background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(4px) saturate(180%);backdrop-filter:blur(4px) saturate(180%)}
 [data-theme="dark"] .tdrop.up.nolens{background:rgba(255,255,255,.10)}
-[data-gfx="stark"] .pager .surface{background:linear-gradient(165deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 55%),var(--clear);border-color:transparent;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 0 14px rgba(255,255,255,.28),0 12px 26px -16px rgba(30,30,90,.35)}
-[data-theme="dark"][data-gfx="stark"] .pager .surface{background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,0) 55%),rgba(26,28,40,.55);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 14px rgba(255,255,255,.05),0 12px 26px -16px rgba(0,0,0,.6)}
+/* Karten: klares Glas mit dicker Kante (hell oben links, Licht bricht unten rechts bläulich), Regenbogen-Lichtkante */
+[data-gfx="stark"] .surface{position:relative;border-color:transparent;
+  background:linear-gradient(165deg,rgba(255,255,255,.44),rgba(255,255,255,.08) 52%,rgba(255,255,255,.18)),var(--clear);
+  box-shadow:inset 2px 3px 8px -3px rgba(255,255,255,.95),inset -3px -5px 12px -6px rgba(90,100,225,.24),inset 0 0 18px rgba(255,255,255,.22),0 14px 28px -18px rgba(30,30,90,.4)}
+[data-theme="dark"][data-gfx="stark"] .surface{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,0) 55%,rgba(255,255,255,.03)),rgba(26,28,40,.55);
+  box-shadow:inset 2px 3px 8px -3px rgba(255,255,255,.16),inset -3px -5px 12px -6px rgba(140,150,255,.2),inset 0 0 18px rgba(255,255,255,.04),0 14px 28px -18px rgba(0,0,0,.65)}
+[data-gfx="stark"] .surface::before{z-index:2}
+/* Knöpfe und Auswahlfelder: kleine Glasstücke */
+[data-gfx="stark"] .chipbtn:not(.on),[data-gfx="stark"] .types button:not(.on),[data-gfx="stark"] .pres button:not(.on),[data-gfx="stark"] .wdp button:not(.on),
+[data-gfx="stark"] .hb,[data-gfx="stark"] .rowf input,[data-gfx="stark"] .rowf select,[data-gfx="stark"] .tgt input,[data-gfx="stark"] .ibtn{
+  background:var(--gcb);border-color:transparent;box-shadow:var(--gcs);-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-gfx="stark"] .ibtn{border-radius:50%}
+[data-gfx="stark"] .seg,[data-gfx="stark"] .gsl{background:rgba(120,125,170,.10);box-shadow:inset 0 1px 3px rgba(20,20,60,.10),inset 0 0 0 1px rgba(255,255,255,.55)}
+[data-theme="dark"][data-gfx="stark"] .seg,[data-theme="dark"][data-gfx="stark"] .gsl{background:rgba(0,0,0,.22);box-shadow:inset 0 1px 3px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.06)}
+[data-gfx="stark"] .seg button.on,[data-gfx="stark"] .gsl .gth{background:var(--gcb);box-shadow:var(--gcs)}
+/* Fenster von unten: klarer, stärker weichgezeichnet, helle Kante oben */
+[data-gfx="stark"] .sheet{background:rgba(255,255,255,.58);border-color:transparent;
+  -webkit-backdrop-filter:blur(30px) saturate(210%) brightness(1.04);backdrop-filter:blur(30px) saturate(210%) brightness(1.04);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,175,225,.5),inset -1px 0 0 rgba(150,205,255,.55),inset 0 0 26px rgba(255,255,255,.3),0 -10px 40px rgba(0,0,0,.18)}
+[data-theme="dark"][data-gfx="stark"] .sheet{background:rgba(22,24,36,.72);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),inset 1px 0 0 rgba(255,150,215,.18),inset -1px 0 0 rgba(130,185,255,.2),inset 0 0 26px rgba(255,255,255,.04),0 -10px 40px rgba(0,0,0,.4)}
 [data-gfx="stark"] .pager .pbtn{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 24px -12px rgba(51,64,196,.55);transition:transform .5s var(--spring),background-color .3s ease,color .3s ease}
 [data-gfx="stark"] .pager .pbtn.done{box-shadow:none}
 [data-gfx="stark"] .pager .pbtn:active{transform:scale(1.04);transition-duration:.15s}
@@ -378,6 +399,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
   width:min(420px,calc(100% - 32px));height:66px;padding:6px;border-radius:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   background:var(--surface);box-shadow:0 8px 28px rgba(16,18,40,.12),0 0 0 1px var(--line)}
 [data-theme="dark"] .tabbar{box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+.tabbar{touch-action:none;user-select:none;-webkit-user-select:none}
 .tind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 3);border-radius:18px;background:var(--accent-soft);will-change:transform}
 .tabbar button{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   font-size:13px;font-weight:650;color:var(--ink-3);transition:color .2s}
@@ -868,7 +890,6 @@ body.obopen{overflow:hidden}
   </header>
 
   <section class="blk" style="margin-top:10px">
-    <div class="bh"><h2 id="cmpT">Wann bist du fertig?</h2></div>
     <div class="cmp surface" id="cmp"></div>
     <p class="muted" id="pjNote" hidden></p>
   </section>
@@ -1065,14 +1086,14 @@ body.obopen{overflow:hidden}
 /* ================================================================
    Datenformat unverändert zu v3 (Schlüssel diller-praktikum-v2):
    { entries:[{id,date,type,start,end,real,off,taetigkeit,note}], settings:{…} }
-   Neu in settings (optional): glass, glassFx, end, goalAuto, label, company, state. Ein Zähler: real = off.
+   Neu in settings (optional): glass, glassFx, gfxPick, end, goalAuto, label, company, state. Ein Zähler: real = off.
    ================================================================ */
 var KEY='stint-v1';
 /* Daten der alten App werden nicht mehr automatisch übernommen: Stint startet leer mit der Einrichtung. Alte Backups lassen sich weiter laden. */
 var DEF={start:today(),end:'',goal:800,goalAuto:true,vacationTotal:0,workdays:[1,2,3,4,5],
   defStart:'08:00',defEnd:'16:00',defOff:8,pauseMin:0,pause:'nein',lastBackup:null,
   label:'Praktikum',company:'',state:'',
-  realMode:'fix',realFix:7,theme:'light',glass:true,glassFx:'normal',variant:'stinto',zoom:'alles',sound:true,vibrate:true,onboarded:false,installSeen:false,device:''};
+  realMode:'fix',realFix:7,theme:'light',glass:true,glassFx:'stark',variant:'stinto',zoom:'alles',sound:true,vibrate:true,onboarded:false,installSeen:false,device:''};
 var ZOOMS=['alles','jahr','monat'];
 var VARS=['stinto','nilo','orbi'],VNAME={stinto:'Balken',nilo:'Karten',orbi:'Kreise'};
 var PAUSES=['nein','erw','jung'];
@@ -1234,7 +1255,9 @@ function cleanSettings(x){
   if(s.realMode!=='avg')s.realMode='fix';
   if(['light','dark','auto'].indexOf(s.theme)<0)s.theme='light'; /* alter Modus "paper" -> hell */
   s.glass=!(has&&x.glass===false); /* Liquid Glass: an oder aus, Standard an */
-  s.glassFx=(has&&x.glassFx==='stark')?'stark':'normal'; /* Stufe bei an: normal oder stark (seit 1.0.1) */
+  /* Stufe bei an: stark (Standard seit 1.0.3) oder normal. Normal bleibt nur, wenn es jemand ab 1.0.3 selbst gewählt hat (gfxPick). */
+  s.gfxPick=!!(has&&x.gfxPick===true);
+  s.glassFx=(s.gfxPick&&x.glassFx==='normal')?'normal':'stark';
   /* Stich und Bricks gibt es nicht mehr: Stich wird Balken, Bricks wird Kreise */
   if(s.variant==='stich')s.variant='stinto';else if(s.variant==='bricks')s.variant='orbi';
   if(VARS.indexOf(s.variant)<0)s.variant='stinto';
@@ -1553,7 +1576,6 @@ function rStats(t,P){
   var oR=offRate(),rr=realRate(),av=avgReal();
   function d(p,r){return p.date?fS(p.date):(r<=0?'geschafft':'—');}
   var E=S.settings.end,F=P.fin;
-  $('cmpT').textContent=E?'Schaffst du es bis zum Ende?':'Wann bist du fertig?';
   function row(l,v,c,first){return '<span class="cl"'+(first?' style="border-top:0;margin-top:0;padding-top:6px"':'')+'>'+l+'</span><span class="v'+(c?' '+c:'')+'">'+v+'</span>';}
   var ch=row('Noch offen',(P.rO<=0?'0 h':hh(P.rO))+(P.rO>0?' · '+P.a1.days+' Arbeitstage':''),'',true)
     +row('Fertig am (ohne Urlaub)',d(P.a1,P.rO));
@@ -2078,7 +2100,7 @@ function initDrag(){
 
 /* ---------- Regler Liquid Glass: 0 aus, 1 normal, 2 stark ---------- */
 function glassLv(){var s=S.settings;return !s.glass?0:(s.glassFx==='stark'?2:1);}
-function setGlass(lv){var s=S.settings;s.glass=lv>0;s.glassFx=lv===2?'stark':'normal';save();applyTheme();rGlass();}
+function setGlass(lv){var s=S.settings;s.glass=lv>0;s.glassFx=lv===2?'stark':'normal';s.gfxPick=true;save();applyTheme();rGlass();}
 function rGlass(){var sl=$('glassSl');if(!sl||!sl.querySelectorAll)return;var lv=glassLv(),b=sl.querySelectorAll('button');
   for(var i=0;i<b.length;i++){b[i].classList.toggle('on',i===lv);b[i].setAttribute('aria-checked',i===lv?'true':'false');}
   var th=$('glassTh');if(th&&th.style)th.style.transform='translateX('+(lv*100)+'%)';}
@@ -2136,7 +2158,7 @@ var LG=(function(){
     window.addEventListener('resize',function(){if(on){geo();st.x=st.tx=tabIdx*g.w;render();}});}
   function geo(){var b=tb.querySelector('button').getBoundingClientRect();if(b.width)g={x:b.left,y:b.top,w:b.width,h:b.height};
     var r=tb.getBoundingClientRect(),w=Math.round(r.width);
-    if(REF&&w&&w!==W){W=w;filt('lgTab',w,Math.round(r.height),24,16,0,9,2.1);filt('lgDrop',Math.round(g.w+26),Math.round(g.h+24),Math.round((g.h+24)/2),20,.14,.2,1.25);}}
+    if(on&&REF&&w&&w!==W){W=w;filt('lgTab',w,Math.round(r.height),24,16,0,9,2.1);filt('lgDrop',Math.round(g.w+26),Math.round(g.h+24),Math.round((g.h+24)/2),20,.14,.2,1.25);}}
   function wake(){if(RM){st.x=st.tx;st.l=st.lt=0;render();return;}if(!st.run){st.run=true;last=0;requestAnimationFrame(tick);}}
   function tick(ts){var dt=Math.min(.033,last?(ts-last)/1000:.016);last=ts;
     var a=520*(st.tx-st.x)-34*st.v;st.v+=a*dt;st.x+=st.v*dt;
@@ -2152,10 +2174,18 @@ var LG=(function(){
     var u=L>.3;if(u!==drop.classList.contains('up')){drop.classList.toggle('up',u);drop.classList.toggle('nolens',u&&!REF);bf(drop,u&&REF?'url(#lgDrop)':'');}}
   function lx(cx){return Math.max(0,Math.min(2*g.w,cx-g.x-g.w/2));}
   function mark(i){var b=tb.querySelectorAll('button');for(var j=0;j<b.length;j++){var o=j===i;b[j].classList.toggle('on',o);b[j].setAttribute('aria-selected',o?'true':'false');}}
-  function down(e){if(!on||RM)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();try{tb.setPointerCapture(e.pointerId);}catch(_){}
-    geo();st.drag=true;st.lt=1;goal=null;clearTimeout(gt);st.tx=lx(e.clientX);mark(Math.round(st.tx/g.w));wake();}
-  function move(e){if(!st.drag)return;var nt=lx(e.clientX),i=Math.round(nt/g.w);if(i!==Math.round(st.tx/g.w))vib(5);st.tx=nt;mark(i);wake();}
-  function up(){if(!st.drag)return;st.drag=false;var i=Math.round(st.tx/g.w);st.tx=i*g.w;mark(i);
+  /* Ohne starkes Glas (oder bei weniger Bewegung) folgt die normale Markierung dem Finger */
+  var sd=false,tt=0;
+  function tindAt(x,snap){var t=$('tind');if(!t)return;clearTimeout(tt);t.style.transition=snap&&!RM?'transform .38s var(--spring)':'none';
+    t.style.transform='translateX('+x+'px)';if(snap)tt=setTimeout(function(){t.style.transition='';},420);}
+  function down(e){if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();try{tb.setPointerCapture(e.pointerId);}catch(_){}
+    geo();goal=null;clearTimeout(gt);st.tx=lx(e.clientX);mark(Math.round(st.tx/g.w));
+    if(on&&!RM){st.drag=true;st.lt=1;wake();}else{sd=true;tindAt(st.tx,false);}}
+  function move(e){if(!st.drag&&!sd)return;var nt=lx(e.clientX),i=Math.round(nt/g.w);if(i!==Math.round(st.tx/g.w))vib(5);st.tx=nt;mark(i);
+    if(sd)tindAt(nt,false);else wake();}
+  function up(){if(!st.drag&&!sd)return;var i=Math.round(st.tx/g.w);st.tx=i*g.w;mark(i);
+    if(sd){sd=false;tindAt(st.tx,true);goTab(i);return;}
+    st.drag=false;
     goal=Math.abs(pager.scrollLeft-i*pager.clientWidth)<2?null:i;goTab(i);clearTimeout(gt);gt=setTimeout(function(){goal=null;wake();},900);wake();}
   return{
     update:function(){try{init();on=!!(S.settings.glass&&S.settings.glassFx==='stark');
@@ -2661,7 +2691,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.1';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.3';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
