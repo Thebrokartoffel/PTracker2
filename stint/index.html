@@ -766,6 +766,7 @@ body.obopen{overflow:hidden}
 #ob .obok-s{width:72px;height:72px;margin:6px auto 12px}#ob .obok-s svg{width:38px;height:38px}
 #ob .obhow{list-style:none;padding:0;margin:8px 0 12px}
 #ob .obhow li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #ECE9E2}
+#ob .obhow li>i{font-style:normal;flex:1;min-width:0;line-height:1.4}
 #ob .obhow li>span{flex:none;width:28px;height:28px;border-radius:50%;background:#EEF0FF;color:#4F46E5;font-weight:700;display:grid;place-items:center;font-size:14px}
 #ob .obshr{width:20px;height:20px;fill:none;stroke:#007AFF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-left:4px}
 
@@ -2768,16 +2769,25 @@ var SHARE='<svg class="obshr" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"
 function obIos(st){
   var d=$('obIos');
   if(!d){d=document.createElement('div');d.id='obIos';d.className='obios';$('ob').appendChild(d);}
-  var h;
-  if(!st||st==='ask')h='<div class="obq" style="font-size:24px">Wichtig fürs iPhone</div>'
+  var h,an=OB.dev==='android',nx=an?'iosok':'ios:vib';
+  /* Android: gleiche Frage, eigene Anleitung für Chrome, ohne den Vibrations-Hinweis */
+  if(an&&(!st||st==='ask'))h='<div class="obq" style="font-size:24px">Wichtig für Android</div>'
+    +'<p><b>Liegt Stint schon auf deinem Startbildschirm?</b></p><p class="obiosm">Also als eigenes App-Symbol zwischen deinen anderen Apps, nicht nur als Seite in Chrome.</p>'
+    +'<div class="obyn"><button class="obno" data-ob="ios:how">Nein</button><button class="obgo" data-ob="ios:yes">Ja</button></div>';
+  else if(an&&st==='how')h='<div class="obq" style="font-size:24px">So geht’s</div>'
+    +'<ol class="obhow"><li><span>1</span><i>Öffne Stint in <b>Chrome</b></i></li><li><span>2</span><i>Tipp oben rechts auf die <b>drei Punkte ⋮</b></i></li>'
+    +'<li><span>3</span><i>Wähl <b>„Zum Startbildschirm hinzufügen“</b> oder <b>„App installieren“</b></i></li><li><span>4</span><i>Tipp auf <b>Installieren</b></i></li></ol>'
+    +'<p class="obiosm">Dann öffnet sich Stint wie eine richtige App und deine Daten bleiben sicher.</p>'
+    +'<button class="obgo" data-ob="iosok">Fertig</button>';
+  else if(!st||st==='ask')h='<div class="obq" style="font-size:24px">Wichtig fürs iPhone</div>'
     +'<p><b>Liegt Stint schon auf deinem Home-Bildschirm?</b></p><p class="obiosm">Also als eigenes App-Symbol zwischen deinen anderen Apps, nicht nur als Seite in Safari.</p>'
     +'<div class="obyn"><button class="obno" data-ob="ios:how">Nein</button><button class="obgo" data-ob="ios:yes">Ja</button></div>';
   else if(st==='yes')h='<div class="obok obok-s"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'
     +'<div class="obq" style="font-size:24px;text-align:center">Super!</div><p style="text-align:center">Dann sind deine Daten sicher.</p>'
-    +'<button class="obgo" data-ob="ios:vib">Weiter</button>';
+    +'<button class="obgo" data-ob="'+nx+'">Weiter</button>';
   else if(st==='how')h='<div class="obq" style="font-size:24px">So geht’s</div>'
-    +'<ol class="obhow"><li><span>1</span>Öffne Stint in <b>Safari</b></li><li><span>2</span>Tipp unten auf <b>Teilen</b> '+SHARE+'</li>'
-    +'<li><span>3</span>Wähl <b>„Zum Home-Bildschirm“</b></li><li><span>4</span>Tipp auf <b>Hinzufügen</b></li></ol>'
+    +'<ol class="obhow"><li><span>1</span><i>Öffne Stint in <b>Safari</b></i></li><li><span>2</span><i>Tipp unten auf <b>Teilen</b> '+SHARE+'</i></li>'
+    +'<li><span>3</span><i>Wähl <b>„Zum Home-Bildschirm“</b></i></li><li><span>4</span><i>Tipp auf <b>Hinzufügen</b></i></li></ol>'
     +'<p class="obiosm">Sonst kann Safari deine Daten löschen, wenn du Stint ein paar Wochen nicht öffnest.</p>'
     +'<button class="obgo" data-ob="ios:vib">Fertig</button>';
   else h='<div class="obq" style="font-size:24px">Noch kurz</div><p>Vibration gibt es am iPhone leider nicht.</p>'
@@ -2809,7 +2819,7 @@ $('ob').addEventListener('click',function(e){
   if(k==='land'){OB.land=v;var l=document.querySelectorAll('[data-ob^="land:"]');for(var j=0;j<l.length;j++)l[j].classList.toggle('on',l[j]===b);obAdv();return;}
   if(k==='back'){obGo(Math.max(1,obStep-1));return;}
   if(k==='dev'){OB.dev=v;var dv=document.querySelectorAll('.obdev');for(var q2=0;q2<dv.length;q2++)dv[q2].classList.toggle('on',dv[q2]===b);
-    if(v==='iphone'){OB.vib=false;obIos();}else{OB.vib=true;obAdv();}return;}
+    if(v==='iphone')OB.vib=false;else OB.vib=true;setTimeout(function(){obIos();},260);return;}
   if(k==='ios'){obIos(v);return;}
   if(k==='iosok'){var ip=$('obIos');if(ip)ip.remove();obGo(3);return;}
   if(k==='sug'){var g=obSug();if(g){OB.von=g.start<today()?today():g.start;OB.bis=g.end;$('obVon').value=OB.von;$('obBis').value=OB.bis;b.classList.add('on');}return;}
@@ -2918,7 +2928,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.12';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.13';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
