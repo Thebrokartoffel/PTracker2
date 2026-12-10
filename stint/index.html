@@ -114,6 +114,48 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 [data-glass="on"] .rowf input,[data-glass="on"] .rowf select,[data-glass="on"] .tgt input{background:var(--gfill)}
 [data-glass="on"] .types button:not(.on),[data-glass="on"] .pres button:not(.on),[data-glass="on"] .hb{background:var(--gfill);border:1px solid var(--glass-brd)}
 
+/* ===== Liquid Glass stark (seit 1.0.1) =====
+   Nur bei Stufe "Stark" (html data-gfx="stark"). Klare Karten, Lichtkante, Plus rund.
+   Lichtbrechung und Glastropfen in der Leiste macht das Skript (LG). lgref = Browser kann Lichtbrechung (Chrome). */
+:root{--rimA:rgba(255,255,255,1);--rimB:rgba(255,255,255,.6);--rimC:rgba(255,255,255,.28);--clear:rgba(255,255,255,.10)}
+[data-theme="dark"]{--rimA:rgba(255,255,255,.6);--rimB:rgba(255,255,255,.22);--rimC:rgba(255,255,255,.07);--clear:rgba(20,22,34,.18)}
+[data-gfx="stark"] .tabbar::after,[data-gfx="stark"] .pager .pbtn::after,[data-gfx="stark"] .pager .sbtn::after,.tdrop.up::after,[data-gfx="stark"] .gsl .gth::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;
+  background:conic-gradient(from 315deg,var(--rimA),var(--rimB) 10%,var(--rimC) 24%,var(--rimC) 38%,var(--rimB) 50%,var(--rimC) 62%,var(--rimC) 80%,var(--rimB) 90%,var(--rimA));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+[data-gfx="stark"] .tabbar{border-color:transparent;box-shadow:inset 0 0 10px rgba(255,255,255,.3),0 14px 30px -14px rgba(20,20,70,.3)}
+[data-theme="dark"][data-gfx="stark"] .tabbar{box-shadow:inset 0 0 10px rgba(255,255,255,.06),0 14px 30px -14px rgba(0,0,0,.7)}
+[data-gfx="stark"] .tind{opacity:0}
+.tdrop{display:none;position:fixed;left:0;top:0;z-index:50;pointer-events:none;border-radius:18px;background:var(--accent-soft);will-change:transform}
+[data-gfx="stark"] .tdrop{display:block}
+[data-theme="light"] .tdrop:not(.up){mix-blend-mode:multiply}
+.tdrop.up{background:rgba(255,255,255,.03);box-shadow:0 12px 26px -8px rgba(10,10,40,.32),inset 0 0 12px rgba(255,255,255,.35)}
+.tdrop.up.nolens{background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(4px) saturate(180%);backdrop-filter:blur(4px) saturate(180%)}
+[data-theme="dark"] .tdrop.up.nolens{background:rgba(255,255,255,.10)}
+[data-gfx="stark"] .pager .surface{background:linear-gradient(165deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 55%),var(--clear);border-color:transparent;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 0 14px rgba(255,255,255,.28),0 12px 26px -16px rgba(30,30,90,.35)}
+[data-theme="dark"][data-gfx="stark"] .pager .surface{background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,0) 55%),rgba(26,28,40,.55);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 14px rgba(255,255,255,.05),0 12px 26px -16px rgba(0,0,0,.6)}
+[data-gfx="stark"] .pager .pbtn{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 24px -12px rgba(51,64,196,.55);transition:transform .5s var(--spring),background-color .3s ease,color .3s ease}
+[data-gfx="stark"] .pager .pbtn.done{box-shadow:none}
+[data-gfx="stark"] .pager .pbtn:active{transform:scale(1.04);transition-duration:.15s}
+[data-gfx="stark"] .pager .sbtn{position:relative;width:60px;height:60px;flex:0 0 60px;min-height:60px;align-self:center;border-radius:50%;border-color:transparent;
+  box-shadow:inset 0 0 10px rgba(255,255,255,.35),0 10px 22px -10px rgba(20,20,70,.4);transition:transform .45s var(--spring)}
+[data-gfx="stark"].lgref .pager .sbtn{background:var(--clear)}
+[data-gfx="stark"] .pager .sbtn:active{transform:scale(1.1);transition-duration:.15s}
+/* Beim Wischen zwischen den Seiten kurz ohne Lichtbrechung (Chrome auf Android, grauer Schleier) */
+.pgmv .pager .sbtn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* Regler Liquid Glass: Aus, Normal, Stark (tippen oder Griff schieben) */
+.gsl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;margin-top:10px;border-radius:16px;background:var(--fill);
+  touch-action:pan-y;user-select:none;-webkit-user-select:none}
+[data-glass="on"] .gsl{background:var(--gfill)}
+.gsl button{position:relative;z-index:1;border:0;background:none;min-height:44px;padding:6px 8px;font-size:15px;font-weight:600;color:var(--ink-2);transition:color .2s}
+.gsl button.on{color:var(--ink)}
+.gsl .gth{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:12px;background:var(--surface);
+  box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px -4px rgba(20,20,60,.18);transition:transform .45s var(--spring)}
+.gsl.drag .gth{transition:none}
+
 /* ===== HERO ===== */
 .hero{margin-top:18px}
 .big{display:flex;align-items:flex-start;font-weight:700;font-size:clamp(92px,31vw,132px);line-height:.84;letter-spacing:-.035em;margin:0}
@@ -482,7 +524,7 @@ details.more[open] .kv{animation:fadeup .3s var(--ease) both}
 #pr{display:none}
 @media print{
   html,body{height:auto;overflow:visible;background:#fff;color:#000}
-  .pager,.tabbar,.sw,.toast,.selbar,.bgfx{display:none!important}
+  .pager,.tabbar,.tdrop,.sw,.toast,.selbar,.bgfx{display:none!important}
   #pr{display:block!important;padding:12px}
   table{width:100%;border-collapse:collapse;font-size:10px}
   th,td{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}
@@ -955,8 +997,8 @@ body.obopen{overflow:hidden}
           <button data-th="light" role="radio">Hell</button><button data-th="dark" role="radio">Dunkel</button><button data-th="auto" role="radio">System</button></div></div>
         <div class="rowf col"><span>Grafik auf der Startseite</span><div class="seg" id="varSeg" role="radiogroup" aria-label="Grafik auf der Startseite">
           <button data-var="stinto" role="radio">Balken</button><button data-var="nilo" role="radio">Karten</button><button data-var="orbi" role="radio">Kreise</button></div></div>
-        <div class="rowf"><span>Liquid Glass</span>
-          <span class="sw2"><input type="checkbox" id="sGlass" aria-label="Liquid Glass"><i></i></span></div>
+        <div class="rowf col"><span>Liquid Glass</span><div class="gsl" id="glassSl" role="radiogroup" aria-label="Liquid Glass">
+          <i class="gth" id="glassTh" aria-hidden="true"></i><button data-gl="0" role="radio">Aus</button><button data-gl="1" role="radio">Normal</button><button data-gl="2" role="radio">Stark</button></div></div>
         <div class="rowf"><span>Ton beim Abhaken</span>
           <span class="sw2"><input type="checkbox" id="sSound" aria-label="Ton beim Abhaken"><i></i></span></div>
         <div class="rowf" id="sVibRow"><span>Vibration</span>
@@ -1023,14 +1065,14 @@ body.obopen{overflow:hidden}
 /* ================================================================
    Datenformat unverändert zu v3 (Schlüssel diller-praktikum-v2):
    { entries:[{id,date,type,start,end,real,off,taetigkeit,note}], settings:{…} }
-   Neu in settings (optional): glass, end, goalAuto, label, company, state. Ein Zähler: real = off.
+   Neu in settings (optional): glass, glassFx, end, goalAuto, label, company, state. Ein Zähler: real = off.
    ================================================================ */
 var KEY='stint-v1';
 /* Daten der alten App werden nicht mehr automatisch übernommen: Stint startet leer mit der Einrichtung. Alte Backups lassen sich weiter laden. */
 var DEF={start:today(),end:'',goal:800,goalAuto:true,vacationTotal:0,workdays:[1,2,3,4,5],
   defStart:'08:00',defEnd:'16:00',defOff:8,pauseMin:0,pause:'nein',lastBackup:null,
   label:'Praktikum',company:'',state:'',
-  realMode:'fix',realFix:7,theme:'light',glass:true,variant:'stinto',zoom:'alles',sound:true,vibrate:true,onboarded:false,installSeen:false,device:''};
+  realMode:'fix',realFix:7,theme:'light',glass:true,glassFx:'normal',variant:'stinto',zoom:'alles',sound:true,vibrate:true,onboarded:false,installSeen:false,device:''};
 var ZOOMS=['alles','jahr','monat'];
 var VARS=['stinto','nilo','orbi'],VNAME={stinto:'Balken',nilo:'Karten',orbi:'Kreise'};
 var PAUSES=['nein','erw','jung'];
@@ -1191,7 +1233,8 @@ function cleanSettings(x){
   if(!RX_T.test(String(s.defEnd)))s.defEnd=DEF.defEnd;
   if(s.realMode!=='avg')s.realMode='fix';
   if(['light','dark','auto'].indexOf(s.theme)<0)s.theme='light'; /* alter Modus "paper" -> hell */
-  s.glass=!(has&&x.glass===false); /* Liquid Glass: Schalter in den Einstellungen, Standard an */
+  s.glass=!(has&&x.glass===false); /* Liquid Glass: an oder aus, Standard an */
+  s.glassFx=(has&&x.glassFx==='stark')?'stark':'normal'; /* Stufe bei an: normal oder stark (seit 1.0.1) */
   /* Stich und Bricks gibt es nicht mehr: Stich wird Balken, Bricks wird Kreise */
   if(s.variant==='stich')s.variant='stinto';else if(s.variant==='bricks')s.variant='orbi';
   if(VARS.indexOf(s.variant)<0)s.variant='stinto';
@@ -1728,6 +1771,8 @@ function applyTheme(){
   var r=document.documentElement;
   r.setAttribute('data-theme',t);
   r.setAttribute('data-glass',S.settings.glass?'on':'off');
+  r.setAttribute('data-gfx',S.settings.glass&&S.settings.glassFx==='stark'?'stark':'');
+  if(typeof LG!=='undefined'&&LG)LG.update();
   r.setAttribute('data-variant',S.settings.variant);
   var mt=document.querySelector('meta[name="theme-color"]');
   if(mt)mt.setAttribute('content',t==='dark'?'#0F1017':'#FFFFFF');
@@ -1757,7 +1802,7 @@ function rSet(){
   var vb=$('varSeg').querySelectorAll('button');
   for(var q=0;q<vb.length;q++){var vo=vb[q].getAttribute('data-var')===s.variant;
     vb[q].classList.toggle('on',vo);vb[q].setAttribute('aria-checked',vo?'true':'false');}
-  $('sSound').checked=!!s.sound;$('sGlass').checked=!!s.glass;$('sVib').checked=!!s.vibrate;
+  $('sSound').checked=!!s.sound;rGlass();$('sVib').checked=!!s.vibrate;
   var lb=s.lastBackup;$('bkInfo').textContent=lb?('zuletzt '+fS(new Date(lb))):'noch nie';
 }
 var SET_MAP={sLabel:['label','text'],sCo:['company','text'],sState:['state','str'],
@@ -2031,19 +2076,113 @@ function initDrag(){
   });
 }
 
+/* ---------- Regler Liquid Glass: 0 aus, 1 normal, 2 stark ---------- */
+function glassLv(){var s=S.settings;return !s.glass?0:(s.glassFx==='stark'?2:1);}
+function setGlass(lv){var s=S.settings;s.glass=lv>0;s.glassFx=lv===2?'stark':'normal';save();applyTheme();rGlass();}
+function rGlass(){var sl=$('glassSl');if(!sl||!sl.querySelectorAll)return;var lv=glassLv(),b=sl.querySelectorAll('button');
+  for(var i=0;i<b.length;i++){b[i].classList.toggle('on',i===lv);b[i].setAttribute('aria-checked',i===lv?'true':'false');}
+  var th=$('glassTh');if(th&&th.style)th.style.transform='translateX('+(lv*100)+'%)';}
+(function(){var sl=$('glassSl'),th=$('glassTh'),d=null;if(!sl||!sl.addEventListener||!sl.getBoundingClientRect)return;
+  function px(e,dd){return Math.max(0,Math.min(2*dd.w,e.clientX-dd.r.left-4-dd.w/2));}
+  sl.addEventListener('pointerdown',function(e){var r=sl.getBoundingClientRect();d={x:e.clientX,id:e.pointerId,moved:false,r:r,w:(r.width-8)/3};});
+  sl.addEventListener('pointermove',function(e){if(!d)return;if(!d.moved&&Math.abs(e.clientX-d.x)<6)return;
+    if(!d.moved){d.moved=true;sl.classList.add('drag');try{sl.setPointerCapture(d.id);}catch(_){}}
+    var x=px(e,d),lv=Math.round(x/d.w),b=sl.querySelectorAll('button');th.style.transform='translateX('+x+'px) scale(1.06)';
+    for(var i=0;i<b.length;i++)b[i].classList.toggle('on',i===lv);});
+  sl.addEventListener('pointerup',function(e){if(!d)return;var dd=d;d=null;sl.classList.remove('drag');if(!dd.moved)return;
+    setGlass(Math.round(px(e,dd)/dd.w));vib(8);});
+  sl.addEventListener('pointercancel',function(){if(d){d=null;sl.classList.remove('drag');rGlass();}});
+})();
+
+/* ---------- Liquid Glass stark: Lichtbrechung und Glastropfen ----------
+   Chrome (Android, PC): echte Lichtbrechung über einen SVG-Filter als backdrop-filter.
+   Andere Browser (iPhone): gleiche Form und Bewegung, nur ohne Lichtbrechung.
+   Der Tropfen in der Leiste hebt sich beim Drücken, folgt dem Finger und rastet beim Loslassen ein. */
+var LG=(function(){
+  var on=false,REF=false,ready=false,tb,drop,pb,defs,W=0,g={x:0,y:0,w:1,h:1},goal=null,gt=0,mt=0,last=0,
+    st={x:0,v:0,tx:0,l:0,lv:0,lt:0,drag:false,run:false};
+  function sup(){try{var ua=navigator.userAgent||'';return /Chrome|Chromium|Edg\//.test(ua)&&!/iPhone|iPad|iPod/.test(ua)&&
+    !!(window.CSS&&CSS.supports&&CSS.supports('backdrop-filter','blur(1px)'));}catch(e){return false;}}
+  /* Verschiebe-Karte: Rand biegt das Bild (wie die Kante einer Glaslinse), mag vergrößert die Mitte */
+  function lensMap(w,h,r,bez,mag){
+    var c=document.createElement('canvas');c.width=w;c.height=h;var x2=c.getContext('2d'),im=x2.createImageData(w,h),d=im.data,cx=w/2,cy=h/2,max=0,buf=new Float32Array(w*h*2);
+    for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+      var px=x+.5-cx,py=y+.5-cy,qx=Math.abs(px)-(cx-r),qy=Math.abs(py)-(cy-r),ox=Math.max(qx,0),oy=Math.max(qy,0),ol=Math.hypot(ox,oy),
+        sd=ol+Math.min(Math.max(qx,qy),0)-r,nx,ny;
+      if(qx>0&&qy>0){nx=ox/ol;ny=oy/ol;}else if(qx>qy){nx=1;ny=0;}else{nx=0;ny=1;}
+      if(px<0)nx=-nx;if(py<0)ny=-ny;
+      var t=1-Math.min(Math.max(-sd/bez,0),1),f=1-Math.sqrt(1-t*t),dx=-nx*f*bez-px*mag,dy=-ny*f*bez-py*mag;
+      if(sd>0){dx=0;dy=0;}var k=(y*w+x)*2;buf[k]=dx;buf[k+1]=dy;max=Math.max(max,Math.abs(dx),Math.abs(dy));}
+    max=max||1;for(var i=0;i<w*h;i++){d[i*4]=128+127*buf[i*2]/max;d[i*4+1]=128+127*buf[i*2+1]/max;d[i*4+2]=128;d[i*4+3]=255;}
+    x2.putImageData(im,0,0);return{url:c.toDataURL(),s:max*2};}
+  /* Filter: weichzeichnen, verschieben (Rot, Grün, Blau leicht verschieden = Regenbogenkante), Farben kräftiger */
+  function filt(id,w,h,r,bez,mag,blur,sat){
+    var m=lensMap(w,h,r,bez,mag);
+    function ch(n,mul,mx){return '<feDisplacementMap in="bl" in2="map" scale="'+(m.s*mul)+'" xChannelSelector="R" yChannelSelector="G" result="d'+n+'"/>'+
+      '<feColorMatrix in="d'+n+'" type="matrix" values="'+mx+'" result="c'+n+'"/>';}
+    var html='<filter id="'+id+'" x="0" y="0" width="'+w+'" height="'+h+'" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">'+
+      '<feGaussianBlur in="SourceGraphic" stdDeviation="'+blur+'" result="bl"/>'+
+      '<feImage href="'+m.url+'" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="none" result="map"/>'+
+      ch('r',1,'1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0')+ch('g',.96,'0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0')+ch('b',.92,'0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')+
+      '<feBlend in="cr" in2="cg" mode="screen" result="rg"/><feBlend in="rg" in2="cb" mode="screen" result="all"/>'+
+      '<feColorMatrix in="all" type="saturate" values="'+sat+'"/></filter>';
+    var old=$(id);if(old)old.parentNode.removeChild(old);defs.insertAdjacentHTML('beforeend',html);}
+  function bf(el,v){if(el){el.style.backdropFilter=v;el.style.webkitBackdropFilter=v;}}
+  function init(){if(ready)return;ready=true;tb=$('tabbar');pb=document.querySelector('.pager .sbtn');REF=sup();
+    document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="lgDefs"></defs></svg>');
+    defs=$('lgDefs');if(REF)filt('lgPlus',60,60,30,16,.06,.4,1.5);
+    drop=document.createElement('span');drop.className='tdrop';drop.setAttribute('aria-hidden','true');tb.parentNode.insertBefore(drop,tb.nextSibling);
+    tb.addEventListener('pointerdown',down);tb.addEventListener('pointermove',move);tb.addEventListener('pointerup',up);tb.addEventListener('pointercancel',up);
+    window.addEventListener('resize',function(){if(on){geo();st.x=st.tx=tabIdx*g.w;render();}});}
+  function geo(){var b=tb.querySelector('button').getBoundingClientRect();if(b.width)g={x:b.left,y:b.top,w:b.width,h:b.height};
+    var r=tb.getBoundingClientRect(),w=Math.round(r.width);
+    if(REF&&w&&w!==W){W=w;filt('lgTab',w,Math.round(r.height),24,16,0,9,2.1);filt('lgDrop',Math.round(g.w+26),Math.round(g.h+24),Math.round((g.h+24)/2),20,.14,.2,1.25);}}
+  function wake(){if(RM){st.x=st.tx;st.l=st.lt=0;render();return;}if(!st.run){st.run=true;last=0;requestAnimationFrame(tick);}}
+  function tick(ts){var dt=Math.min(.033,last?(ts-last)/1000:.016);last=ts;
+    var a=520*(st.tx-st.x)-34*st.v;st.v+=a*dt;st.x+=st.v*dt;
+    var b=260*(st.lt-st.l)-15*st.lv;st.lv+=b*dt;st.l+=st.lv*dt;
+    if(!st.drag&&st.lt===1&&goal===null&&Math.abs(st.tx-st.x)<2&&Math.abs(st.v)<60)st.lt=0;
+    render();
+    if(!st.drag&&Math.abs(st.tx-st.x)<.05&&Math.abs(st.v)<.05&&Math.abs(st.lt-st.l)<.002&&Math.abs(st.lv)<.01){st.x=st.tx;st.l=st.lt;st.v=st.lv=0;render();st.run=false;return;}
+    requestAnimationFrame(tick);}
+  function render(){if(!on||!drop)return;
+    var L=Math.max(0,Math.min(1.15,st.l)),w=g.w+26*L,h=g.h+24*L,s=Math.min(Math.abs(st.v)/1600,1),X=g.x+st.x+(g.w-w)/2,Y=g.y+(g.h-h)/2;
+    drop.style.width=w+'px';drop.style.height=h+'px';drop.style.borderRadius=(18+(h/2-18)*Math.min(L,1))+'px';
+    drop.style.transform='translate('+X+'px,'+Y+'px) scale('+(1+.3*s)+','+(1-.16*s)+')';
+    var u=L>.3;if(u!==drop.classList.contains('up')){drop.classList.toggle('up',u);drop.classList.toggle('nolens',u&&!REF);bf(drop,u&&REF?'url(#lgDrop)':'');}}
+  function lx(cx){return Math.max(0,Math.min(2*g.w,cx-g.x-g.w/2));}
+  function mark(i){var b=tb.querySelectorAll('button');for(var j=0;j<b.length;j++){var o=j===i;b[j].classList.toggle('on',o);b[j].setAttribute('aria-selected',o?'true':'false');}}
+  function down(e){if(!on||RM)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();try{tb.setPointerCapture(e.pointerId);}catch(_){}
+    geo();st.drag=true;st.lt=1;goal=null;clearTimeout(gt);st.tx=lx(e.clientX);mark(Math.round(st.tx/g.w));wake();}
+  function move(e){if(!st.drag)return;var nt=lx(e.clientX),i=Math.round(nt/g.w);if(i!==Math.round(st.tx/g.w))vib(5);st.tx=nt;mark(i);wake();}
+  function up(){if(!st.drag)return;st.drag=false;var i=Math.round(st.tx/g.w);st.tx=i*g.w;mark(i);
+    goal=Math.abs(pager.scrollLeft-i*pager.clientWidth)<2?null:i;goTab(i);clearTimeout(gt);gt=setTimeout(function(){goal=null;wake();},900);wake();}
+  return{
+    update:function(){try{init();on=!!(S.settings.glass&&S.settings.glassFx==='stark');
+      document.documentElement.classList.toggle('lgref',on&&REF);
+      bf(tb,on&&REF?'url(#lgTab)':'');bf(pb,on&&REF?'url(#lgPlus)':'');
+      if(on){W=0;geo();st.x=st.tx=tabIdx*g.w;st.l=st.lt=st.v=st.lv=0;render();}
+      else{st.drag=false;drop.classList.remove('up','nolens');bf(drop,'');}}catch(e){}},
+    pg:function(p){if(!on)return;if(goal!==null&&Math.abs(p-goal)<.01)goal=null;if(!st.drag&&goal===null){st.tx=p*g.w;wake();}},
+    moving:function(){if(!on||!REF)return;var h=document.documentElement;h.classList.add('pgmv');clearTimeout(mt);mt=setTimeout(function(){h.classList.remove('pgmv');},180);}
+  };
+})();
+LG.update();
+
 /* ---------- Tabs mit Wischen ---------- */
 var pager=$('pager'),raf=0;
 function goTab(i){pager.scrollTo({left:i*pager.clientWidth,behavior:RM?'auto':'smooth'});}
 function onPager(){
   raf=0;var w=pager.clientWidth||1,p=Math.max(0,Math.min(2,pager.scrollLeft/w));
   $('tind').style.transform='translateX('+(p*100)+'%)';
+  LG.pg(p);
   var i=Math.round(p);
   if(i!==tabIdx){tabIdx=i;
     var b=$('tabbar').querySelectorAll('button');
     for(var j=0;j<b.length;j++){var on=j===i;b[j].classList.toggle('on',on);b[j].setAttribute('aria-selected',on?'true':'false');}
     if(i!==1&&multiOn)toggleMulti();}
 }
-pager.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(onPager);},{passive:true});
+pager.addEventListener('scroll',function(){LG.moving();if(!raf)raf=requestAnimationFrame(onPager);},{passive:true});
 window.addEventListener('resize',function(){pager.scrollLeft=tabIdx*pager.clientWidth;onPager();});
 
 /* ---------- Toast ---------- */
@@ -2456,6 +2595,7 @@ document.addEventListener('click',function(ev){
   var a;
   if((a=el.getAttribute('data-close'))){nachFlow=false;closeSheet(a);return;}
   if((a=el.getAttribute('data-tab'))!==null){goTab(Number(a));return;}
+  if((a=el.getAttribute('data-gl'))!==null){setGlass(Number(a));vib(8);return;}
   if((a=el.getAttribute('data-act'))){
     switch(a){
       case 'settings':setSub('');openSheet('sSet');break;
@@ -2504,7 +2644,6 @@ $('fS').addEventListener('input',recalc);
 $('fE').addEventListener('input',recalc);
 $('imp').addEventListener('change',impJSON);
 $('sGoalAuto').addEventListener('change',function(){S.settings.goalAuto=this.checked;save();render();});
-$('sGlass').addEventListener('change',function(){S.settings.glass=this.checked;save();applyTheme();});
 $('sSound').addEventListener('change',function(){S.settings.sound=this.checked;save();if(this.checked)snd('tick');});
 $('sVib').addEventListener('change',function(){S.settings.vibrate=this.checked;save();if(this.checked)vib(12);});
 Object.keys(SET_MAP).forEach(function(id){$(id).addEventListener('change',function(){setChange(id);});});
@@ -2522,7 +2661,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.0';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.1';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
