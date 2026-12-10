@@ -123,8 +123,8 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 [data-theme="dark"]{--rimA:rgba(255,255,255,.6);--rimB:rgba(255,255,255,.22);--rimC:rgba(255,255,255,.07);--rimP:rgba(255,150,215,.28);--rimS:rgba(130,185,255,.32);--clear:rgba(20,22,34,.18);
   --gcb:linear-gradient(170deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
   --gcs:inset 0 0 0 1px rgba(255,255,255,.11),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -7px 10px -8px rgba(140,150,255,.22),0 6px 14px -10px rgba(0,0,0,.6)}
-[data-gfx="stark"] .tabbar::after,[data-gfx="stark"] .pager .pbtn::after,[data-gfx="stark"] .pager .sbtn::after,.tdrop.up::after,[data-gfx="stark"] .gsl .gth::after,[data-gfx="stark"] .surface::before{
-  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;
+[data-gfx="stark"] .tabbar::after,[data-gfx="stark"] .pager .pbtn::after,[data-gfx="stark"] .pager .sbtn::after,.tdrop::after,[data-gfx="stark"] .gsl .gth::after,[data-gfx="stark"] .seg .spill::after,[data-gfx="stark"] .surface::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.8px;pointer-events:none;
   background:conic-gradient(from 315deg,var(--rimA),var(--rimB) 10%,var(--rimP) 20%,var(--rimC) 30%,var(--rimC) 40%,var(--rimB) 50%,var(--rimS) 60%,var(--rimC) 70%,var(--rimC) 82%,var(--rimB) 90%,var(--rimA));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 [data-gfx="stark"] .tabbar{border-color:transparent;box-shadow:inset 0 0 10px rgba(255,255,255,.3),0 14px 30px -14px rgba(20,20,70,.3)}
@@ -132,17 +132,26 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 [data-gfx="stark"] .tind{opacity:0}
 .tdrop{display:none;position:fixed;left:0;top:0;z-index:50;pointer-events:none;border-radius:18px;background:var(--accent-soft);will-change:transform}
 [data-gfx="stark"] .tdrop{display:block}
-[data-theme="light"] .tdrop:not(.up){mix-blend-mode:multiply}
+/* Tropfen liegt: kleine Glaslinse mit Farbhauch (vergrößert den gewählten Tab leicht) */
+.tdrop:not(.up){background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.04) 62%),var(--accent-soft);
+  box-shadow:inset 0 0 10px rgba(255,255,255,.5),0 6px 14px -8px rgba(20,20,80,.35)}
+[data-theme="dark"] .tdrop:not(.up){background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 62%),var(--accent-soft);
+  box-shadow:inset 0 0 10px rgba(255,255,255,.08),0 6px 14px -8px rgba(0,0,0,.6)}
 .tdrop.up{background:rgba(255,255,255,.03);box-shadow:0 12px 26px -8px rgba(10,10,40,.32),inset 0 0 12px rgba(255,255,255,.35)}
 .tdrop.up.nolens{background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(4px) saturate(180%);backdrop-filter:blur(4px) saturate(180%)}
 [data-theme="dark"] .tdrop.up.nolens{background:rgba(255,255,255,.10)}
 /* Karten: klares Glas mit dicker Kante (hell oben links, Licht bricht unten rechts bläulich), Regenbogen-Lichtkante */
 [data-gfx="stark"] .surface{position:relative;border-color:transparent;
   background:linear-gradient(165deg,rgba(255,255,255,.44),rgba(255,255,255,.08) 52%,rgba(255,255,255,.18)),var(--clear);
-  box-shadow:inset 2px 3px 8px -3px rgba(255,255,255,.95),inset -3px -5px 12px -6px rgba(90,100,225,.24),inset 0 0 18px rgba(255,255,255,.22),0 14px 28px -18px rgba(30,30,90,.4)}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 0 7px 3px rgba(255,255,255,.6),inset 4px 6px 12px -5px #fff,inset -5px -8px 16px -6px rgba(90,100,225,.38),0 18px 32px -18px rgba(30,30,90,.5)}
 [data-theme="dark"][data-gfx="stark"] .surface{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,0) 55%,rgba(255,255,255,.03)),rgba(26,28,40,.55);
-  box-shadow:inset 2px 3px 8px -3px rgba(255,255,255,.16),inset -3px -5px 12px -6px rgba(140,150,255,.2),inset 0 0 18px rgba(255,255,255,.04),0 14px 28px -18px rgba(0,0,0,.65)}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 0 7px 3px rgba(255,255,255,.08),inset 4px 6px 12px -5px rgba(255,255,255,.24),inset -5px -8px 16px -6px rgba(140,150,255,.3),0 18px 32px -18px rgba(0,0,0,.75)}
+[data-gfx="stark"] .surface{isolation:isolate}
 [data-gfx="stark"] .surface::before{z-index:2}
+/* Glanz: Licht fällt oben links ins Glas, schwächer unten rechts (unter dem Inhalt) */
+[data-gfx="stark"] .surface::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(130% 70% at 10% -10%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),radial-gradient(90% 60% at 100% 110%,rgba(255,255,255,.3),rgba(255,255,255,0) 60%)}
+[data-theme="dark"][data-gfx="stark"] .surface::after{background:radial-gradient(130% 70% at 10% -10%,rgba(255,255,255,.09),rgba(255,255,255,0) 55%),radial-gradient(90% 60% at 100% 110%,rgba(160,170,255,.07),rgba(255,255,255,0) 60%)}
 /* Knöpfe und Auswahlfelder: kleine Glasstücke */
 [data-gfx="stark"] .chipbtn:not(.on),[data-gfx="stark"] .types button:not(.on),[data-gfx="stark"] .pres button:not(.on),[data-gfx="stark"] .wdp button:not(.on),
 [data-gfx="stark"] .hb,[data-gfx="stark"] .rowf input,[data-gfx="stark"] .rowf select,[data-gfx="stark"] .tgt input,[data-gfx="stark"] .ibtn{
@@ -150,7 +159,12 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 [data-gfx="stark"] .ibtn{border-radius:50%}
 [data-gfx="stark"] .seg,[data-gfx="stark"] .gsl{background:rgba(120,125,170,.10);box-shadow:inset 0 1px 3px rgba(20,20,60,.10),inset 0 0 0 1px rgba(255,255,255,.55)}
 [data-theme="dark"][data-gfx="stark"] .seg,[data-theme="dark"][data-gfx="stark"] .gsl{background:rgba(0,0,0,.22);box-shadow:inset 0 1px 3px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.06)}
-[data-gfx="stark"] .seg button.on,[data-gfx="stark"] .gsl .gth{background:var(--gcb);box-shadow:var(--gcs)}
+[data-gfx="stark"] .gsl .gth{background:var(--gcb);box-shadow:var(--gcs)}
+.seg{position:relative}.seg button{position:relative;z-index:1}
+.seg .spill{display:none;position:absolute;top:4px;bottom:4px;left:4px;border-radius:12px;pointer-events:none;
+  width:calc((100% - 8px - (var(--n,3) - 1) * 4px) / var(--n,3));transform:translateX(calc(var(--i,0) * (100% + 4px)));transition:transform .5s var(--spring)}
+[data-gfx="stark"] .seg .spill{display:block;background:var(--gcb);box-shadow:var(--gcs)}
+[data-gfx="stark"] .seg button.on{background:transparent;box-shadow:none}
 /* Fenster von unten: klarer, stärker weichgezeichnet, helle Kante oben */
 [data-gfx="stark"] .sheet{background:rgba(255,255,255,.58);border-color:transparent;
   -webkit-backdrop-filter:blur(30px) saturate(210%) brightness(1.04);backdrop-filter:blur(30px) saturate(210%) brightness(1.04);
@@ -165,7 +179,7 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 [data-gfx="stark"].lgref .pager .sbtn{background:var(--clear)}
 [data-gfx="stark"] .pager .sbtn:active{transform:scale(1.1);transition-duration:.15s}
 /* Beim Wischen zwischen den Seiten kurz ohne Lichtbrechung (Chrome auf Android, grauer Schleier) */
-.pgmv .pager .sbtn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pgmv .pager .sbtn,.pgmv .pager .surface{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* Regler Liquid Glass: Aus, Normal, Stark (tippen oder Griff schieben) */
 .gsl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;margin-top:10px;border-radius:16px;background:var(--fill);
@@ -1014,9 +1028,9 @@ body.obopen{overflow:hidden}
 
     <div class="grp" data-sub="dar">
       <div class="rows surface">
-        <div class="rowf col"><div class="seg" id="themeSeg" role="radiogroup" aria-label="Farbmodus">
+        <div class="rowf col"><div class="seg" id="themeSeg" role="radiogroup" aria-label="Farbmodus"><i class="spill" aria-hidden="true"></i>
           <button data-th="light" role="radio">Hell</button><button data-th="dark" role="radio">Dunkel</button><button data-th="auto" role="radio">System</button></div></div>
-        <div class="rowf col"><span>Grafik auf der Startseite</span><div class="seg" id="varSeg" role="radiogroup" aria-label="Grafik auf der Startseite">
+        <div class="rowf col"><span>Grafik auf der Startseite</span><div class="seg" id="varSeg" role="radiogroup" aria-label="Grafik auf der Startseite"><i class="spill" aria-hidden="true"></i>
           <button data-var="stinto" role="radio">Balken</button><button data-var="nilo" role="radio">Karten</button><button data-var="orbi" role="radio">Kreise</button></div></div>
         <div class="rowf col"><span>Liquid Glass</span><div class="gsl" id="glassSl" role="radiogroup" aria-label="Liquid Glass">
           <i class="gth" id="glassTh" aria-hidden="true"></i><button data-gl="0" role="radio">Aus</button><button data-gl="1" role="radio">Normal</button><button data-gl="2" role="radio">Stark</button></div></div>
@@ -1824,7 +1838,7 @@ function rSet(){
   var vb=$('varSeg').querySelectorAll('button');
   for(var q=0;q<vb.length;q++){var vo=vb[q].getAttribute('data-var')===s.variant;
     vb[q].classList.toggle('on',vo);vb[q].setAttribute('aria-checked',vo?'true':'false');}
-  $('sSound').checked=!!s.sound;rGlass();$('sVib').checked=!!s.vibrate;
+  segPill('themeSeg');segPill('varSeg');$('sSound').checked=!!s.sound;rGlass();$('sVib').checked=!!s.vibrate;
   var lb=s.lastBackup;$('bkInfo').textContent=lb?('zuletzt '+fS(new Date(lb))):'noch nie';
 }
 var SET_MAP={sLabel:['label','text'],sCo:['company','text'],sState:['state','str'],
@@ -2099,6 +2113,9 @@ function initDrag(){
 }
 
 /* ---------- Regler Liquid Glass: 0 aus, 1 normal, 2 stark ---------- */
+/* Glas-Pille in Auswahlfeldern: rutscht zum gewählten Knopf (Platz über CSS-Werte, kein Messen nötig) */
+function segPill(id){var sg=$(id);if(!sg||!sg.querySelectorAll||!sg.style||!sg.style.setProperty)return;var b=sg.querySelectorAll('button');
+  for(var i=0;i<b.length;i++)if(b[i].classList.contains('on')){sg.style.setProperty('--i',i);break;}sg.style.setProperty('--n',b.length);}
 function glassLv(){var s=S.settings;return !s.glass?0:(s.glassFx==='stark'?2:1);}
 function setGlass(lv){var s=S.settings;s.glass=lv>0;s.glassFx=lv===2?'stark':'normal';s.gfxPick=true;save();applyTheme();rGlass();}
 function rGlass(){var sl=$('glassSl');if(!sl||!sl.querySelectorAll)return;var lv=glassLv(),b=sl.querySelectorAll('button');
@@ -2138,8 +2155,8 @@ var LG=(function(){
     max=max||1;for(var i=0;i<w*h;i++){d[i*4]=128+127*buf[i*2]/max;d[i*4+1]=128+127*buf[i*2+1]/max;d[i*4+2]=128;d[i*4+3]=255;}
     x2.putImageData(im,0,0);return{url:c.toDataURL(),s:max*2};}
   /* Filter: weichzeichnen, verschieben (Rot, Grün, Blau leicht verschieden = Regenbogenkante), Farben kräftiger */
-  function filt(id,w,h,r,bez,mag,blur,sat){
-    var m=lensMap(w,h,r,bez,mag);
+  function filt(id,w,h,r,bez,mag,blur,sat,k){k=k||1;
+    var m=lensMap(Math.round(w*k),Math.round(h*k),r*k,bez*k,mag);m.s=m.s/k;
     function ch(n,mul,mx){return '<feDisplacementMap in="bl" in2="map" scale="'+(m.s*mul)+'" xChannelSelector="R" yChannelSelector="G" result="d'+n+'"/>'+
       '<feColorMatrix in="d'+n+'" type="matrix" values="'+mx+'" result="c'+n+'"/>';}
     var html='<filter id="'+id+'" x="0" y="0" width="'+w+'" height="'+h+'" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">'+
@@ -2158,7 +2175,22 @@ var LG=(function(){
     window.addEventListener('resize',function(){if(on){geo();st.x=st.tx=tabIdx*g.w;render();}});}
   function geo(){var b=tb.querySelector('button').getBoundingClientRect();if(b.width)g={x:b.left,y:b.top,w:b.width,h:b.height};
     var r=tb.getBoundingClientRect(),w=Math.round(r.width);
-    if(on&&REF&&w&&w!==W){W=w;filt('lgTab',w,Math.round(r.height),24,16,0,9,2.1);filt('lgDrop',Math.round(g.w+26),Math.round(g.h+24),Math.round((g.h+24)/2),20,.14,.2,1.25);}}
+    if(on&&REF&&w&&w!==W){W=w;filt('lgTab',w,Math.round(r.height),24,16,0,9,2.1);filt('lgDrop',Math.round(g.w+26),Math.round(g.h+24),Math.round((g.h+24)/2),20,.14,.2,1.25);
+      filt('lgDropS',Math.round(g.w),Math.round(g.h),18,5,.05,.15,1.2);lastF='';}}
+  /* Karten in den Seiten: echte Lichtbrechung am Rand (nur Chrome). Größe ändert sich mit dem Inhalt, darum beobachten.
+     Sehr hohe Karten (lange Liste) bekommen nur die Glas-Optik aus dem CSS. */
+  var cards=[],ro=null,ck={},cq=[],ct=0,lastF='';
+  function cardF(el){var w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight),key='',r;
+    if(w&&h&&h<=900){r=parseFloat(getComputedStyle(el).borderTopLeftRadius)||20;key=w+'x'+h+'x'+Math.round(r);}
+    if(el._lgk===key)return;if(el._lgk)rel(el._lgk);el._lgk=key;
+    if(!key){bf(el,'');return;}
+    if(!ck[key]){filt('lgC'+key,w,h,r,16,0,.5,1.5,w*h>40000?.5:1);ck[key]=0;}ck[key]++;bf(el,'url(#lgC'+key+')');}
+  function rel(key){if(--ck[key]<=0){delete ck[key];var o=$('lgC'+key);if(o)o.parentNode.removeChild(o);}}
+  function cardsOn(){if(!cards.length)cards=[].slice.call(document.querySelectorAll('.pager .surface'));
+    if(!ro&&window.ResizeObserver)ro=new ResizeObserver(function(es){es.forEach(function(e){if(cq.indexOf(e.target)<0)cq.push(e.target);});
+      clearTimeout(ct);ct=setTimeout(function(){var q=cq;cq=[];if(on&&REF)q.forEach(cardF);},150);});
+    cards.forEach(function(c){if(ro)ro.observe(c);cardF(c);});}
+  function cardsOff(){cards.forEach(function(c){if(c._lgk)rel(c._lgk);c._lgk='';bf(c,'');});if(ro)ro.disconnect();}
   function wake(){if(RM){st.x=st.tx;st.l=st.lt=0;render();return;}if(!st.run){st.run=true;last=0;requestAnimationFrame(tick);}}
   function tick(ts){var dt=Math.min(.033,last?(ts-last)/1000:.016);last=ts;
     var a=520*(st.tx-st.x)-34*st.v;st.v+=a*dt;st.x+=st.v*dt;
@@ -2171,7 +2203,8 @@ var LG=(function(){
     var L=Math.max(0,Math.min(1.15,st.l)),w=g.w+26*L,h=g.h+24*L,s=Math.min(Math.abs(st.v)/1600,1),X=g.x+st.x+(g.w-w)/2,Y=g.y+(g.h-h)/2;
     drop.style.width=w+'px';drop.style.height=h+'px';drop.style.borderRadius=(18+(h/2-18)*Math.min(L,1))+'px';
     drop.style.transform='translate('+X+'px,'+Y+'px) scale('+(1+.3*s)+','+(1-.16*s)+')';
-    var u=L>.3;if(u!==drop.classList.contains('up')){drop.classList.toggle('up',u);drop.classList.toggle('nolens',u&&!REF);bf(drop,u&&REF?'url(#lgDrop)':'');}}
+    var u=L>.3;if(u!==drop.classList.contains('up')){drop.classList.toggle('up',u);drop.classList.toggle('nolens',u&&!REF);}
+    var f=REF?(L>.5?'url(#lgDrop)':'url(#lgDropS)'):'';if(f!==lastF){lastF=f;bf(drop,f);}}
   function lx(cx){return Math.max(0,Math.min(2*g.w,cx-g.x-g.w/2));}
   function mark(i){var b=tb.querySelectorAll('button');for(var j=0;j<b.length;j++){var o=j===i;b[j].classList.toggle('on',o);b[j].setAttribute('aria-selected',o?'true':'false');}}
   /* Ohne starkes Glas (oder bei weniger Bewegung) folgt die normale Markierung dem Finger */
@@ -2191,8 +2224,8 @@ var LG=(function(){
     update:function(){try{init();on=!!(S.settings.glass&&S.settings.glassFx==='stark');
       document.documentElement.classList.toggle('lgref',on&&REF);
       bf(tb,on&&REF?'url(#lgTab)':'');bf(pb,on&&REF?'url(#lgPlus)':'');
-      if(on){W=0;geo();st.x=st.tx=tabIdx*g.w;st.l=st.lt=st.v=st.lv=0;render();}
-      else{st.drag=false;drop.classList.remove('up','nolens');bf(drop,'');}}catch(e){}},
+      if(on){W=0;geo();st.x=st.tx=tabIdx*g.w;st.l=st.lt=st.v=st.lv=0;render();if(REF)cardsOn();}
+      else{st.drag=false;drop.classList.remove('up','nolens');bf(drop,'');lastF='';cardsOff();}}catch(e){}},
     pg:function(p){if(!on)return;if(goal!==null&&Math.abs(p-goal)<.01)goal=null;if(!st.drag&&goal===null){st.tx=p*g.w;wake();}},
     moving:function(){if(!on||!REF)return;var h=document.documentElement;h.classList.add('pgmv');clearTimeout(mt);mt=setTimeout(function(){h.classList.remove('pgmv');},180);}
   };
