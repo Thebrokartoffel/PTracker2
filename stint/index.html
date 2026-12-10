@@ -79,6 +79,8 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 /* ===== Seiten zum Wischen ===== */
 .pager{position:fixed;inset:0;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;
   scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+/* Seit 1.0.7 wischt die App selbst (immer nur ein Tab pro Wisch): Browser darf nur noch hoch und runter scrollen */
+.pager{overflow-x:hidden;scroll-snap-type:none;touch-action:pan-y}
 .page{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;
   overscroll-behavior-y:contain;padding:0 20px calc(110px + var(--safe-b))}
 .pin{max-width:560px;margin:0 auto}
@@ -826,6 +828,20 @@ body.obopen{overflow:hidden}
 .viz-stinto .wk.hot i{transform:scaleY(var(--sy,1.45));box-shadow:0 4px 12px rgba(79,70,229,.25)}
 .viz-stinto .wk.hot span{color:var(--ink)}
 .viz-stinto .wk,.viz-stinto .wk i{min-width:0}
+/* Grafik als Glas (nur Stufe Stark): Röhren, Glasperlen und Glaskarten mit Glanz */
+[data-gfx="stark"] .viz-stinto .wk i{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.22)),var(--accent-soft);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 2px 3px rgba(20,20,80,.12)}
+[data-gfx="stark"] .viz-stinto .wk b::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 55%,rgba(255,255,255,0));box-shadow:inset 0 -2px 3px rgba(20,10,80,.18)}
+[data-gfx="stark"] .viz-orbi i{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.32);box-shadow:inset 0 -3px 6px rgba(20,20,80,.16),inset 0 2px 3px rgba(255,255,255,.7),0 3px 8px -4px rgba(20,20,80,.3)}
+[data-gfx="stark"] .viz-orbi i::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.8),rgba(255,255,255,0) 42%),radial-gradient(circle at 70% 85%,rgba(255,255,255,.25),rgba(255,255,255,0) 40%)}
+[data-theme="dark"][data-gfx="stark"] .viz-stinto .wk i{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),var(--accent-soft);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 2px 3px rgba(0,0,0,.3)}
+[data-theme="dark"][data-gfx="stark"] .viz-orbi i{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05);box-shadow:inset 0 -3px 6px rgba(0,0,0,.3),inset 0 2px 3px rgba(255,255,255,.12)}
+[data-theme="dark"][data-gfx="stark"] .viz-orbi i::after{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.45),rgba(255,255,255,0) 42%)}
+.viz-nilo .ngl{display:none}
+[data-gfx="stark"] .viz-nilo .ngl{display:inline}
 #p0 .viz{padding:10px 6px;box-sizing:border-box}
 .vnav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 0;min-height:30px}
 .vnav span{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2277,6 +2293,7 @@ var PL=(function(){
   function aim(el,pad){var b=el.getBoundingClientRect(),w=b.width+2*pad,h=b.height+2*pad,dx=0,dy=0;
     if(c&&c.mode==='press'){dx=Math.max(-8,Math.min(8,(c.x-(b.left+b.width/2))*.1));dy=Math.max(-5,Math.min(5,(c.y-(b.top+b.height/2))*.1));}
     T.x=b.left-pad+dx;T.y=b.top-pad+dy;T.w=w;T.h=h;T.r=Math.min(h/2,rad(el,b.height)+pad);}
+  function showDrop(){mk();clearTimeout(hideT);aimDrop(c.item);if(!ln.classList.contains('on'))first();ln.classList.add('on');go();}
   function first(){P.x=T.x+T.w*.06;P.y=T.y+T.h*.06;P.w=T.w*.88;P.h=T.h*.88;}
   function draw(){var k=.32;P.x+=(T.x-P.x)*k;P.y+=(T.y-P.y)*k;P.w+=(T.w-P.w)*k;P.h+=(T.h-P.h)*k;
     var v=Math.min(1,Math.abs(T.x-P.x)/60);
@@ -2302,8 +2319,10 @@ var PL=(function(){
       return;}
     el=e.target.closest(DRAG);
     if(el&&!el.disabled){var dh=el.matches(DHOLD)&&e.pointerType!=='mouse';
-      c={mode:'drag',item:el,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,t0:Date.now(),hs:[],hold:dh,locked:!dh,moved:false};
-      mk();clearTimeout(hideT);aimDrop(el);if(!ln.classList.contains('on'))first();ln.classList.add('on');go();
+      c={mode:'drag',item:el,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,t0:Date.now(),hs:[],hold:dh,locked:!dh,moved:false,
+        pend:!dh&&e.pointerType!=='mouse'};
+      /* Tropfen erscheint erst nach 110 ms: wer schnell wischt, sieht ihn gar nicht */
+      if(c.pend){var cc=c;setTimeout(function(){if(c===cc&&c.pend){c.pend=false;showDrop();}},110);}else showDrop();
       if(dh){clearTimeout(ht);ht=setTimeout(function(){if(c&&c.hold){c.locked=true;vib(8);}},230);}
       return;}
     el=e.target.closest(PRESS);if(!el||el.disabled)return;
@@ -2312,7 +2331,10 @@ var PL=(function(){
   document.addEventListener('pointermove',function(e){if(!c||e.pointerId!==c.pid)return;c.x=e.clientX;c.y=e.clientY;
     c.hs.push({x:c.x,y:c.y,t:Date.now()});if(c.hs.length>8)c.hs.shift();
     if(c.mode==='press'){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>6)c.moved=true;aim(c.item,5);go();return;}
-    if(c.mode==='drag'){if(!c.locked){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>10)hide();return;}
+    if(c.mode==='drag'){
+      if(c.pend){var mx=c.x-c.x0,my=c.y-c.y0;if(Math.abs(mx)+Math.abs(my)>12){var px=c.x,py=c.y,inP=c.item.closest('.pager');c=null;
+        if(inP&&Math.abs(mx)>Math.abs(my))SW.take(px,py);}return;}
+      if(!c.locked){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>10)hide();return;}
       if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>6)c.moved=true;aimDrop(c.item);go();return;}
     if(!c.locked){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>10)hide();return;}
     if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>6)c.moved=true;
@@ -2325,6 +2347,9 @@ var PL=(function(){
     if(a){var dt=Math.max(16,now-a.t),v=Math.hypot(e.clientX-a.x,e.clientY-a.y)/dt;if(v>.6)return true;}
     return now-c.t0<180&&Math.hypot(e.clientX-c.x0,e.clientY-c.y0)>40;}
   function end(e,cancel){if(!c||e.pointerId!==c.pid)return;clearTimeout(ht);
+    /* Wurde die Seite gewischt, ist es kein Tippen */
+    if(SW.swiped()&&c.item&&c.item.closest('.pager')){hide();return;}
+    if(c.pend){c=null;return;} /* kurz getippt, bevor der Tropfen kam: normaler Klick */
     var fs=!cancel&&c.moved&&fast(e),dx=e.clientX-c.x0,dy=e.clientY-c.y0;
     /* Schneller Wisch zur Seite auf einem Knopf in den Seiten: wie Wischen, einen Tab weiter */
     if(fs&&c.mode==='drag'&&Math.abs(dx)>1.5*Math.abs(dy)&&c.item.closest('.pager')){var ti=Math.max(0,Math.min(2,tabIdx+(dx<0?1:-1)));
@@ -2338,12 +2363,15 @@ var PL=(function(){
   document.addEventListener('pointercancel',function(e){end(e,true);},true);
   /* Nach dem Drüberfahren hat die Lupe den Knopf schon gewählt: den echten Klick danach schlucken */
   document.addEventListener('click',function(e){if(e.isTrusted&&Date.now()<sup){sup=0;e.stopPropagation();e.preventDefault();}},true);
-  return{hide:hide};
+  return{hide:hide,
+    locked:function(){return !!(c&&c.locked&&c.hold);},
+    /* Liegt der Finger auf einem langen Knopf, der den Tropfen bekommt? Dann entscheidet der Tropfen, ob gewischt wird. */
+    owns:function(t){return !!(act()&&t&&t.closest&&t.closest(DRAG)&&!t.closest(DHOLD));}};
 })();
 
 /* ---------- Tabs mit Wischen ---------- */
 var pager=$('pager'),raf=0;
-function goTab(i){swFrom=null;clearTimeout(swT);pager.scrollTo({left:i*pager.clientWidth,behavior:RM?'auto':'smooth'});}
+function goTab(i){pager.scrollTo({left:i*pager.clientWidth,behavior:RM?'auto':'smooth'});}
 function onPager(){
   raf=0;var w=pager.clientWidth||1,p=Math.max(0,Math.min(2,pager.scrollLeft/w));
   $('tind').style.transform='translateX('+(p*100)+'%)';
@@ -2354,14 +2382,37 @@ function onPager(){
     for(var j=0;j<b.length;j++){var on=j===i;b[j].classList.toggle('on',on);b[j].setAttribute('aria-selected',on?'true':'false');}
     if(i!==1&&multiOn)toggleMulti();}
 }
-/* Ein Wisch geht höchstens einen Tab weiter (auch bei sehr starkem Wischen). Über die Leiste unten geht jeder Tab direkt. */
-var swFrom=null,swT=0,swTouch=false;
-pager.addEventListener('touchstart',function(){var w=pager.clientWidth||1;swTouch=true;swFrom=Math.round(pager.scrollLeft/w);},{passive:true});
-pager.addEventListener('touchend',function(){swTouch=false;clearTimeout(swT);swT=setTimeout(function(){if(!swTouch)swFrom=null;},400);},{passive:true});
-function swClamp(){if(swFrom===null)return;var w=pager.clientWidth||1,lo=Math.max(0,swFrom-1)*w,hi=Math.min(2,swFrom+1)*w,sl=pager.scrollLeft;
-  if(sl<lo-1||sl>hi+1)pager.scrollLeft=sl<lo?lo:hi;
-  if(!swTouch){clearTimeout(swT);swT=setTimeout(function(){if(!swTouch)swFrom=null;},220);}}
-pager.addEventListener('scroll',function(){swClamp();LG.moving();if(!raf)raf=requestAnimationFrame(onPager);},{passive:true});
+/* ---------- Wischen zwischen den Seiten (seit 1.0.7 selbst gemacht) ----------
+   Die Seite folgt dem Finger. Beim Loslassen geht es höchstens einen Tab weiter, egal wie stark gewischt wurde.
+   Über die Leiste unten geht jeder Tab direkt. Auf der Grafik gilt ihr eigenes Wischen.
+   Liegt der Finger auf einem langen Knopf mit Glastropfen, entscheidet erst der Tropfen (PL), ob es ein Wisch ist. */
+var SW=(function(){
+  var st=null,swiped=false;
+  function W(){return pager.clientWidth||1;}
+  function begin(x,y,owner){var sl=pager.scrollLeft;st={x0:x,y0:y,sl:sl,i0:Math.round(sl/W()),dir:0,owner:owner,hs:[]};swiped=false;}
+  function take(x,y){if(!st)begin(x,y,null);st.owner=null;st.dir=1;st.x0=x;st.y0=y;st.sl=pager.scrollLeft;swiped=true;}
+  function move(x,y,ev){if(!st||st.owner)return;var dx=x-st.x0,dy=y-st.y0,t=Date.now();
+    if(!st.dir){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(PL.locked())return;
+      st.dir=Math.abs(dx)>Math.abs(dy)?1:2;if(st.dir===1){swiped=true;st.x0=x;dx=0;}}
+    if(st.dir!==1)return;
+    if(ev&&ev.cancelable)ev.preventDefault();
+    var w=W(),lo=Math.max(0,st.i0-1)*w,hi=Math.min(2,st.i0+1)*w;
+    pager.scrollLeft=Math.max(lo,Math.min(hi,st.sl-dx));
+    st.hs.push({x:x,t:t});if(st.hs.length>6)st.hs.shift();}
+  function end(){if(!st)return;var s=st;st=null;if(s.dir!==1)return;
+    var w=W(),p=pager.scrollLeft/w,now=Date.now(),h=s.hs.filter(function(q){return now-q.t<=120;}),v=0,i=s.i0;
+    if(h.length>1)v=(h[h.length-1].x-h[0].x)/Math.max(16,h[h.length-1].t-h[0].t);
+    if(v<-.3)i=s.i0+1;else if(v>.3)i=s.i0-1;else i=Math.round(p);
+    i=Math.max(0,Math.max(s.i0-1,Math.min(2,Math.min(s.i0+1,i))));goTab(i);}
+  pager.addEventListener('touchstart',function(e){if(e.touches.length!==1){st=null;return;}var t=e.touches[0];
+    if(e.target.closest&&e.target.closest('#viz')){st=null;swiped=false;return;}
+    begin(t.clientX,t.clientY,PL.owns(e.target)?'pl':null);},{passive:true});
+  pager.addEventListener('touchmove',function(e){if(!st)return;var t=e.touches[0];move(t.clientX,t.clientY,e);},{passive:false});
+  pager.addEventListener('touchend',end,{passive:true});
+  pager.addEventListener('touchcancel',end,{passive:true});
+  return{take:take,swiped:function(){return swiped;}};
+})();
+pager.addEventListener('scroll',function(){LG.moving();if(!raf)raf=requestAnimationFrame(onPager);},{passive:true});
 window.addEventListener('resize',function(){pager.scrollLeft=tabIdx*pager.clientWidth;onPager();});
 
 /* ---------- Toast ---------- */
@@ -2418,9 +2469,12 @@ function rViz(t){
       else{df+='<linearGradient id="ng'+k+'" x1="0" y1="1" x2="0" y2="0"><stop offset="'+f.toFixed(3)+'" stop-color="'+col+'"/><stop offset="'+f.toFixed(3)+'" stop-color="'+col+'" stop-opacity=".17"/></linearGradient>';fill='fill="url(#ng'+k+')"';}
       /* erst eine deckende Fläche, damit die Karte dahinter nicht durchscheint: jede Karte bleibt eine Farbe */
       h+='<g class="nk" data-i="'+s0+'" data-n="'+(s1-s0)+'" data-k="'+k+'"><rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" rx="11" style="fill:var(--bg)"/>'
-        +'<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" rx="11" '+fill+' style="stroke:var(--bg);stroke-width:2.5"/></g>';
+        +'<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" rx="11" '+fill+' style="stroke:var(--bg);stroke-width:2.5"/>'
+        /* Glanz und helle Kante, nur bei Liquid Glass Stark sichtbar */
+        +'<rect class="ngl" x="'+(+x+1.5)+'" y="'+(+y+1.5)+'" width="'+(cw-3)+'" height="'+(ch-3)+'" rx="9.5" fill="url(#nglg)" stroke="rgba(255,255,255,.8)" stroke-width="1"/></g>';
     }
-    h='<svg viewBox="0 -10 200 132" preserveAspectRatio="xMidYMid meet" style="overflow:visible">'+(df?'<defs>'+df+'</defs>':'')+h+'</svg>';
+    df+='<linearGradient id="nglg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>';
+    h='<svg viewBox="0 -10 200 132" preserveAspectRatio="xMidYMid meet" style="overflow:visible"><defs>'+df+'</defs>'+h+'</svg>';
   }else if(v==='orbi'){
     /* 1 Kreis = 1 Woche, bei sehr vielen Wochen mehrere zusammen */
     var ow=Math.max(1,Math.ceil(Wk/120)),og=wd*ow,oc=Math.ceil(n/og);groups=oc;gsz=og;
@@ -2840,7 +2894,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.6';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.7';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
