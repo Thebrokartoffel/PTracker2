@@ -1122,6 +1122,8 @@ body.obopen{overflow:hidden}
     <div class="grp" data-sub="std">
       <div class="rows surface">
         <div class="rowf"><label for="sDo">Stunden pro Tag</label><input type="number" id="sDo" step="0.25" inputmode="decimal"></div>
+        <div class="rowf"><label for="sSick">Krank zählt mit</label>
+          <span class="sw2"><input type="checkbox" id="sSick" aria-label="Kranke Tage zählen mit den Stunden pro Tag"><i></i></span></div>
         <div class="rowf"><label for="sGoalAuto">Ziel automatisch ausrechnen</label>
           <span class="sw2"><input type="checkbox" id="sGoalAuto" aria-label="Stundenziel automatisch berechnen"><i></i></span></div>
         <div class="rowf"><label for="sGoal">Zielstunden</label><input type="number" id="sGoal" step="1" inputmode="numeric"></div>
@@ -1170,7 +1172,7 @@ var KEY='stint-v1';
 var DEF={start:today(),end:'',goal:800,goalAuto:true,vacationTotal:0,workdays:[1,2,3,4,5],
   defStart:'08:00',defEnd:'16:00',defOff:8,pauseMin:0,pause:'nein',lastBackup:null,
   label:'Praktikum',company:'',state:'',
-  realMode:'fix',realFix:7,theme:'light',glass:true,glassFx:'stark',variant:'stinto',zoom:'alles',sound:true,vibrate:true,onboarded:false,installSeen:false,device:''};
+  realMode:'fix',realFix:7,theme:'light',glass:true,glassFx:'stark',variant:'stinto',zoom:'alles',sound:true,vibrate:true,sickCount:false,onboarded:false,installSeen:false,device:''};
 var ZOOMS=['alles','jahr','monat'];
 var VARS=['stinto','nilo','orbi'],VNAME={stinto:'Balken',nilo:'Karten',orbi:'Kreise'};
 var PAUSES=['nein','erw','jung'];
@@ -1343,7 +1345,7 @@ function cleanSettings(x){
   s.device=s.device==='iphone'?'iphone':s.device==='android'?'android':'';
   s.installSeen=!!s.installSeen;
   if(ZOOMS.indexOf(s.zoom)<0)s.zoom=(s.zoom==='woche'||s.zoom==='tag')?'monat':'alles';
-  s.sound=s.sound!==false;s.vibrate=s.vibrate!==false;
+  s.sound=s.sound!==false;s.vibrate=s.vibrate!==false;s.sickCount=s.sickCount===true;
   /* Alte Daten und Backups überspringen die Einrichtung */
   s.onboarded=has&&x.onboarded===undefined?true:!!s.onboarded;
   if(s.lastBackup!=null&&!isFinite(Number(s.lastBackup)))s.lastBackup=null;
@@ -1388,6 +1390,8 @@ function tot(){
   var r=w.reduce(function(s,e){return s+Number(e.real||0);},0);
   var vu=S.entries.filter(function(e){return e.type==='urlaub';}).length;
   var sk=S.entries.filter(function(e){return e.type==='krank';}).length;
+  /* Schalter „Krank zählt mit“: jeder kranke Tag zählt mit den Stunden pro Tag */
+  if(S.settings.sickCount){var sh=sk*(Number(S.settings.defOff)||0);o+=sh;r+=sh;}
   return{work:w,off:Math.round(o*100)/100,real:Math.round(r*100)/100,days:w.length,
     vacUsed:vu,vacLeft:S.settings.vacationTotal-vu,sick:sk};
 }
@@ -1899,7 +1903,7 @@ function rSet(){
   setV('sLabel',s.label);setV('sCo',s.company);setV('sState',s.state);
   setV('sStart',s.start);setV('sEnd',s.end);setV('sGoal',s.goal);setV('sVac',s.vacationTotal);
   setV('sDs',s.defStart);setV('sDo',s.defOff);$('sVibRow').hidden=s.device==='iphone';
-  $('sGoalAuto').checked=s.goalAuto;
+  $('sGoalAuto').checked=s.goalAuto;$('sSick').checked=!!s.sickCount;
   var sg=s.state?suggestYear(s.state,Number(s.start.slice(0,4))-(s.start.slice(5)<'08-15'?1:0)):null;
   var sgOn=sg&&(sg.start!==s.start||sg.end!==s.end);
   $('sSugRow').hidden=!sgOn;
@@ -2656,7 +2660,7 @@ function obStart(){
   /* Beim Einrichten ist nichts vorausgewählt (Name, Handy, Bundesland, Tage); Liquid Glass steht auf Stark, Ton ist an */
   OB={name:'',land:'',von:s.start,bis:s.end,tage:[],h:s.defOff,urlaub:s.vacationTotal,goal:s.goal,
     gm:s.onboarded?(s.goalAuto&&s.end?'auto':'zahl'):'',
-    dev:'',v:Math.max(0,OBV.indexOf(s.variant)),ton:true,vib:true,gl:2};
+    dev:'',v:Math.max(0,OBV.indexOf(s.variant)),ton:true,vib:true,gl:2,sick:!!s.sickCount};
   obStep=0;$('ob').classList.remove('out');$('ob').hidden=false;document.body.classList.add('obopen');obDraw();
 }
 function obClose(){clearTimeout(obTimer);$('ob').hidden=true;$('ob').classList.remove('out');document.body.classList.remove('obopen');}
@@ -2753,6 +2757,7 @@ function obDraw(dir){
       +['Aus','Normal','Stark'].map(function(t,k){return '<button class="'+(OB.gl===k?'on':'')+'" data-ob="gl:'+k+'" role="radio" aria-checked="'+(OB.gl===k)+'">'+t+'</button>';}).join('')+'</div></div>'
       +'<div class="obtg"><span>Ton</span><button class="obsw'+(OB.ton?'':' off')+'" data-ob="sw:ton" aria-label="Ton"></button></div>'
       +(OB.dev==='iphone'?'':'<div class="obtg"><span>Vibration</span><button class="obsw'+(OB.vib?'':' off')+'" data-ob="sw:vib" aria-label="Vibration"></button></div>')
+      +'<div class="obtg"><span>Krank zählt mit</span><button class="obsw'+(OB.sick?'':' off')+'" data-ob="sw:sick" aria-label="Kranke Tage zählen mit den Stunden pro Tag"></button></div>'
       +'<button class="obgo" data-ob="fin">Los geht’s</button>';
   }
   if(obStep>=2&&obStep<=7)h='<button class="obbk" data-ob="back">‹ Zurück</button>'+h;
@@ -2801,7 +2806,7 @@ function obFinish(){
   s.label=(OB.name||'').trim().slice(0,40)||'Praktikum';s.state=OB.land;s.start=OB.von;s.end=OB.bis;
   s.workdays=OB.tage.slice();s.defOff=OB.h;s.vacationTotal=OB.urlaub;
   if(OB.gm==='auto'&&OB.bis){s.goalAuto=true;}else{s.goalAuto=false;s.goal=OB.goal;}
-  s.variant=OBV[OB.v];s.sound=OB.ton;s.vibrate=OB.dev==='iphone'?false:OB.vib;s.glass=OB.gl>0;s.glassFx=OB.gl===2?'stark':'normal';s.gfxPick=true;s.device=OB.dev||'';s.onboarded=true;
+  s.variant=OBV[OB.v];s.sound=OB.ton;s.vibrate=OB.dev==='iphone'?false:OB.vib;s.glass=OB.gl>0;s.glassFx=OB.gl===2?'stark':'normal';s.gfxPick=true;s.sickCount=!!OB.sick;s.device=OB.dev||'';s.onboarded=true;
   S.settings=cleanSettings(s);save();
   firstPaint=true;prevPo=null;prevDone=null;render();
   snd('done');vib([15,40,15]);
@@ -2911,6 +2916,7 @@ $('fS').addEventListener('input',recalc);
 $('fE').addEventListener('input',recalc);
 $('imp').addEventListener('change',impJSON);
 $('sGoalAuto').addEventListener('change',function(){S.settings.goalAuto=this.checked;save();render();});
+$('sSick').addEventListener('change',function(){S.settings.sickCount=this.checked;save();render();});
 $('sSound').addEventListener('change',function(){S.settings.sound=this.checked;save();if(this.checked)snd('tick');});
 $('sVib').addEventListener('change',function(){S.settings.vibrate=this.checked;save();if(this.checked)vib(12);});
 Object.keys(SET_MAP).forEach(function(id){$(id).addEventListener('change',function(){setChange(id);});});
@@ -2928,7 +2934,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.13';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.14';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
