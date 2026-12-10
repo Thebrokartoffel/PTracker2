@@ -79,8 +79,8 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 /* ===== Seiten zum Wischen ===== */
 .pager{position:fixed;inset:0;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;
   scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-/* Seit 1.0.7 wischt die App selbst (immer nur ein Tab pro Wisch): Browser darf nur noch hoch und runter scrollen */
-.pager{overflow-x:hidden;scroll-snap-type:none;touch-action:pan-y}
+/* Ein-Tab-Sperre: während eines Wischs ist die Seite, die zwei Tabs weit weg ist, kurz aus der Reihe genommen */
+.page.pgout{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
 .page{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;
   overscroll-behavior-y:contain;padding:0 20px calc(110px + var(--safe-b))}
 .pin{max-width:560px;margin:0 auto}
@@ -2253,7 +2253,7 @@ var LG=(function(){
   function up(){if(!st.drag&&!sd)return;var i=Math.round(st.tx/g.w);st.tx=i*g.w;mark(i);
     if(sd){sd=false;tindAt(st.tx,true);goTab(i);return;}
     st.drag=false;
-    goal=Math.abs(pager.scrollLeft-i*pager.clientWidth)<2?null:i;goTab(i);clearTimeout(gt);gt=setTimeout(function(){goal=null;wake();},900);wake();}
+    goal=Math.abs(pgX()-i*pager.clientWidth)<2?null:i;goTab(i);clearTimeout(gt);gt=setTimeout(function(){goal=null;wake();},900);wake();}
   return{
     ref:function(){return REF;},
     /* Filter für eine Lupe dieser Größe (wird gemerkt) */
@@ -2319,10 +2319,8 @@ var PL=(function(){
       return;}
     el=e.target.closest(DRAG);
     if(el&&!el.disabled){var dh=el.matches(DHOLD)&&e.pointerType!=='mouse';
-      c={mode:'drag',item:el,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,t0:Date.now(),hs:[],hold:dh,locked:!dh,moved:false,
-        pend:!dh&&e.pointerType!=='mouse'};
-      /* Tropfen erscheint erst nach 110 ms: wer schnell wischt, sieht ihn gar nicht */
-      if(c.pend){var cc=c;setTimeout(function(){if(c===cc&&c.pend){c.pend=false;showDrop();}},110);}else showDrop();
+      c={mode:'drag',item:el,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,t0:Date.now(),hs:[],hold:dh,locked:!dh,moved:false};
+      showDrop();
       if(dh){clearTimeout(ht);ht=setTimeout(function(){if(c&&c.hold){c.locked=true;vib(8);}},230);}
       return;}
     el=e.target.closest(PRESS);if(!el||el.disabled)return;
@@ -2332,8 +2330,6 @@ var PL=(function(){
     c.hs.push({x:c.x,y:c.y,t:Date.now()});if(c.hs.length>8)c.hs.shift();
     if(c.mode==='press'){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>6)c.moved=true;aim(c.item,5);go();return;}
     if(c.mode==='drag'){
-      if(c.pend){var mx=c.x-c.x0,my=c.y-c.y0;if(Math.abs(mx)+Math.abs(my)>12){var px=c.x,py=c.y,inP=c.item.closest('.pager');c=null;
-        if(inP&&Math.abs(mx)>Math.abs(my))SW.take(px,py);}return;}
       if(!c.locked){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>10)hide();return;}
       if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>6)c.moved=true;aimDrop(c.item);go();return;}
     if(!c.locked){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>10)hide();return;}
@@ -2347,13 +2343,7 @@ var PL=(function(){
     if(a){var dt=Math.max(16,now-a.t),v=Math.hypot(e.clientX-a.x,e.clientY-a.y)/dt;if(v>.6)return true;}
     return now-c.t0<180&&Math.hypot(e.clientX-c.x0,e.clientY-c.y0)>40;}
   function end(e,cancel){if(!c||e.pointerId!==c.pid)return;clearTimeout(ht);
-    /* Wurde die Seite gewischt, ist es kein Tippen */
-    if(SW.swiped()&&c.item&&c.item.closest('.pager')){hide();return;}
-    if(c.pend){c=null;return;} /* kurz getippt, bevor der Tropfen kam: normaler Klick */
     var fs=!cancel&&c.moved&&fast(e),dx=e.clientX-c.x0,dy=e.clientY-c.y0;
-    /* Schneller Wisch zur Seite auf einem Knopf in den Seiten: wie Wischen, einen Tab weiter */
-    if(fs&&c.mode==='drag'&&Math.abs(dx)>1.5*Math.abs(dy)&&c.item.closest('.pager')){var ti=Math.max(0,Math.min(2,tabIdx+(dx<0?1:-1)));
-      aim(c.item,0);c=null;ln.classList.remove('on');go();if(ti!==tabIdx)goTab(ti);return;}
     if(fs){hide();return;}
     /* Langsam drübergefahren: auslösen, auch wenn der Finger schon neben dem Knopf ist */
     if(!cancel&&c.moved&&(c.mode==='drag'||c.mode==='press')){var pe=c.item;sup=Date.now()+450;aim(pe,0);c=null;ln.classList.remove('on');go();pe.click();return;}
@@ -2363,17 +2353,14 @@ var PL=(function(){
   document.addEventListener('pointercancel',function(e){end(e,true);},true);
   /* Nach dem Drüberfahren hat die Lupe den Knopf schon gewählt: den echten Klick danach schlucken */
   document.addEventListener('click',function(e){if(e.isTrusted&&Date.now()<sup){sup=0;e.stopPropagation();e.preventDefault();}},true);
-  return{hide:hide,
-    locked:function(){return !!(c&&c.locked&&c.hold);},
-    /* Liegt der Finger auf einem langen Knopf, der den Tropfen bekommt? Dann entscheidet der Tropfen, ob gewischt wird. */
-    owns:function(t){return !!(act()&&t&&t.closest&&t.closest(DRAG)&&!t.closest(DHOLD));}};
+  return{hide:hide};
 })();
 
 /* ---------- Tabs mit Wischen ---------- */
 var pager=$('pager'),raf=0;
-function goTab(i){pager.scrollTo({left:i*pager.clientWidth,behavior:RM?'auto':'smooth'});}
+function goTab(i){lockOff();pager.scrollTo({left:i*pager.clientWidth,behavior:RM?'auto':'smooth'});}
 function onPager(){
-  raf=0;var w=pager.clientWidth||1,p=Math.max(0,Math.min(2,pager.scrollLeft/w));
+  raf=0;var w=pager.clientWidth||1,p=Math.max(0,Math.min(2,pgX()/w));
   $('tind').style.transform='translateX('+(p*100)+'%)';
   LG.pg(p);
   var i=Math.round(p);
@@ -2382,38 +2369,24 @@ function onPager(){
     for(var j=0;j<b.length;j++){var on=j===i;b[j].classList.toggle('on',on);b[j].setAttribute('aria-selected',on?'true':'false');}
     if(i!==1&&multiOn)toggleMulti();}
 }
-/* ---------- Wischen zwischen den Seiten (seit 1.0.7 selbst gemacht) ----------
-   Die Seite folgt dem Finger. Beim Loslassen geht es höchstens einen Tab weiter, egal wie stark gewischt wurde.
-   Über die Leiste unten geht jeder Tab direkt. Auf der Grafik gilt ihr eigenes Wischen.
-   Liegt der Finger auf einem langen Knopf mit Glastropfen, entscheidet erst der Tropfen (PL), ob es ein Wisch ist. */
-var SW=(function(){
-  var st=null,swiped=false;
-  function W(){return pager.clientWidth||1;}
-  function begin(x,y,owner){var sl=pager.scrollLeft;st={x0:x,y0:y,sl:sl,i0:Math.round(sl/W()),dir:0,owner:owner,hs:[]};swiped=false;}
-  function take(x,y){if(!st)begin(x,y,null);st.owner=null;st.dir=1;st.x0=x;st.y0=y;st.sl=pager.scrollLeft;swiped=true;}
-  function move(x,y,ev){if(!st||st.owner)return;var dx=x-st.x0,dy=y-st.y0,t=Date.now();
-    if(!st.dir){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(PL.locked())return;
-      st.dir=Math.abs(dx)>Math.abs(dy)?1:2;if(st.dir===1){swiped=true;st.x0=x;dx=0;}}
-    if(st.dir!==1)return;
-    if(ev&&ev.cancelable)ev.preventDefault();
-    var w=W(),lo=Math.max(0,st.i0-1)*w,hi=Math.min(2,st.i0+1)*w;
-    pager.scrollLeft=Math.max(lo,Math.min(hi,st.sl-dx));
-    st.hs.push({x:x,t:t});if(st.hs.length>6)st.hs.shift();}
-  function end(){if(!st)return;var s=st;st=null;if(s.dir!==1)return;
-    var w=W(),p=pager.scrollLeft/w,now=Date.now(),h=s.hs.filter(function(q){return now-q.t<=120;}),v=0,i=s.i0;
-    if(h.length>1)v=(h[h.length-1].x-h[0].x)/Math.max(16,h[h.length-1].t-h[0].t);
-    if(v<-.3)i=s.i0+1;else if(v>.3)i=s.i0-1;else i=Math.round(p);
-    i=Math.max(0,Math.max(s.i0-1,Math.min(2,Math.min(s.i0+1,i))));goTab(i);}
-  pager.addEventListener('touchstart',function(e){if(e.touches.length!==1){st=null;return;}var t=e.touches[0];
-    if(e.target.closest&&e.target.closest('#viz')){st=null;swiped=false;return;}
-    begin(t.clientX,t.clientY,PL.owns(e.target)?'pl':null);},{passive:true});
-  pager.addEventListener('touchmove',function(e){if(!st)return;var t=e.touches[0];move(t.clientX,t.clientY,e);},{passive:false});
-  pager.addEventListener('touchend',end,{passive:true});
-  pager.addEventListener('touchcancel',end,{passive:true});
-  return{take:take,swiped:function(){return swiped;}};
-})();
+/* ---------- Ein Wisch geht höchstens einen Tab weiter ----------
+   Gewischt wird wieder ganz normal vom Browser (flüssig). Beim Aufsetzen des Fingers wird die Seite,
+   die zwei Tabs weit weg ist, kurz aus der Reihe genommen: so kann ein starker Wisch nicht bis dorthin rutschen.
+   Sobald die Seite ruhig steht, kommt sie zurück. Über die Leiste unten geht jeder Tab direkt. */
+var pgOff=0,pgLk=null,pgTop=0,pgTouch=false,pgLast=0,pgT=0;
+function pgX(){return pager.scrollLeft+pgOff*(pager.clientWidth||1);}
+function lockOn(){if(pgLk)return;var w=pager.clientWidth||1,i=Math.round(pgX()/w);if(i===1)return;
+  var pg=$(i===0?'p2':'p0');pgTop=pg.scrollTop;pg.classList.add('pgout');pgLk=pg;
+  if(i===2){pgOff=1;pager.scrollLeft=w;}}
+function lockOff(){if(!pgLk)return;clearTimeout(pgT);var w=pager.clientWidth||1,i=Math.round(pgX()/w),pg=pgLk;
+  pg.classList.remove('pgout');pgLk=null;pgOff=0;pager.scrollLeft=i*w;pg.scrollTop=pgTop;}
+function lockLater(){clearTimeout(pgT);pgT=setTimeout(function(){if(pgTouch)return;if(Date.now()-pgLast<160){lockLater();return;}lockOff();},200);}
+pager.addEventListener('touchstart',function(){pgTouch=true;clearTimeout(pgT);lockOn();},{passive:true});
+pager.addEventListener('touchend',function(e){if(e.touches.length)return;pgTouch=false;lockLater();},{passive:true});
+pager.addEventListener('touchcancel',function(e){if(e.touches.length)return;pgTouch=false;lockLater();},{passive:true});
+pager.addEventListener('scroll',function(){pgLast=Date.now();},{passive:true});
 pager.addEventListener('scroll',function(){LG.moving();if(!raf)raf=requestAnimationFrame(onPager);},{passive:true});
-window.addEventListener('resize',function(){pager.scrollLeft=tabIdx*pager.clientWidth;onPager();});
+window.addEventListener('resize',function(){lockOff();pager.scrollLeft=tabIdx*pager.clientWidth;onPager();});
 
 /* ---------- Toast ---------- */
 function tst(m,btn,fn){
@@ -2894,7 +2867,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.7';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.8';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
