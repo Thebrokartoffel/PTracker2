@@ -98,6 +98,8 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 .blk{margin-top:34px}
 .bh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
 .bh h2{font-size:21px;line-height:1.2;font-weight:650;margin:0;letter-spacing:-.005em}
+.bh h2.hic{display:flex;align-items:center;gap:10px}
+.bh h2.hic svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .bh .meta{font-size:15px;color:var(--ink-3);white-space:nowrap}
 .muted{color:var(--ink-3);font-size:15px;line-height:1.5}
 
@@ -362,7 +364,14 @@ button.al:active{transform:scale(.98)}
 .empty{padding:34px 20px;text-align:center;color:var(--ink-3);font-size:16px}
 
 /* ===== Statistik ===== */
-.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;padding:6px 16px 10px}
+.cmp{display:block;padding:4px 14px}
+.cmp .crw{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.cmp .crw:first-child{border-top:0}
+.cmp .ct{display:flex;flex-direction:column;min-width:0}
+.cmp .crw .cl{font-size:15px;font-weight:650;color:var(--ink-2)}
+.cmp .crw .v{padding-top:1px;white-space:normal}
+.cmp .crw.late .v{color:var(--late)}
+[data-glass="on"] .cmp .crw{border-color:var(--glass-brd)}
 .cmp>span{padding:0;font-size:16px;color:var(--ink-2)}
 .cmp>.cl{grid-column:1/-1;padding-top:14px;margin-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-3);font-weight:600}
 .cmp .hd{font-size:14px;font-weight:650;color:var(--ink-3);text-align:left;padding-top:10px}
@@ -395,7 +404,9 @@ button.al:active{transform:scale(.98)}
 .tile{padding:14px 16px;display:flex;flex-direction:column;min-height:104px}
 .tile .ts{margin-top:auto}
 .kvbox{margin-top:10px;overflow:hidden}
-.tile .tl{font-size:17px;font-weight:700;color:var(--ink)}
+.tile .smi{width:36px;height:36px;border-radius:11px;margin-bottom:10px}
+.tile .smi svg{width:20px;height:20px}
+.tile .tl{font-size:clamp(14px,4.3vw,17px);font-weight:700;color:var(--ink);min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .tile .tv{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.15;margin-top:6px;color:var(--accent-ink)}
 .tile .ts{font-size:15px;font-weight:600;color:var(--ink-2)}
 details.more{margin-top:10px}
@@ -960,32 +971,32 @@ body.obopen{overflow:hidden}
     <p class="muted" id="pjNote" hidden></p>
   </section>
   <section class="blk">
-    <div class="bh"><h2>So viel hast du gearbeitet</h2></div>
+    <div class="bh"><h2 class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/></svg>So viel hast du gearbeitet</h2></div>
     <div class="bars surface" id="mBars"></div>
   </section>
   <details class="more surface mega" id="moreStats">
     <summary>Mehr Zahlen</summary>
     <div class="megab">
   <section class="blk">
-    <div class="bh"><h2>Meilensteine</h2></div>
+    <div class="bh"><h2 class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z"/></svg>Meilensteine</h2></div>
     <div class="mss surface" id="msBox"></div>
   </section>
   <section class="blk">
-    <div class="bh"><h2>Zahlen</h2></div>
+    <div class="bh"><h2 class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4l-2 16M16.5 4l-2 16M4.5 9h15M3.5 15h15"/></svg>Zahlen</h2></div>
     <div class="tiles">
-      <div class="tile surface"><div class="tl">Urlaub übrig</div><div class="tv" id="kU">—</div><div class="ts" id="kUs"></div></div>
-      <div class="tile surface"><div class="tl">Krank</div><div class="tv" id="kK">—</div><div class="ts">Tage</div></div>
-      <div class="tile surface"><div class="tl">Schnitt</div><div class="tv" id="kA">—</div><div class="ts">pro Tag</div></div>
-      <div class="tile surface"><div class="tl">Anwesenheit</div><div class="tv" id="sQ">—</div><div class="ts">der Arbeitstage</div></div>
+      <div class="tile surface"><span class="smi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg></span><div class="tl">Urlaub übrig</div><div class="tv" id="kU">—</div><div class="ts" id="kUs"></div></div>
+      <div class="tile surface"><span class="smi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.5h4v5.5h5.5v4H14v5.5h-4V14H4.5v-4H10z"/></svg></span><div class="tl">Krank</div><div class="tv" id="kK">—</div><div class="ts">Tage</div></div>
+      <div class="tile surface"><span class="smi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-5.5 3.5 3L20 7"/><path d="M15 7h5v5"/></svg></span><div class="tl">Schnitt</div><div class="tv" id="kA">—</div><div class="ts">pro Tag</div></div>
+      <div class="tile surface"><span class="smi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c.6-3.4 3.2-5.5 6.5-5.5 1.6 0 3 .5 4.1 1.3"/><path d="M15 18.2l2 2 4-4.2"/></svg></span><div class="tl">Anwesenheit</div><div class="tv" id="sQ">—</div><div class="ts">der Arbeitstage</div></div>
     </div>
   </section>
   <section class="blk">
-    <div class="bh"><h2>Das Jahr</h2></div>
+    <div class="bh"><h2 class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01"/></svg>Das Jahr</h2></div>
     <div class="hm surface" id="hm"></div>
     <div class="lg"><span><i class="i-ar"></i>Gearbeitet</span><span><i class="i-ur"></i>Urlaub</span><span><i class="i-kr"></i>Krank</span><span><i class="i-mi"></i>Fehlt</span></div>
   </section>
   <section class="blk">
-    <div class="bh"><h2>Reicht es bis zu diesem Datum?</h2></div>
+    <div class="bh"><h2 class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>Reicht es bis zu diesem Datum?</h2></div>
     <div class="tgt surface">
       <input type="date" id="tgt" aria-label="Zieldatum">
       <div class="tgo" id="tgtOut">Wähl ein Datum, dann siehst du, ob die Tage reichen.</div>
@@ -1646,20 +1657,23 @@ function rList(){
 }
 
 /* ---------- Statistik ---------- */
+var STIC={offen:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',flag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4.5M6 5h10.5l-2 3.5 2 3.5H6"/></svg>',cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>',ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg>',sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg>',chart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h15"/><path d="M7.5 16v-4M12 16V7M16.5 16v-6.5"/></svg>',sick:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.5h4v5.5h5.5v4H14v5.5h-4V14H4.5v-4H10z"/></svg>',avg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-5.5 3.5 3L20 7"/><path d="M15 7h5v5"/></svg>',att:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c.6-3.4 3.2-5.5 6.5-5.5 1.6 0 3 .5 4.1 1.3"/><path d="M15 18.2l2 2 4-4.2"/></svg>',work:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/></svg>',ms:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z"/></svg>',num:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4l-2 16M16.5 4l-2 16M4.5 9h15M3.5 15h15"/></svg>',year:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01"/></svg>',tgt:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>'};
 function rStats(t,P){
   var oR=offRate(),rr=realRate(),av=avgReal();
   function d(p,r){return p.date?fS(p.date):(r<=0?'geschafft':'—');}
   var E=S.settings.end,F=P.fin;
-  function row(l,v,c,first){return '<span class="cl"'+(first?' style="border-top:0;margin-top:0;padding-top:6px"':'')+'>'+l+'</span><span class="v'+(c?' '+c:'')+'">'+v+'</span>';}
-  var ch=row('Noch offen',(P.rO<=0?'0 h':hh(P.rO))+(P.rO>0?' · '+P.a1.days+' Arbeitstage':''),'',true)
-    +row('Fertig am (ohne Urlaub)',d(P.a1,P.rO));
-  if(E){ch+=row('Ende vom Praktikum',fS(fromISO(E)));
-    if(P.rO<=0)ch+=row('Ergebnis','geschafft');
-    else if(F.late)ch+=row('Ergebnis',F.late+' Arbeitstag'+(F.late===1?'':'e')+' zu spät','late');
-    else if(F.buf!==null)ch+=row('Ergebnis','reicht, '+F.buf+' Tag'+(F.buf===1?'':'e')+' Puffer');}
-  if(P.vl>0&&P.rO>0)ch+=row('Fertig mit Resturlaub',d(P.a2,P.rO));
+  /* jede Zeile mit Symbol links, wie im Einstellungs-Menü */
+  var IC=STIC;
+  function row(l,v,c,ic){return '<div class="crw'+(c?' '+c:'')+'"><span class="smi">'+IC[ic]+'</span><span class="ct"><span class="cl">'+l+'</span><span class="v">'+v+'</span></span></div>';}
+  var ch=row('Noch offen',(P.rO<=0?'0 h':hh(P.rO))+(P.rO>0?'<small class="vs">'+P.a1.days+' Arbeitstage</small>':''),'','offen')
+    +row('Fertig am (ohne Urlaub)',d(P.a1,P.rO),'','flag');
+  if(E){ch+=row('Ende vom Praktikum',fS(fromISO(E)),'','cal');
+    if(P.rO<=0)ch+=row('Ergebnis','geschafft','','ok');
+    else if(F.late)ch+=row('Ergebnis',F.late+' Arbeitstag'+(F.late===1?'':'e')+' zu spät','late','ok');
+    else if(F.buf!==null)ch+=row('Ergebnis','reicht, '+F.buf+' Tag'+(F.buf===1?'':'e')+' Puffer','','ok');}
+  if(P.vl>0&&P.rO>0)ch+=row('Fertig mit Resturlaub',d(P.a2,P.rO),'','sun');
   if(vizCtx&&vizCtx.unit){var um=vizCtx.unit.match(/^(.*?) \((.*)\)$/);
-    ch+=row('Deine Grafik',um?esc(um[1])+'<small class="vs">'+esc(um[2])+'</small>':esc(vizCtx.unit));}
+    ch+=row('Grafik',um?esc(um[1])+'<small class="vs">'+esc(um[2])+'</small>':esc(vizCtx.unit),'','chart');}
   $('cmp').innerHTML=ch;
   var pw=S.settings.workdays.length||1,nh=nextHol(),note='';
   $('pjNote').hidden=!note;$('pjNote').textContent=note;
@@ -2903,7 +2917,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.10';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.11';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
