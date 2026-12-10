@@ -123,7 +123,7 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 [data-theme="dark"]{--rimA:rgba(255,255,255,.6);--rimB:rgba(255,255,255,.22);--rimC:rgba(255,255,255,.07);--rimP:rgba(255,150,215,.28);--rimS:rgba(130,185,255,.32);--clear:rgba(20,22,34,.18);
   --gcb:linear-gradient(170deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
   --gcs:inset 0 0 0 1px rgba(255,255,255,.11),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -7px 10px -8px rgba(140,150,255,.22),0 6px 14px -10px rgba(0,0,0,.6)}
-[data-gfx="stark"] .tabbar::after,[data-gfx="stark"] .pager .pbtn::after,[data-gfx="stark"] .pager .sbtn::after,.tdrop::after,[data-gfx="stark"] .gsl .gth::after,[data-gfx="stark"] .seg .spill::after,[data-gfx="stark"] .surface::before{
+[data-gfx="stark"] .tabbar::after,[data-gfx="stark"] .pager .pbtn::after,[data-gfx="stark"] .pager .sbtn::after,.tdrop::after,.plens::after,[data-gfx="stark"] .gsl .gth::after,[data-gfx="stark"] .seg .spill::after,[data-gfx="stark"] .surface::before{
   content:'';position:absolute;inset:0;border-radius:inherit;padding:1.8px;pointer-events:none;
   background:conic-gradient(from 315deg,var(--rimA),var(--rimB) 10%,var(--rimP) 20%,var(--rimC) 30%,var(--rimC) 40%,var(--rimB) 50%,var(--rimS) 60%,var(--rimC) 70%,var(--rimC) 82%,var(--rimB) 90%,var(--rimA));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
@@ -190,6 +190,23 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--ink)}
 .gsl .gth{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:12px;background:var(--surface);
   box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px -4px rgba(20,20,60,.18);transition:transform .45s var(--spring)}
 .gsl.drag .gth{transition:none}
+
+/* ===== Glaslupe auf Knöpfen (seit 1.0.4, nur Stufe Stark) =====
+   Eine Lupe für alle Knöpfe: erscheint beim Drücken über dem Knopf, folgt dem Finger,
+   in Kalender, Art des Tages und Auswahlfeldern springt sie beim Drüberfahren von Knopf zu Knopf. */
+.plens{position:fixed;left:0;top:0;z-index:160;pointer-events:none;opacity:0;border-radius:18px;will-change:transform,width,height;
+  background:rgba(255,255,255,.05);box-shadow:0 12px 26px -10px rgba(10,10,40,.35),inset 0 0 12px rgba(255,255,255,.45);transition:opacity .16s ease}
+.plens.on{opacity:1}
+.plens.nolens{background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(3px) saturate(170%);backdrop-filter:blur(3px) saturate(170%)}
+[data-theme="dark"] .plens{background:rgba(255,255,255,.03);box-shadow:0 12px 26px -10px rgba(0,0,0,.7),inset 0 0 12px rgba(255,255,255,.1)}
+[data-theme="dark"] .plens.nolens{background:rgba(255,255,255,.1)}
+[data-gfx="stark"] .seg,[data-gfx="stark"] .gsl{touch-action:pan-y}
+/* Schalter: der runde Knopf wird beim Drücken zur kleinen Lupe */
+[data-gfx="stark"] .sw2 i::after{transition:transform .35s var(--spring),background-color .2s,box-shadow .2s}
+[data-gfx="stark"] .sw2 input:active+i::after{transform:scale(1.45);background:rgba(255,255,255,.35);
+  box-shadow:inset 0 0 6px rgba(255,255,255,.85),0 0 0 1px rgba(255,255,255,.9),0 4px 10px rgba(0,0,0,.25)}
+[data-gfx="stark"] .sw2 input:checked:active+i::after{transform:translateX(20px) scale(1.45)}
+[data-gfx="stark"].lgref .sw2 input:active+i::after{-webkit-backdrop-filter:url(#lgKnob);backdrop-filter:url(#lgKnob)}
 
 /* ===== HERO ===== */
 .hero{margin-top:18px}
@@ -2169,7 +2186,7 @@ var LG=(function(){
   function bf(el,v){if(el){el.style.backdropFilter=v;el.style.webkitBackdropFilter=v;}}
   function init(){if(ready)return;ready=true;tb=$('tabbar');pb=document.querySelector('.pager .sbtn');REF=sup();
     document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="lgDefs"></defs></svg>');
-    defs=$('lgDefs');if(REF)filt('lgPlus',60,60,30,16,.06,.4,1.5);
+    defs=$('lgDefs');if(REF){filt('lgPlus',60,60,30,16,.06,.4,1.5);filt('lgKnob',26,26,13,8,.12,.2,1.3);}
     drop=document.createElement('span');drop.className='tdrop';drop.setAttribute('aria-hidden','true');tb.parentNode.insertBefore(drop,tb.nextSibling);
     tb.addEventListener('pointerdown',down);tb.addEventListener('pointermove',move);tb.addEventListener('pointerup',up);tb.addEventListener('pointercancel',up);
     window.addEventListener('resize',function(){if(on){geo();st.x=st.tx=tabIdx*g.w;render();}});}
@@ -2221,6 +2238,10 @@ var LG=(function(){
     st.drag=false;
     goal=Math.abs(pager.scrollLeft-i*pager.clientWidth)<2?null:i;goTab(i);clearTimeout(gt);gt=setTimeout(function(){goal=null;wake();},900);wake();}
   return{
+    ref:function(){return REF;},
+    /* Filter für eine Lupe dieser Größe (wird gemerkt) */
+    fid:function(w,h,r){if(!REF||!defs)return '';var id='lgP'+w+'x'+h+'x'+r;
+      if(!$(id))filt(id,w,h,r,Math.max(4,Math.min(14,Math.round(h/3.2))),.1,.2,1.3,w*h>40000?.5:1);return id;},
     update:function(){try{init();on=!!(S.settings.glass&&S.settings.glassFx==='stark');
       document.documentElement.classList.toggle('lgref',on&&REF);
       bf(tb,on&&REF?'url(#lgTab)':'');bf(pb,on&&REF?'url(#lgPlus)':'');
@@ -2231,6 +2252,64 @@ var LG=(function(){
   };
 })();
 LG.update();
+
+/* ---------- Glaslupe auf Knöpfen (seit 1.0.4) ----------
+   PRESS: Lupe beim Drücken, folgt dem Finger ein Stück. SLIDE: Lupe springt beim Drüberfahren von Knopf zu Knopf,
+   beim Loslassen wird der Knopf unter dem Finger gewählt. Kalender und Art des Tages: kurz halten, dann drüberfahren
+   (sonst würde Wischen und Scrollen nicht mehr gehen). Nur Stufe Stark, nicht bei weniger Bewegung. */
+var PL=(function(){
+  var PRESS='#todayBtn,.pager .sbtn,.al,.ibtn,#multiBtn,.en,details.more>summary,.pres button,.fbtns button,.smenu';
+  var SLIDE='#calGr,.types,.seg,.gsl',HOLD='#calGr,.types';
+  var ln=null,c=null,raf=0,sup=0,ht=0,P={x:0,y:0,w:0,h:0},T={x:0,y:0,w:0,h:0,r:12},fk='',hideT=0;
+  function act(){return !!(S.settings.glass&&S.settings.glassFx==='stark'&&!RM);}
+  function mk(){if(ln)return;ln=document.createElement('span');ln.className='plens';ln.setAttribute('aria-hidden','true');document.body.appendChild(ln);}
+  function rad(el,h){var r=parseFloat(getComputedStyle(el).borderTopLeftRadius)||12;return Math.min(h/2,r);}
+  function aim(el,pad){var b=el.getBoundingClientRect(),w=b.width+2*pad,h=b.height+2*pad,dx=0,dy=0;
+    if(c&&c.mode==='press'){dx=Math.max(-8,Math.min(8,(c.x-(b.left+b.width/2))*.1));dy=Math.max(-5,Math.min(5,(c.y-(b.top+b.height/2))*.1));}
+    T.x=b.left-pad+dx;T.y=b.top-pad+dy;T.w=w;T.h=h;T.r=Math.min(h/2,rad(el,b.height)+pad);}
+  function first(){P.x=T.x+T.w*.06;P.y=T.y+T.h*.06;P.w=T.w*.88;P.h=T.h*.88;}
+  function draw(){var k=.32;P.x+=(T.x-P.x)*k;P.y+=(T.y-P.y)*k;P.w+=(T.w-P.w)*k;P.h+=(T.h-P.h)*k;
+    var v=Math.min(1,Math.abs(T.x-P.x)/60);
+    ln.style.width=P.w+'px';ln.style.height=P.h+'px';ln.style.borderRadius=T.r+'px';
+    ln.style.transform='translate('+P.x+'px,'+P.y+'px) scale('+(1+.12*v)+','+(1-.08*v)+')';
+    var ref=LG.ref(),id=ref?LG.fid(Math.round(T.w),Math.round(T.h),Math.round(T.r)):'',f=id?'url(#'+id+')':'';
+    if(f!==fk){fk=f;ln.style.backdropFilter=f;ln.style.webkitBackdropFilter=f;ln.classList.toggle('nolens',!ref);}}
+  function loop(){draw();var d=Math.abs(T.x-P.x)+Math.abs(T.y-P.y)+Math.abs(T.w-P.w)+Math.abs(T.h-P.h);
+    if(c||d>.3)raf=requestAnimationFrame(loop);else raf=0;}
+  function go(){if(!raf)raf=requestAnimationFrame(loop);}
+  function show(el,pad){mk();clearTimeout(hideT);aim(el,pad);if(!ln.classList.contains('on'))first();ln.classList.add('on');go();}
+  function hide(){if(!ln)return;if(c&&c.item)aim(c.item,0);c=null;ln.classList.remove('on');go();}
+  function itemAt(x,y){var e=document.elementFromPoint(x,y),b=e&&e.closest?e.closest('button'):null;return b&&c&&c.box.contains(b)&&!b.disabled?b:null;}
+  document.addEventListener('pointerdown',function(e){
+    if(!act()||(e.pointerType==='mouse'&&e.button!==0)||!e.target.closest)return;
+    var box=e.target.closest(SLIDE),it=box?e.target.closest('button'):null,el;
+    if(box&&it&&box.contains(it)&&!it.disabled){
+      var hold=box.matches(HOLD)&&e.pointerType!=='mouse';
+      c={mode:'slide',box:box,item:it,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pid:e.pointerId,
+        locked:!hold,hold:hold,moved:false,gsl:box.classList.contains('gsl')};
+      show(it,box.id==='calGr'?3:4);
+      if(hold){clearTimeout(ht);ht=setTimeout(function(){if(c&&c.hold){c.locked=true;vib(8);aim(c.item,6);go();}},230);}
+      return;}
+    el=e.target.closest(PRESS);if(!el||el.disabled)return;
+    c={mode:'press',item:el,x:e.clientX,y:e.clientY,pid:e.pointerId};show(el,5);
+  },true);
+  document.addEventListener('pointermove',function(e){if(!c||e.pointerId!==c.pid)return;c.x=e.clientX;c.y=e.clientY;
+    if(c.mode==='press'){aim(c.item,5);go();return;}
+    if(!c.locked){if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>10)hide();return;}
+    if(Math.abs(c.x-c.x0)+Math.abs(c.y-c.y0)>6)c.moved=true;
+    var it=itemAt(c.x,c.y);if(it&&it!==c.item){c.item=it;c.moved=true;vib(5);}
+    aim(c.item,c.hold?6:4);go();},true);
+  /* Kalender und Art des Tages: nach dem Halten soll der Finger die Lupe schieben, nicht die Seite */
+  document.addEventListener('touchmove',function(e){if(c&&c.mode==='slide'&&c.hold&&c.locked)e.preventDefault();},{passive:false});
+  function end(e,cancel){if(!c||e.pointerId!==c.pid)return;clearTimeout(ht);
+    if(!cancel&&c.mode==='slide'&&c.moved&&!c.gsl){var it=itemAt(e.clientX,e.clientY)||c.item;sup=Date.now()+450;hide();it.click();return;}
+    hide();}
+  document.addEventListener('pointerup',function(e){end(e,false);},true);
+  document.addEventListener('pointercancel',function(e){end(e,true);},true);
+  /* Nach dem Drüberfahren hat die Lupe den Knopf schon gewählt: den echten Klick danach schlucken */
+  document.addEventListener('click',function(e){if(e.isTrusted&&Date.now()<sup){sup=0;e.stopPropagation();e.preventDefault();}},true);
+  return{hide:hide};
+})();
 
 /* ---------- Tabs mit Wischen ---------- */
 var pager=$('pager'),raf=0;
@@ -2724,7 +2803,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.3';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.4';$('appV').textContent='Stint · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
