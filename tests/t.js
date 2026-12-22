@@ -1,4 +1,4 @@
-// Schnelltests für stint/index.html: node tests/t.js
+// Schnelltests für hourlay/index.html: node tests/t.js
 const vm=require('vm'),fs=require('fs');
 function mk(){const store={};const f=function(){return p;};
  const p=new Proxy(f,{get(t,k){if(k==='options')return[];if(k==='classList')return{add(){},remove(){},toggle(){},contains(){return false}};
@@ -11,7 +11,7 @@ const ctx={document:mk(),window:{matchMedia:()=>({matches:false,addEventListener
  navigator:{},history:{pushState(){}},requestAnimationFrame(){},setTimeout(){return 0},clearTimeout(){},console,Blob:function(){},URL:{},Date,Math,JSON,Object,Array,String,Number,isFinite,parseInt,Error};
 ctx.document.getElementById=()=>mk();ctx.document.querySelector=()=>mk();ctx.document.querySelectorAll=()=>[];ctx.document.addEventListener=()=>{};
 vm.createContext(ctx);
-vm.runInContext([...fs.readFileSync(require('path').join(__dirname,'..','stint','index.html'),'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1],ctx);
+vm.runInContext([...fs.readFileSync(require('path').join(__dirname,'..','hourlay','index.html'),'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1],ctx);
 const R=c=>vm.runInContext(c,ctx);
 let ok=0,bad=0;function T(n,c){if(c){ok++;}else{bad++;console.log('FAIL',n);}}
 // Feiertage

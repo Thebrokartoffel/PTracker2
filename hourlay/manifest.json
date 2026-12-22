@@ -3,7 +3,7 @@
   "short_name": "Hourlay",
   "description": "Stunden fürs Praktikum zählen: einfach, privat, ohne Konto.",
   "start_url": "./",
-  "id": "/PTracker2/stint/",
+  "id": "/PTracker2/hourlay/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
