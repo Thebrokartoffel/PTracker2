@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Stint</title>
-<meta name="apple-mobile-web-app-title" content="Stint">
+<title>Hourlay</title>
+<meta name="apple-mobile-web-app-title" content="Hourlay">
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="nunito.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;src:url(nunito.woff2) format("woff2")}</style>
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* ================================================================
-   STINT — Stunden fürs Praktikum
+   HOURLAY — Stunden fürs Praktikum
    Farbwelt: Ultramarin-Buchleinen auf kühlem Papierweiß.
    Ein Akzent. Die Naht (100 Stiche = 100 Praktikumstage) ist das
    einzige laute Element, alles andere bleibt ruhig.
@@ -1168,7 +1168,7 @@ body.obopen{overflow:hidden}
    Neu in settings (optional): glass, glassFx, gfxPick, end, goalAuto, label, company, state. Ein Zähler: real = off.
    ================================================================ */
 var KEY='stint-v1';
-/* Daten der alten App werden nicht mehr automatisch übernommen: Stint startet leer mit der Einrichtung. Alte Backups lassen sich weiter laden. */
+/* Daten der alten App werden nicht mehr automatisch übernommen: Hourlay startet leer mit der Einrichtung. Alte Backups lassen sich weiter laden. */
 var DEF={start:today(),end:'',goal:800,goalAuto:true,vacationTotal:0,workdays:[1,2,3,4,5],
   defStart:'08:00',defEnd:'16:00',defOff:8,pauseMin:0,pause:'nein',lastBackup:null,
   label:'Praktikum',company:'',state:'',
@@ -1560,7 +1560,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ins
 function installHelp(){
   S.settings.installSeen=true;save();render();
   if(instEv){try{instEv.prompt();}catch(e){}instEv=null;return;}
-  alert('So speicherst du Stint als App:\n\niPhone (Safari): unten auf Teilen tippen, dann „Zum Home-Bildschirm“.\n\nAndroid (Chrome): oben rechts auf ⋮, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.\n\nDanach Stint immer über das neue Symbol öffnen.');
+  alert('So speicherst du Hourlay als App:\n\niPhone (Safari): unten auf Teilen tippen, dann „Zum Home-Bildschirm“.\n\nAndroid (Chrome): oben rechts auf ⋮, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.\n\nDanach Hourlay immer über das neue Symbol öffnen.');
 }
 
 /* ---------- Kalender ---------- */
@@ -1967,7 +1967,7 @@ function dlPlain(n,c,m){
 }
 function expJSON(){
   S.settings.lastBackup=Date.now();save();
-  dl('stint-backup-'+today()+'.json',JSON.stringify(S,null,2),'application/json');
+  dl('hourlay-backup-'+today()+'.json',JSON.stringify(S,null,2),'application/json');
   render();tst('Backup gespeichert');
 }
 /* Beschädigte Datei: so viele Tage wie möglich einzeln herausholen */
@@ -2034,7 +2034,7 @@ function expCSV(){
     return [fS(d),WD[d.getDay()],TL[e.type]||e.type,e.start||'',e.end||'',n1(e.off),
       (e.taetigkeit||'').replace(/[;\n\r]/g,' '),(e.note||'').replace(/[;\n\r]/g,' ')].join(';');});
   var t=tot();rw.push('');rw.push('SUMME;;;;;'+n1(t.off)+';;');
-  dl('stint-stunden-'+today()+'.csv','﻿'+[hd].concat(rw).join('\r\n'),'text/csv;charset=utf-8');
+  dl('hourlay-stunden-'+today()+'.csv','﻿'+[hd].concat(rw).join('\r\n'),'text/csv;charset=utf-8');
 }
 function isoWeek(d){
   var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
@@ -2072,18 +2072,18 @@ function expBericht(){
 /* Fertiger Auftrag für eine beliebige KI: schreibt das Berichtsheft aus den eingetragenen Tagen */
 function kiPrompt(show){
   var st=S.settings;
-  var o='Du hilfst mir, mein Berichtsheft (auch Praktikumsbericht oder Ausbildungsnachweis) zu schreiben. Meine Tage und Tätigkeiten habe ich in der App „Stint“ eingetragen.\n\n'
+  var o='Du hilfst mir, mein Berichtsheft (auch Praktikumsbericht oder Ausbildungsnachweis) zu schreiben. Meine Tage und Tätigkeiten habe ich in der App „Hourlay“ eingetragen.\n\n'
    +'WAS DU VON MIR BRAUCHST\n'
-   +'1. Das Stint-Backup: eine Datei namens „stint-backup-JJJJ-MM-TT.json“. Ich erstelle sie in Stint unter Einstellungen → Sichern und Exportieren → „Backup speichern“.\n'
+   +'1. Das Hourlay-Backup: eine Datei namens „hourlay-backup-JJJJ-MM-TT.json“ (ältere heißen „stint-backup-…“). Ich erstelle sie in Hourlay unter Einstellungen → Sichern und Exportieren → „Backup speichern“.\n'
    +'2. Wenn vorhanden: ein Foto oder Screenshot von ein paar Seiten meines Berichtshefts bzw. einer Vorlage, damit du Aufbau, Länge und Stil übernimmst.\n\n'
    +'SO GEHST DU VOR\n'
    +'1. Schau zuerst, was ich schon mitgeschickt habe, und frag nur nach dem, was noch fehlt.\n'
-   +'   - Fehlt das Backup: Erinnere mich, in Stint ein Backup zu machen und die neueste Datei hier in den Chat zu schicken.\n'
+   +'   - Fehlt das Backup: Erinnere mich, in Hourlay ein Backup zu machen und die neueste Datei hier in den Chat zu schicken.\n'
    +'   - Fehlt ein Bild vom Berichtsheft: Frag, ob ich ein Heft oder eine Vorlage habe, und bitte mich, ein Foto davon zu schicken. Wenn ich keins habe, frag, wie es aussehen soll.\n'
    +'2. Prüf das Backup auf Aktualität:\n'
    +'   - Stell fest, welches Datum heute ist. Wenn du es nicht sicher weißt, frag mich.\n'
    +'   - Vergleich das Datum im Dateinamen und den Wert „lastBackup“ (Zeitstempel in Millisekunden) mit heute.\n'
-   +'   - Schau, bis zu welchem Tag Einträge vorhanden sind. Fehlen die letzten Tage bis heute oder ist das Backup nicht von heute, sag mir das konkret (z. B. „Einträge gehen nur bis zum 01.12.“) und bitte mich, in Stint ein neues Backup vom heutigen Tag zu machen und zu schicken. Vielleicht habe ich die Tage schon eingetragen, aber nicht neu gesichert.\n'
+   +'   - Schau, bis zu welchem Tag Einträge vorhanden sind. Fehlen die letzten Tage bis heute oder ist das Backup nicht von heute, sag mir das konkret (z. B. „Einträge gehen nur bis zum 01.12.“) und bitte mich, in Hourlay ein neues Backup vom heutigen Tag zu machen und zu schicken. Vielleicht habe ich die Tage schon eingetragen, aber nicht neu gesichert.\n'
    +'3. Frag mich kurz nach den Vorgaben, soweit das Bild sie nicht schon zeigt:\n'
    +'   - ein Bericht pro Woche oder pro Tag\n'
    +'   - wie detailliert (kurze Stichpunkte, ein paar Sätze oder ausführlich)\n'
@@ -2705,7 +2705,7 @@ function obDraw(dir){
   $('obpg').innerHTML=pg;
   el.style.animation='none';void el.offsetWidth;el.style.animation=dir<0?'obinb .42s cubic-bezier(.2,.8,.2,1)':'';
   if(obStep===0){
-    el.innerHTML='<div class="oblogo">Stint</div><p class="obsub" style="text-align:center;margin-top:10px;font-size:16px">Deine Stunden. Ohne Stress.</p><div class="obbars"><i></i><i></i><i></i></div>';
+    el.innerHTML='<div class="oblogo">Hourlay</div><p class="obsub" style="text-align:center;margin-top:10px;font-size:16px">Deine Stunden. Ohne Stress.</p><div class="obbars"><i></i><i></i><i></i></div>';
     obAdv(2600);return;
   }
   if(obStep===1){
@@ -2769,7 +2769,7 @@ function obDraw(dir){
     car.scrollLeft=OB.v*car.clientWidth;
   }
 }
-/* iPhone: erst fragen, ob Stint schon auf dem Home-Bildschirm liegt, dann ggf. kurz erklären, dann Vibration */
+/* iPhone: erst fragen, ob Hourlay schon auf dem Home-Bildschirm liegt, dann ggf. kurz erklären, dann Vibration */
 var SHARE='<svg class="obshr" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 function obIos(st){
   var d=$('obIos');
@@ -2777,23 +2777,23 @@ function obIos(st){
   var h,an=OB.dev==='android',nx=an?'iosok':'ios:vib';
   /* Android: gleiche Frage, eigene Anleitung für Chrome, ohne den Vibrations-Hinweis */
   if(an&&(!st||st==='ask'))h='<div class="obq" style="font-size:24px">Wichtig für Android</div>'
-    +'<p><b>Liegt Stint schon auf deinem Startbildschirm?</b></p><p class="obiosm">Also als eigenes App-Symbol zwischen deinen anderen Apps, nicht nur als Seite in Chrome.</p>'
+    +'<p><b>Liegt Hourlay schon auf deinem Startbildschirm?</b></p><p class="obiosm">Also als eigenes App-Symbol zwischen deinen anderen Apps, nicht nur als Seite in Chrome.</p>'
     +'<div class="obyn"><button class="obno" data-ob="ios:how">Nein</button><button class="obgo" data-ob="ios:yes">Ja</button></div>';
   else if(an&&st==='how')h='<div class="obq" style="font-size:24px">So geht’s</div>'
-    +'<ol class="obhow"><li><span>1</span><i>Öffne Stint in <b>Chrome</b></i></li><li><span>2</span><i>Tipp oben rechts auf die <b>drei Punkte ⋮</b></i></li>'
+    +'<ol class="obhow"><li><span>1</span><i>Öffne Hourlay in <b>Chrome</b></i></li><li><span>2</span><i>Tipp oben rechts auf die <b>drei Punkte ⋮</b></i></li>'
     +'<li><span>3</span><i>Wähl <b>„Zum Startbildschirm hinzufügen“</b> oder <b>„App installieren“</b></i></li><li><span>4</span><i>Tipp auf <b>Installieren</b></i></li></ol>'
-    +'<p class="obiosm">Dann öffnet sich Stint wie eine richtige App und deine Daten bleiben sicher.</p>'
+    +'<p class="obiosm">Dann öffnet sich Hourlay wie eine richtige App und deine Daten bleiben sicher.</p>'
     +'<button class="obgo" data-ob="iosok">Fertig</button>';
   else if(!st||st==='ask')h='<div class="obq" style="font-size:24px">Wichtig fürs iPhone</div>'
-    +'<p><b>Liegt Stint schon auf deinem Home-Bildschirm?</b></p><p class="obiosm">Also als eigenes App-Symbol zwischen deinen anderen Apps, nicht nur als Seite in Safari.</p>'
+    +'<p><b>Liegt Hourlay schon auf deinem Home-Bildschirm?</b></p><p class="obiosm">Also als eigenes App-Symbol zwischen deinen anderen Apps, nicht nur als Seite in Safari.</p>'
     +'<div class="obyn"><button class="obno" data-ob="ios:how">Nein</button><button class="obgo" data-ob="ios:yes">Ja</button></div>';
   else if(st==='yes')h='<div class="obok obok-s"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'
     +'<div class="obq" style="font-size:24px;text-align:center">Super!</div><p style="text-align:center">Dann sind deine Daten sicher.</p>'
     +'<button class="obgo" data-ob="'+nx+'">Weiter</button>';
   else if(st==='how')h='<div class="obq" style="font-size:24px">So geht’s</div>'
-    +'<ol class="obhow"><li><span>1</span><i>Öffne Stint in <b>Safari</b></i></li><li><span>2</span><i>Tipp unten auf <b>Teilen</b> '+SHARE+'</i></li>'
+    +'<ol class="obhow"><li><span>1</span><i>Öffne Hourlay in <b>Safari</b></i></li><li><span>2</span><i>Tipp unten auf <b>Teilen</b> '+SHARE+'</i></li>'
     +'<li><span>3</span><i>Wähl <b>„Zum Home-Bildschirm“</b></i></li><li><span>4</span><i>Tipp auf <b>Hinzufügen</b></i></li></ol>'
-    +'<p class="obiosm">Sonst kann Safari deine Daten löschen, wenn du Stint ein paar Wochen nicht öffnest.</p>'
+    +'<p class="obiosm">Sonst kann Safari deine Daten löschen, wenn du Hourlay ein paar Wochen nicht öffnest.</p>'
     +'<button class="obgo" data-ob="ios:vib">Fertig</button>';
   else h='<div class="obq" style="font-size:24px">Noch kurz</div><p>Vibration gibt es am iPhone leider nicht.</p>'
     +'<button class="obgo" data-ob="iosok">Verstanden</button>';
@@ -2934,7 +2934,7 @@ if(window.matchMedia){
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(function(){});}catch(e){}}
 /* Versionsnummer: immer gleich wie CACHE in sw.js */
-var APPV='1.0.14';$('appV').textContent='Stint · Version '+APPV;
+var APPV='1.0.15';$('appV').textContent='Hourlay · Version '+APPV;
 if('serviceWorker' in navigator){
   /* Updates: beim Öffnen und beim Zurückkehren in die App nach neuer Version schauen.
      Ist eine da, lädt die App neu, aber nie während du gerade etwas eingibst. */
