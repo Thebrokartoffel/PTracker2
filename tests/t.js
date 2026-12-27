@@ -64,6 +64,12 @@ T('kaputt: Label Standard',R("S.settings.label")==='Praktikum');
 T('kaputt: workdays',R("S.settings.workdays.length")>0);
 // render ohne Absturz
 try{R("render()");T('render',true);}catch(e){T('render '+e.message,false);}
+// Manipulierte Backups dürfen die App nicht lahmlegen
+['constructor','__proto__','toString'].forEach(function(n){
+ try{R("setData({entries:[],settings:{state:'"+n+"',start:'2026-08-04'}});render();ferienAt('2026-10-10')");T('Land '+n+' wird geleert',R("S.settings.state")==='');}catch(e){T('Land '+n+' stürzt ab: '+e.message,false);}});
+R("setData(JSON.parse('{\"entries\":[{\"date\":\"2026-08-05\",\"type\":\"arbeit\",\"off\":1e999}],\"settings\":{}}'))");
+T('unendliche Stunden werden 0',R("tot().off")===0);
+T('CSV: Formel wird Text',R("typeof csvT==='function'&&csvT('=1+1')")==="'=1+1"&&R("csvT('Regale; Kasse')")==='Regale  Kasse');
 // Feiertage 2027 Hessen komplett
 R("S.settings.state='HE'");
 console.log('HE 2027:',R("JSON.stringify(holSet(2027).full)"));
